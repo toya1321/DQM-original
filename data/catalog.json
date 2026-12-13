@@ -85,48 +85,200 @@
       "result": "veil"
     }
   ],
-  "encounters": [
-    {
-      "species": "pebble",
-      "cell": [
-        5,
-        6
-      ]
-    },
-    {
-      "species": "ember",
-      "cell": [
-        9,
+  "areas": {
+    "camp": {
+      "name": "風待ちの集落",
+      "palette": "camp",
+      "entry": [
+        8,
         7
+      ],
+      "terrain": [
+        "~~~##gg####gg#~~~",
+        "~~#ggggggggggg#~~",
+        "~#ggggggggggggg#~",
+        "~#ggg..ggg..ggg#~",
+        "~#ggg.......ggg#~",
+        "~#ggggg...ggggg#~",
+        "~#ggg..g.g..ggg#~",
+        "~#gggggg.gggggg#~",
+        "~~~#gggg.gg#~~~~~"
+      ],
+      "markers": [
+        {
+          "kind": "portal",
+          "cell": [
+            5,
+            2
+          ],
+          "to": "ridge",
+          "label": "若葉の門"
+        },
+        {
+          "kind": "portal",
+          "cell": [
+            11,
+            2
+          ],
+          "to": "shore",
+          "label": "潮音の門",
+          "needs": "ridge"
+        },
+        {
+          "kind": "rest",
+          "cell": [
+            5,
+            6
+          ],
+          "label": "休憩所"
+        },
+        {
+          "kind": "fusion",
+          "cell": [
+            11,
+            6
+          ],
+          "label": "配合の工房"
+        }
       ]
     },
-    {
-      "species": "nacre",
-      "cell": [
-        15,
-        8
+    "ridge": {
+      "name": "若葉の丘",
+      "palette": "ridge",
+      "entry": [
+        8,
+        7
+      ],
+      "terrain": [
+        "####ggggggggg####",
+        "##ggggg...ggggg##",
+        "#ggg...g.g...ggg#",
+        "#gggg#gg.gg#gggg#",
+        "#g...#gg.gg#...g#",
+        "#ggg...g.g...ggg#",
+        "##gg##gg.gg##gg##",
+        "###ggggg.ggggg###",
+        "#####ggg.ggg#####"
+      ],
+      "markers": [
+        {
+          "kind": "portal",
+          "cell": [
+            8,
+            8
+          ],
+          "to": "camp",
+          "arrival": [
+            5,
+            3
+          ],
+          "label": "集落へ"
+        },
+        {
+          "kind": "wild",
+          "cell": [
+            5,
+            5
+          ],
+          "species": "pebble"
+        },
+        {
+          "kind": "wild",
+          "cell": [
+            11,
+            5
+          ],
+          "species": "sprout"
+        },
+        {
+          "kind": "wild",
+          "cell": [
+            4,
+            2
+          ],
+          "species": "ember"
+        },
+        {
+          "kind": "guardian",
+          "cell": [
+            8,
+            1
+          ],
+          "species": "cinder",
+          "hp": 61,
+          "attack": 10,
+          "label": "丘の番人"
+        }
       ]
     },
-    {
-      "species": "reed",
-      "cell": [
-        9,
-        2
-      ]
-    },
-    {
-      "species": "sprout",
-      "cell": [
-        3,
-        3
-      ]
-    },
-    {
-      "species": "moth",
-      "cell": [
-        18,
-        3
+    "shore": {
+      "name": "潮音の入り江",
+      "palette": "shore",
+      "entry": [
+        8,
+        7
+      ],
+      "terrain": [
+        "~~###gggggg###~~~",
+        "~##gggg...gggg##~",
+        "~~gg...g.g..ggg~~",
+        "~~~ggg~~.~~gggg~~",
+        "~gggg~~~.~~~gggg~",
+        "~ggg..gg.gg..ggg~",
+        "~~gggggg.gggggg~~",
+        "~~~##ggg.ggg#~~~~",
+        "~~~~~~gg.gg~~~~~~"
+      ],
+      "markers": [
+        {
+          "kind": "portal",
+          "cell": [
+            8,
+            8
+          ],
+          "to": "camp",
+          "arrival": [
+            11,
+            3
+          ],
+          "label": "集落へ"
+        },
+        {
+          "kind": "wild",
+          "cell": [
+            5,
+            5
+          ],
+          "species": "nacre"
+        },
+        {
+          "kind": "wild",
+          "cell": [
+            11,
+            2
+          ],
+          "species": "reed"
+        },
+        {
+          "kind": "wild",
+          "cell": [
+            12,
+            5
+          ],
+          "species": "moth"
+        },
+        {
+          "kind": "guardian",
+          "cell": [
+            8,
+            1
+          ],
+          "species": "veil",
+          "hp": 87,
+          "attack": 14,
+          "label": "入り江の番人"
+        }
       ]
     }
-  ]
+  }
 }

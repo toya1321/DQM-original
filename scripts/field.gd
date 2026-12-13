@@ -1,31 +1,21 @@
 extends Control
 
-signal encounter_requested(species: String)
+signal marker_entered(marker: Dictionary)
 
-const COLS := 22
-const ROWS := 10
-const START := Vector2i(2, 7)
-const HUT := Vector2i(2, 8)
-const WATER := [
-	Vector2i(4, 0), Vector2i(5, 0), Vector2i(6, 0), Vector2i(7, 0),
-	Vector2i(4, 1), Vector2i(5, 1), Vector2i(6, 1), Vector2i(5, 2),
-	Vector2i(15, 6), Vector2i(16, 6), Vector2i(17, 6), Vector2i(18, 6),
-	Vector2i(15, 7), Vector2i(16, 7), Vector2i(17, 7), Vector2i(18, 7),
-	Vector2i(16, 8), Vector2i(17, 8),
-]
-const ROCKS := [
-	Vector2i(0, 1), Vector2i(1, 1), Vector2i(2, 1), Vector2i(0, 2),
-	Vector2i(10, 0), Vector2i(11, 0), Vector2i(12, 0), Vector2i(11, 1),
-	Vector2i(19, 1), Vector2i(20, 1), Vector2i(21, 1), Vector2i(21, 2),
-	Vector2i(11, 5), Vector2i(12, 5), Vector2i(12, 6), Vector2i(13, 6),
-	Vector2i(0, 8), Vector2i(0, 9), Vector2i(1, 9), Vector2i(7, 9),
-	Vector2i(8, 9), Vector2i(9, 9), Vector2i(20, 9), Vector2i(21, 9),
-]
+const STEP_TIME := 0.135
 
-var player := START
-var captured: Array[String] = []
+var player := Vector2i.ZERO
+var terrain: Array = []
+var markers: Dictionary = {}
 var portraits: Dictionary = {}
-var encounters: Dictionary = {}
+var ground := Color("#4d7353")
+var path_color := Color("#8b8162")
+var water := Color("#315f72")
+var stone := Color("#384944")
+
+var _display_position := Vector2.ZERO
+var _walk_tween: Tween
+var _direction := Vector2i.DOWN
 
 
 func _ready() -> void:
@@ -33,106 +23,165 @@ func _ready() -> void:
 	resized.connect(queue_redraw)
 
 
-func walk(direction: Vector2i) -> void:
-	var target := player + direction
-	if not can_stand(target):
-		return
-	if encounters.has(target):
-		encounter_requested.emit(encounters[target])
-		return
-	player = target
+func set_area(area: Dictionary, tile: Vector2i, area_markers: Dictionary) -> void:
+	stop_walking()
+	terrain = area["terrain"]
+	markers = area_markers
+	match area["palette"]:
+		"camp":
+			ground = Color("#4d7353")
+			path_color = Color("#a3946d")
+			water = Color("#325d70")
+			stone = Color("#40534a")
+		"ridge":
+			ground = Color("#476b46")
+			path_color = Color("#978660")
+			water = Color("#345f6a")
+			stone = Color("#354f3c")
+		"shore":
+			ground = Color("#747a60")
+			path_color = Color("#b09a70")
+			water = Color("#306779")
+			stone = Color("#435654")
+	player = tile if can_stand(tile) else Vector2i.ZERO
+	_display_position = Vector2(player)
+	_direction = Vector2i.DOWN
+	queue_redraw()
+
+
+func stop_walking() -> void:
+	if _walk_tween and _walk_tween.is_running():
+		_walk_tween.kill()
+	_display_position = Vector2(player)
 	queue_redraw()
 
 
 func can_stand(tile: Vector2i) -> bool:
-	return Rect2i(0, 0, COLS, ROWS).has_point(tile) and tile not in WATER and tile not in ROCKS
+	if tile.y < 0 or tile.y >= terrain.size() or tile.x < 0:
+		return false
+	var row: String = terrain[tile.y]
+	return tile.x < row.length() and row[tile.x] in ["g", "."]
 
 
-func _gui_input(event: InputEvent) -> void:
-	var click := event as InputEventMouseButton
-	if click == null or not click.pressed or click.button_index != MOUSE_BUTTON_LEFT:
+func walk(direction: Vector2i) -> void:
+	if _walk_tween and _walk_tween.is_running():
 		return
-	var cell := _cell_size()
-	var target := Vector2i(((click.position - _origin(cell)) / cell).floor())
-	var direction := target - player
 	if absi(direction.x) + absi(direction.y) == 1:
-		walk(direction)
-		accept_event()
+		_move_to(player + direction)
+
+
+func _move_to(target: Vector2i) -> void:
+	if not can_stand(target):
+		return
+	_direction = target - player
+	if markers.has(target):
+		marker_entered.emit(markers[target])
+		return
+	player = target
+	_walk_tween = create_tween()
+	_walk_tween.tween_method(_set_display_position, _display_position, Vector2(player), STEP_TIME)
+
+
+func _set_display_position(position_in_tiles: Vector2) -> void:
+	_display_position = position_in_tiles
+	queue_redraw()
 
 
 func _cell_size() -> float:
-	return maxf(1.0, floorf(minf(size.x / COLS, size.y / ROWS)))
+	return maxf(1.0, floorf(minf(size.x / terrain[0].length(), size.y / terrain.size())))
 
 
 func _origin(cell: float) -> Vector2:
-	return ((size - Vector2(COLS, ROWS) * cell) * 0.5).floor()
+	return ((size - Vector2(terrain[0].length(), terrain.size()) * cell) * 0.5).floor()
 
 
 func _draw() -> void:
-	draw_rect(Rect2(Vector2.ZERO, size), Color("#0c2223"))
+	draw_rect(Rect2(Vector2.ZERO, size), Color("#142524"))
+	if terrain.is_empty():
+		return
 	var cell := _cell_size()
 	var origin := _origin(cell)
-	var grass := [Color("#21614e"), Color("#236650"), Color("#286b53"), Color("#215b4d")]
-	for y in range(ROWS):
-		for x in range(COLS):
-			var tile := Vector2i(x, y)
-			var p := origin + Vector2(tile) * cell
-			var variation := (x * 13 + y * 7 + x * y) % grass.size()
-			draw_rect(Rect2(p, Vector2.ONE * cell), grass[variation])
-			if tile in WATER:
-				_draw_water(p, cell, variation)
-			elif tile in ROCKS:
-				_draw_tree(p, cell, variation)
-			elif y == 7 or (x == 9 and y > 2) or (y == 3 and x >= 3 and x <= 18):
-				draw_rect(Rect2(p + Vector2.ONE * cell * 0.09, Vector2.ONE * cell * 0.82), Color("#778354"))
-				draw_circle(p + Vector2(cell * 0.31, cell * 0.62), cell * 0.031, Color("#b4aa70"))
-			else:
-				var tuft := p + Vector2(cell * (0.27 + 0.13 * variation), cell * 0.73)
-				draw_line(tuft, tuft + Vector2(-0.09, -0.15) * cell, Color("#438e6a"), 2.0)
-				draw_line(tuft, tuft + Vector2(0.08, -0.19) * cell, Color("#51a97e"), 2.0)
-				if (x + y * 2) % 11 == 0:
-					draw_circle(tuft + Vector2(0.12, -0.22) * cell, cell * 0.045, Color("#e4bf7c"))
-	_draw_hut(origin + Vector2(HUT) * cell, cell)
-	for tile in encounters:
-		var species: String = encounters[tile]
-		var center := origin + (Vector2(tile) + Vector2(0.5, 0.54)) * cell
-		var alpha := 0.42 if species in captured else 1.0
-		draw_circle(center, cell * 0.42, Color(0.045, 0.16, 0.15, 0.82))
-		draw_arc(center, cell * 0.41, 0.0, TAU, 24, Color(0.99, 0.77, 0.45, alpha), 1.5, true)
-		var portrait: Texture2D = portraits.get(species)
-		if portrait != null:
-			var extent := Vector2.ONE * cell * 0.88
-			draw_texture_rect(portrait, Rect2(center - extent * 0.5, extent), false, Color(1, 1, 1, alpha))
-	_draw_player(origin + (Vector2(player) + Vector2(0.5, 0.5)) * cell, cell)
+	for y in terrain.size():
+		for x in terrain[y].length():
+			_draw_tile(Vector2i(x, y), Vector2(x, y) * cell + origin, cell)
+	draw_rect(Rect2(origin - Vector2.ONE, Vector2(terrain[0].length(), terrain.size()) * cell + Vector2(2, 2)), Color("#9c986b"), false)
+	for tile in markers:
+		_draw_marker(markers[tile], origin + (Vector2(tile) + Vector2(0.5, 0.5)) * cell, cell)
+	_draw_player(origin + (_display_position + Vector2(0.5, 0.5)) * cell, cell)
 
 
-func _draw_water(p: Vector2, cell: float, variation: int) -> void:
-	draw_rect(Rect2(p, Vector2.ONE * cell), Color("#235468"))
-	var wave := p + Vector2(0.2, 0.34 + variation * 0.12) * cell
-	draw_line(wave, wave + Vector2(0.55, 0.0) * cell, Color("#479496"), 2.0)
-	draw_line(wave + Vector2(0.08, 0.1) * cell, wave + Vector2(0.35, 0.1) * cell, Color("#34727d"), 1.0)
+func _draw_tile(tile: Vector2i, p: Vector2, cell: float) -> void:
+	var kind: String = terrain[tile.y][tile.x]
+	var shade := float(posmod(tile.x * 17 + tile.y * 13 + tile.x * tile.y, 7)) / 100.0
+	var bounds := Rect2(p, Vector2.ONE * cell)
+	match kind:
+		"~":
+			draw_rect(bounds, water.lightened(shade))
+			draw_line(p + Vector2(0.18, 0.36) * cell, p + Vector2(0.66, 0.36) * cell, water.lightened(0.21), 1)
+			draw_line(p + Vector2(0.46, 0.74) * cell, p + Vector2(0.84, 0.74) * cell, water.lightened(0.13), 1)
+		"#":
+			draw_rect(bounds, stone.darkened(shade))
+			draw_rect(Rect2(p + Vector2(0.13, 0.26) * cell, Vector2(0.68, 0.57) * cell), stone.lightened(0.12))
+			draw_rect(Rect2(p + Vector2(0.22, 0.16) * cell, Vector2(0.52, 0.38) * cell), stone.lightened(0.24))
+			draw_rect(Rect2(p + Vector2(0.25, 0.20) * cell, Vector2(0.31, 0.09) * cell), stone.lightened(0.34))
+		".":
+			draw_rect(bounds, path_color.darkened(shade))
+			draw_rect(Rect2(p + Vector2(0.14, 0.33) * cell, Vector2(0.22, 0.09) * cell), path_color.lightened(0.13))
+			draw_rect(Rect2(p + Vector2(0.67, 0.74) * cell, Vector2(0.13, 0.07) * cell), path_color.darkened(0.16))
+		_:
+			draw_rect(bounds, ground.darkened(shade))
+			var tuft := p + Vector2(0.26 + shade * 5, 0.72) * cell
+			draw_line(tuft, tuft - Vector2(0.10, 0.16) * cell, ground.lightened(0.19), 2)
+			draw_line(tuft, tuft + Vector2(0.09, -0.22) * cell, ground.lightened(0.29), 2)
+			if shade > 0.045:
+				draw_rect(Rect2(p + Vector2(0.65, 0.26) * cell, Vector2.ONE * cell * 0.075), Color("#d5bb85"))
 
 
-func _draw_tree(p: Vector2, cell: float, variation: int) -> void:
-	var center := p + Vector2(0.5, 0.44) * cell
-	draw_circle(center + Vector2(0.02, 0.16) * cell, cell * 0.37, Color("#143e38"))
-	draw_rect(Rect2(center + Vector2(-0.06, 0.15) * cell, Vector2(0.14, 0.29) * cell), Color("#6b614b"))
-	draw_circle(center, cell * 0.36, Color("#164b43"))
-	draw_circle(center + Vector2(-0.1, -0.11) * cell, cell * 0.25, Color("#327458").lightened(0.025 * variation))
-	draw_circle(center + Vector2(0.06, -0.16) * cell, cell * 0.17, Color("#3b8665"))
-
-
-func _draw_hut(p: Vector2, cell: float) -> void:
-	draw_rect(Rect2(p + Vector2(0.14, 0.35) * cell, Vector2(0.72, 0.58) * cell), Color("#a88460"))
-	draw_colored_polygon(PackedVector2Array([p + Vector2(0.03, 0.48) * cell, p + Vector2(0.5, 0.03) * cell, p + Vector2(0.96, 0.48) * cell]), Color("#d59661"))
-	draw_rect(Rect2(p + Vector2(0.39, 0.61) * cell, Vector2(0.22, 0.32) * cell), Color("#47353a"))
-	draw_rect(Rect2(p + Vector2(0.21, 0.57) * cell, Vector2(0.13, 0.14) * cell), Color("#f8d782"))
+func _draw_marker(marker: Dictionary, center: Vector2, cell: float) -> void:
+	var kind: String = marker["kind"]
+	var tint := Color("#edc382")
+	match kind:
+		"wild", "guardian":
+			tint = Color("#f18e78") if kind == "guardian" else Color("#e2d58d")
+			draw_circle(center, cell * 0.43, Color("#203531"))
+			draw_arc(center, cell * 0.40, 0, TAU, 20, tint, 2, true)
+			var art: Texture2D = portraits.get(marker["species"])
+			if art != null:
+				var extent := Vector2.ONE * cell * 0.90
+				draw_texture_rect(art, Rect2(center - extent / 2, extent), false)
+		"portal":
+			if marker.get("locked", false):
+				tint = Color("#aaa69b")
+			draw_rect(Rect2(center - Vector2(0.44, 0.41) * cell, Vector2(0.88, 0.86) * cell), Color("#354745"))
+			draw_rect(Rect2(center - Vector2(0.32, 0.33) * cell, Vector2(0.64, 0.75) * cell), tint)
+			draw_rect(Rect2(center - Vector2(0.22, 0.22) * cell, Vector2(0.44, 0.64) * cell), Color("#36464c") if marker.get("locked", false) else Color("#467579"))
+			draw_rect(Rect2(center - Vector2(0.13, -0.03) * cell, Vector2(0.26, 0.17) * cell), tint.darkened(0.16))
+		"rest", "fusion":
+			tint = Color("#b7d9be") if kind == "rest" else Color("#d9bbdc")
+			draw_rect(Rect2(center - Vector2(0.33, 0.14) * cell, Vector2(0.66, 0.48) * cell), Color("#d2bb90"))
+			draw_colored_polygon(PackedVector2Array([center + Vector2(-0.47, -0.08) * cell, center + Vector2(0, -0.49) * cell, center + Vector2(0.47, -0.08) * cell]), tint.darkened(0.30))
+			draw_rect(Rect2(center - Vector2(0.105, 0.0) * cell, Vector2(0.21, 0.34) * cell), Color("#57484c"))
+	if marker.has("label"):
+		var font := ThemeDB.fallback_font
+		var label: String = marker["label"]
+		var label_width := font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x
+		var label_y := center.y + cell * 0.79
+		if label_y + 6 > size.y:
+			label_y = center.y - cell * 0.43
+		var baseline := Vector2(center.x - label_width / 2, label_y)
+		draw_rect(Rect2(baseline + Vector2(-5, -14), Vector2(label_width + 10, 20)), Color("#172929"))
+		draw_string(font, baseline, label, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, tint)
 
 
 func _draw_player(center: Vector2, cell: float) -> void:
-	draw_circle(center + Vector2(0.0, 0.29) * cell, cell * 0.24, Color("#173a3d"))
-	draw_rect(Rect2(center + Vector2(-0.18, 0.02) * cell, Vector2(0.36, 0.28) * cell), Color("#ba694b"))
-	draw_circle(center, cell * 0.206, Color("#f3c690"))
-	draw_rect(Rect2(center + Vector2(-0.25, -0.16) * cell, Vector2(0.50, 0.12) * cell), Color("#473c55"))
-	draw_rect(Rect2(center + Vector2(-0.16, -0.29) * cell, Vector2(0.32, 0.17) * cell), Color("#655470"))
-	draw_circle(center + Vector2(0.064, 0.013) * cell, cell * 0.025, Color("#392f3b"))
+	var p := center.round()
+	draw_rect(Rect2(p + Vector2(-0.28, 0.26) * cell, Vector2(0.56, 0.15) * cell), Color("#243731"))
+	draw_rect(Rect2(p + Vector2(-0.20, 0.13) * cell, Vector2(0.40, 0.20) * cell), Color("#524460"))
+	draw_rect(Rect2(p + Vector2(-0.22, -0.03) * cell, Vector2(0.44, 0.26) * cell), Color("#bf7459"))
+	draw_rect(Rect2(p + Vector2(-0.18, -0.22) * cell, Vector2(0.36, 0.27) * cell), Color("#f1c895"))
+	draw_rect(Rect2(p + Vector2(-0.27, -0.24) * cell, Vector2(0.54, 0.10) * cell), Color("#493d57"))
+	draw_rect(Rect2(p + Vector2(-0.17, -0.38) * cell, Vector2(0.34, 0.16) * cell), Color("#807196"))
+	if _direction != Vector2i.UP:
+		var eye_offset := float(_direction.x) * 0.07
+		for eye in [-0.10, 0.06]:
+			draw_rect(Rect2(p + Vector2(eye + eye_offset, -0.09) * cell, Vector2.ONE * cell * 0.055), Color("#432f39"))

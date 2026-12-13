@@ -1,35 +1,53 @@
 extends Control
 
 const Field := preload("res://scripts/field.gd")
+const Stage := preload("res://scripts/battle_stage.gd")
 const BESTIARY_PAGE_SIZE := 10
 const SAVE_PATH := "user://expedition.json"
-const INK := Color("#e9f3e5")
-const MUTED := Color("#b0c8bb")
+const PARTY_LIMIT := 3
+const SUPPLY_LIMIT := 4
+const SKILL_LIMIT := 2
+const INK := Color("#f1ead4")
+const MUTED := Color("#b9c8b7")
 const AMBER := Color("#f3be79")
 
-enum Page { FIELD, BATTLE, BESTIARY, FUSION }
+enum Page { FIELD, BATTLE, PARTY, BESTIARY, FUSION }
+enum Command { ATTACK, SKILL, GUARD }
 
 var catalog: Dictionary
 var monsters: Dictionary
+var areas: Dictionary
 var team: Array[String] = []
-var active := ""
+var party: Array[String] = []
+var hp: Dictionary = {}
+var xp: Dictionary = {}
+var cleared: Array[String] = []
+var fruit := SUPPLY_LIMIT
+var area_id := "camp"
 var page := Page.FIELD
 var bestiary_page := 0
+
+var battle: Dictionary = {}
 var enemy := ""
 var enemy_hp := 0
-var ally_hp := 0
+var enemy_max_hp := 0
+var battle_turn := 1
+var commands: Dictionary = {}
+var skill_uses: Dictionary = {}
 var battle_done := false
 var battle_note := ""
 
 var stack: Control
+var field_view: HBoxContainer
 var field: Field
+var walk_repeat: Timer
+var held_direction := Vector2i.ZERO
 var panel: PanelContainer
+var party_button: Button
 var bestiary_button: Button
-var fusion_button: Button
 var save_button: Button
 var status_line: Label
 var guide_line: Label
-var enemy_portrait: TextureRect
 
 
 func _ready() -> void:
@@ -39,16 +57,17 @@ func _ready() -> void:
 		return
 	catalog = parsed
 	monsters = catalog["monsters"]
-	active = catalog["starter"]
-	team = [active]
+	areas = catalog["areas"]
+	_add_monster(catalog["starter"])
 	_build_shell()
+	_enter_area("camp")
 	_load_save()
-	_show_field("道を歩いて、光る輪のまものに近づこう。")
+	_show_field(_objective())
 
 
 func _build_shell() -> void:
 	var backdrop := ColorRect.new()
-	backdrop.color = Color("#0e2022")
+	backdrop.color = Color("#142524")
 	backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(backdrop)
 	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -60,43 +79,94 @@ func _build_shell() -> void:
 		margin.add_theme_constant_override("margin_" + side, 24)
 
 	var shell := VBoxContainer.new()
-	shell.add_theme_constant_override("separation", 11)
+	shell.add_theme_constant_override("separation", 9)
 	margin.add_child(shell)
 
 	var header := HBoxContainer.new()
-	header.add_theme_constant_override("separation", 9)
+	header.add_theme_constant_override("separation", 8)
 	shell.add_child(header)
-	var title := _label("霧枝の群島", 33, AMBER)
+	var title := _label("霧枝の群島", 31, AMBER)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(title)
+	party_button = _button("編成", func(): _toggle_page(Page.PARTY))
 	bestiary_button = _button("図鑑", func(): _toggle_page(Page.BESTIARY))
-	fusion_button = _button("配合", func(): _toggle_page(Page.FUSION))
 	save_button = _button("保存", _manual_save)
-	for button in [bestiary_button, fusion_button, save_button]:
+	for button in [party_button, bestiary_button, save_button]:
 		header.add_child(button)
-	status_line = _label("", 16, MUTED)
+
+	status_line = _label("", 17, MUTED)
 	shell.add_child(status_line)
 
 	stack = Control.new()
 	stack.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	shell.add_child(stack)
-
+	field_view = HBoxContainer.new()
+	field_view.add_theme_constant_override("separation", 11)
+	stack.add_child(field_view)
+	field_view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	field_view.add_child(_build_direction_pad())
 	field = Field.new()
-	for encounter in catalog["encounters"]:
-		var cell: Array = encounter["cell"]
-		var tile := Vector2i(int(cell[0]), int(cell[1]))
-		var species: String = encounter["species"]
-		if field.can_stand(tile) and monsters.has(species):
-			field.encounters[tile] = species
-			field.portraits[species] = _texture_of(species)
-	field.encounter_requested.connect(_start_battle)
-	stack.add_child(field)
-	field.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	field.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	field.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	field.marker_entered.connect(_on_marker)
+	field_view.add_child(field)
+	walk_repeat = Timer.new()
+	walk_repeat.wait_time = Field.STEP_TIME + 0.04
+	walk_repeat.timeout.connect(func(): field.walk(held_direction))
+	add_child(walk_repeat)
 
 	guide_line = _label("", 16, AMBER)
 	guide_line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	guide_line.custom_minimum_size.y = 46
+	guide_line.custom_minimum_size.y = 47
 	shell.add_child(guide_line)
+
+
+func _build_direction_pad() -> CenterContainer:
+	var holder := CenterContainer.new()
+	var grid := GridContainer.new()
+	grid.columns = 3
+	grid.add_theme_constant_override("h_separation", 3)
+	grid.add_theme_constant_override("v_separation", 3)
+	holder.add_child(grid)
+	var keys := {1: Vector2i.UP, 3: Vector2i.LEFT, 5: Vector2i.RIGHT, 7: Vector2i.DOWN}
+	var arrows := {1: "▲", 3: "◀", 5: "▶", 7: "▼"}
+	for slot in 9:
+		if not keys.has(slot):
+			var space := Control.new()
+			space.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			grid.add_child(space)
+			continue
+		var direction: Vector2i = keys[slot]
+		var button := _button(arrows[slot], Callable())
+		button.custom_minimum_size = Vector2(70, 70)
+		button.add_theme_font_size_override("font_size", 25)
+		button.button_down.connect(_start_walking.bind(direction))
+		button.button_up.connect(_release_direction.bind(direction))
+		grid.add_child(button)
+	return holder
+
+
+func _start_walking(direction: Vector2i) -> void:
+	if page != Page.FIELD:
+		return
+	held_direction = direction
+	walk_repeat.start()
+	field.walk(direction)
+
+
+func _release_direction(direction: Vector2i) -> void:
+	if held_direction == direction:
+		_stop_repeating_walk()
+
+
+func _stop_repeating_walk() -> void:
+	held_direction = Vector2i.ZERO
+	walk_repeat.stop()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and is_instance_valid(walk_repeat):
+		_stop_repeating_walk()
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -118,134 +188,365 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
+func _objective() -> String:
+	if "ridge" not in cleared:
+		return "若葉の丘で仲間を集め、丘の番人に挑もう。"
+	if "shore" not in cleared:
+		return "潮音の門が開いた。入り江の番人に挑もう。"
+	return "ふたつの門を踏破した。図鑑の空欄は探索と配合で埋められる。"
+
+
 func _refresh_status() -> void:
-	status_line.text = "先頭  %s     /     仲間  %d / %d" % [_name_of(active), team.size(), monsters.size()]
-	bestiary_button.text = "探索に戻る" if page == Page.BESTIARY else "図鑑"
-	fusion_button.text = "探索に戻る" if page == Page.FUSION else "配合"
-	bestiary_button.disabled = page == Page.BATTLE
-	fusion_button.disabled = page == Page.BATTLE
-	save_button.disabled = page == Page.BATTLE
+	var area_name: String = areas[area_id]["name"]
+	status_line.text = "%s   /   出撃 %d/%d   /   仲間 %d/%d   /   木の実 %d" % [
+		area_name, party.size(), PARTY_LIMIT, team.size(), monsters.size(), fruit,
+	]
+	party_button.text = "戻る" if page == Page.PARTY else "編成"
+	bestiary_button.text = "戻る" if page == Page.BESTIARY else "図鑑"
+	for button in [party_button, bestiary_button, save_button]:
+		button.disabled = page == Page.BATTLE
 
 
 func _show_field(message: String) -> void:
 	page = Page.FIELD
 	_clear_panel()
-	field.show()
-	field.captured = team.duplicate()
-	field.queue_redraw()
+	field_view.show()
 	_refresh_status()
-	var movement := "隣のマスをタップ" if OS.has_feature("mobile") else "WASD・矢印キー / 隣のマスをクリック"
-	guide_line.text = message + "\n移動  " + movement
+	guide_line.text = message + "\n移動   十字キーを押す・長押し" + ("" if OS.has_feature("mobile") else " / WASD・矢印キー")
 
 
 func _toggle_page(target: Page) -> void:
 	if page == target:
-		_show_field("探索へ戻った。")
-	elif target == Page.BESTIARY:
-		_show_bestiary()
+		_show_field(_objective())
+	elif target == Page.PARTY:
+		_show_party()
 	else:
-		_show_fusion()
+		_show_bestiary()
 
 
-func _start_battle(id: String) -> void:
+func _enter_area(id: String, arrival := Vector2i(-1, -1)) -> void:
+	area_id = id
+	var area: Dictionary = areas[id]
+	var markers := {}
+	for item in area["markers"]:
+		var marker: Dictionary = item.duplicate()
+		var kind: String = marker["kind"]
+		if kind == "guardian" and id in cleared:
+			continue
+		if kind == "portal":
+			marker["locked"] = not str(marker.get("needs", "")).is_empty() and marker["needs"] not in cleared
+		if marker.has("species"):
+			var species: String = marker["species"]
+			field.portraits[species] = _texture_of(species)
+		markers[_tile_from(marker["cell"], Vector2i.ZERO)] = marker
+	var entry := _tile_from(area["entry"], Vector2i.ZERO)
+	field.set_area(area, entry, markers)
+	if field.can_stand(arrival) and not markers.has(arrival):
+		field.player = arrival
+		field.stop_walking()
+
+
+func _on_marker(marker: Dictionary) -> void:
 	if page != Page.FIELD:
 		return
+	_stop_repeating_walk()
+	match marker["kind"]:
+		"portal":
+			if marker["locked"]:
+				_show_field("丘の番人を倒すと、潮音の門が開く。")
+				return
+			_enter_area(marker["to"], _tile_from(marker.get("arrival"), Vector2i(-1, -1)))
+			_show_field(_objective() + " " + _save_feedback())
+		"rest":
+			_restore_supplies()
+			_show_field("仲間のHPと木の実が回復した。 " + _save_feedback())
+		"fusion":
+			_show_fusion()
+		"wild", "guardian":
+			_start_battle(marker)
+
+
+func _restore_supplies() -> void:
+	fruit = SUPPLY_LIMIT
+	for id in team:
+		hp[id] = _max_hp(id)
+
+
+func _add_monster(id: String) -> void:
+	if id in team:
+		return
+	team.append(id)
+	xp[id] = 0
+	hp[id] = _max_hp(id)
+	if party.size() < PARTY_LIMIT:
+		party.append(id)
+
+
+func _start_battle(marker: Dictionary) -> void:
+	var id: String = marker["species"]
+	battle = marker
 	enemy = id
-	enemy_hp = _stat(enemy, "hp")
-	ally_hp = _stat(active, "hp")
+	enemy_max_hp = int(marker.get("hp", _stat(id, "hp")))
+	enemy_hp = enemy_max_hp
 	battle_done = false
+	battle_turn = 1
+	commands.clear()
+	skill_uses.clear()
+	for member in party:
+		skill_uses[member] = SKILL_LIMIT
+	if _living_party().is_empty():
+		_retreat_to_camp("戦える仲間がいない。休憩所へ戻った。")
+		return
 	battle_note = "%sが現れた。" % _name_of(enemy)
 	_show_battle()
 
 
-func _show_battle() -> void:
-	var view := _new_panel(Page.BATTLE, "野生のまもの")
-	var encounter := HBoxContainer.new()
-	encounter.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	encounter.add_theme_constant_override("separation", 18)
-	view.add_child(encounter)
+func _living_party() -> Array[String]:
+	var living: Array[String] = []
+	for id in party:
+		if hp[id] > 0:
+			living.append(id)
+	return living
 
-	var ally_card := _combat_card(active, ally_hp, "仲間", false)
-	var foe_card := _combat_card(enemy, enemy_hp, "相手", true)
-	encounter.add_child(ally_card)
-	encounter.add_child(foe_card)
+
+func _next_member() -> String:
+	for member in _living_party():
+		if not commands.has(member):
+			return member
+	return ""
+
+
+func _show_battle() -> void:
+	var title := "番人との戦い" if battle["kind"] == "guardian" else "野生のまもの"
+	var view := _new_panel(Page.BATTLE, title + "   /   %dターン目" % battle_turn)
+	var stage := Stage.new()
+	stage.palette = areas[area_id]["palette"]
+	stage.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	view.add_child(stage)
+
+	var foe := VBoxContainer.new()
+	foe.add_theme_constant_override("separation", 2)
+	stage.add_child(foe)
+	foe.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	foe.offset_left = 150
+	foe.offset_right = -150
+	foe.offset_top = 6
+	foe.offset_bottom = -8
+	var art := _portrait(enemy, Vector2(90, 70))
+	art.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	if enemy_hp == 0:
+		art.modulate = Color(0.80, 0.72, 0.70, 0.44)
+	foe.add_child(art)
+	var caption := _label("%s     HP %d / %d" % [_name_of(enemy), enemy_hp, enemy_max_hp], 19, INK)
+	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	foe.add_child(caption)
+	var bar := _hp_bar(enemy_hp, enemy_max_hp, Color("#ef9a7a"))
+	bar.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	bar.custom_minimum_size.x = 180
+	foe.add_child(bar)
+
+	var roster := HBoxContainer.new()
+	roster.add_theme_constant_override("separation", 8)
+	view.add_child(roster)
+	var next := _next_member() if not battle_done else ""
+	for member in party:
+		roster.add_child(_combat_status(member, member == next))
 
 	var actions := HBoxContainer.new()
-	actions.alignment = BoxContainer.ALIGNMENT_CENTER
-	actions.add_theme_constant_override("separation", 10)
+	actions.add_theme_constant_override("separation", 8)
 	view.add_child(actions)
 	if battle_done:
-		actions.add_child(_button("探索に戻る", func(): _show_field("探索を続けよう。")))
+		actions.add_child(_button("探索に戻る", func(): _show_field(_objective())))
 	else:
-		actions.add_child(_button("攻撃", _attack))
-		var recruit := _button("仲間にする", _recruit)
-		recruit.disabled = enemy_hp * 2 > _stat(enemy, "hp") or enemy in team
+		actions.add_child(_button("攻撃", _queue_command.bind(Command.ATTACK)))
+		var skill := _button("技 %d" % int(skill_uses.get(next, 0)), _queue_command.bind(Command.SKILL))
+		skill.disabled = skill_uses.get(next, 0) <= 0
+		actions.add_child(skill)
+		actions.add_child(_button("防御", _queue_command.bind(Command.GUARD)))
+		var recruit := _button("仲間にする", _recruit.bind(false))
+		recruit.disabled = not _can_recruit(false)
 		actions.add_child(recruit)
-		actions.add_child(_button("退く", func(): _show_field("少し距離を取った。")))
+		var use_fruit := _button("木の実で誘う", _recruit.bind(true))
+		use_fruit.disabled = not _can_recruit(true)
+		actions.add_child(use_fruit)
+		actions.add_child(_button("逃げる", func(): _show_field("まものから離れた。")))
 	guide_line.text = battle_note
-	if not battle_done and enemy not in team:
-		guide_line.text += "  相手のHPが半分以下になると仲間にできる。"
+	if not next.is_empty():
+		guide_line.text += "\n%sの行動を選択。 野生のまものはHPを減らすと誘える。" % _name_of(next)
 
 
-func _combat_card(id: String, hp: int, role: String, is_enemy: bool) -> VBoxContainer:
-	var card := VBoxContainer.new()
+func _combat_status(id: String, selected: bool) -> PanelContainer:
+	var card := PanelContainer.new()
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	card.add_theme_constant_override("separation", 7)
-
-	var role_label := _label(role, 14, MUTED)
-	role_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	card.add_child(role_label)
-	var art := _portrait(id, Vector2(110, 132) if is_enemy else Vector2(90, 98))
-	art.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	card.add_child(art)
-	if is_enemy:
-		enemy_portrait = art
-	var name_and_hp := _label("%s   %d / %d" % [_name_of(id), hp, _stat(id, "hp")], 18, INK)
-	name_and_hp.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	card.add_child(name_and_hp)
-
-	var bar := ProgressBar.new()
-	bar.max_value = _stat(id, "hp")
-	bar.value = hp
-	bar.show_percentage = false
-	bar.custom_minimum_size.y = 10
-	bar.add_theme_stylebox_override("background", _style(Color("#182d30"), 5))
-	var hp_color := Color("#d59a6c") if is_enemy else Color("#73bda4")
-	bar.add_theme_stylebox_override("fill", _style(hp_color, 5))
-	card.add_child(bar)
+	var frame := _style(Color("#324c44") if selected else Color("#243a37"), 6)
+	frame.border_color = AMBER if selected else Color("#536955")
+	frame.set_border_width_all(1)
+	frame.content_margin_left = 9
+	frame.content_margin_right = 9
+	frame.content_margin_top = 5
+	frame.content_margin_bottom = 5
+	card.add_theme_stylebox_override("panel", frame)
+	var line := HBoxContainer.new()
+	card.add_child(line)
+	line.add_child(_portrait(id, Vector2(47, 46)))
+	var stats := VBoxContainer.new()
+	stats.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	line.add_child(stats)
+	stats.add_child(_label("%s  Lv.%d" % [_name_of(id), _level(id)], 15, INK))
+	var current: int = hp[id]
+	var status := "%d / %d" % [current, _max_hp(id)] if current > 0 else "戦闘不能"
+	if not battle_done and commands.has(id):
+		status += "  入力済み"
+	stats.add_child(_label(status, 14, MUTED))
+	stats.add_child(_hp_bar(current, _max_hp(id), Color("#9bc498")))
 	return card
 
 
-func _attack() -> void:
+func _hp_bar(value: int, maximum: int, tint: Color) -> ProgressBar:
+	var bar := ProgressBar.new()
+	bar.max_value = maximum
+	bar.value = value
+	bar.show_percentage = false
+	bar.custom_minimum_size.y = 6
+	bar.add_theme_stylebox_override("background", _style(Color("#172729"), 3))
+	bar.add_theme_stylebox_override("fill", _style(tint, 3))
+	return bar
+
+
+func _queue_command(action: Command) -> void:
 	if page != Page.BATTLE or battle_done:
 		return
-	var damage := _stat(active, "attack")
-	enemy_hp = maxi(0, enemy_hp - damage)
-	battle_note = "%sに %d ダメージ。" % [_name_of(enemy), damage]
-	if enemy_hp == 0:
-		battle_done = true
-		battle_note += " 戦闘に勝利した。"
-	else:
-		var counter := maxi(1, int(_stat(enemy, "attack") * 0.65))
-		ally_hp = maxi(0, ally_hp - counter)
-		battle_note += " 反撃で %d ダメージ。" % counter
-		if ally_hp == 0:
-			battle_done = true
-			field.player = Field.START
-			battle_note += " 先頭が倒れたので小屋へ引き返した。"
-	_show_battle()
-	if enemy_portrait != null:
-		enemy_portrait.modulate = Color(1, 0.48, 0.38)
-		create_tween().tween_property(enemy_portrait, "modulate", Color.WHITE, 0.21)
-
-
-func _recruit() -> void:
-	if page != Page.BATTLE or battle_done or enemy in team or enemy_hp * 2 > _stat(enemy, "hp"):
+	var member := _next_member()
+	if member.is_empty() or (action == Command.SKILL and skill_uses[member] <= 0):
 		return
-	team.append(enemy)
-	battle_done = true
-	battle_note = "%sが仲間になった！ %s" % [_name_of(enemy), _save_feedback()]
+	commands[member] = action
+	if _next_member().is_empty():
+		_resolve_turn()
+	else:
+		_show_battle()
+
+
+func _resolve_turn() -> void:
+	var dealt := 0
+	for member in _living_party():
+		var action: Command = commands[member]
+		if action == Command.GUARD:
+			continue
+		var damage := _stat(member, "attack") + (_level(member) - 1) * 2
+		if action == Command.SKILL:
+			skill_uses[member] -= 1
+			damage = roundi(damage * 1.45)
+		var hit := mini(enemy_hp, damage)
+		enemy_hp -= hit
+		dealt += hit
+		if enemy_hp == 0:
+			_finish_battle(false)
+			return
+	var live := _living_party()
+	var target := live[(battle_turn - 1) % live.size()]
+	var counter := int(battle.get("attack", maxi(1, roundi(_stat(enemy, "attack") * 0.65))))
+	if commands[target] == Command.GUARD:
+		counter = maxi(1, ceili(counter / 2.0))
+	hp[target] = maxi(0, hp[target] - counter)
+	if _living_party().is_empty():
+		_retreat_to_camp("全員が倒れた。休憩所へ戻って体勢を立て直した。")
+		return
+	battle_note = "%dダメージ。%sは反撃で%dダメージを受けた。" % [dealt, _name_of(target), counter]
+	commands.clear()
+	battle_turn += 1
 	_show_battle()
+
+
+func _can_recruit(with_fruit: bool) -> bool:
+	if enemy in team or battle.get("kind") != "wild" or enemy_hp <= 0:
+		return false
+	if with_fruit and fruit <= 0:
+		return false
+	return enemy_hp * 100 <= enemy_max_hp * (75 if with_fruit else 45)
+
+
+func _recruit(with_fruit: bool) -> void:
+	if page != Page.BATTLE or battle_done or not _can_recruit(with_fruit):
+		return
+	if with_fruit:
+		fruit -= 1
+	_finish_battle(true)
+
+
+func _finish_battle(recruited: bool) -> void:
+	var guardian: bool = battle["kind"] == "guardian"
+	var reward := 15 if guardian else 8
+	var leveled: Array[String] = []
+	for id in _living_party():
+		var before := _level(id)
+		xp[id] += reward
+		var gain := _level(id) - before
+		if gain > 0:
+			hp[id] += gain * 4
+			leveled.append(_name_of(id))
+	if recruited:
+		_add_monster(enemy)
+		battle_note = "%sが仲間になった！" % _name_of(enemy)
+	else:
+		battle_note = "%sに勝利した。" % _name_of(enemy)
+	if guardian and area_id not in cleared:
+		cleared.append(area_id)
+		_enter_area(area_id, field.player)
+		battle_note += " " + _objective()
+	battle_note += " 経験値 +%d。" % reward
+	if not leveled.is_empty():
+		battle_note += " %sのレベルが上がった。" % "・".join(leveled)
+	battle_note += " " + _save_feedback()
+	battle_done = true
+	commands.clear()
+	_show_battle()
+
+
+func _retreat_to_camp(message: String) -> void:
+	_enter_area("camp")
+	_restore_supplies()
+	_show_field(message + " " + _save_feedback())
+
+
+func _show_party(message := "出撃メンバーは最大3体。外した仲間は控えに残る。") -> void:
+	var view := _new_panel(Page.PARTY, "出撃メンバー")
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	view.add_child(scroll)
+	var rows := VBoxContainer.new()
+	rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rows.add_theme_constant_override("separation", 6)
+	scroll.add_child(rows)
+	var ordered := party.duplicate()
+	for id in team:
+		if id not in party:
+			ordered.append(id)
+	for id in ordered:
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 10)
+		rows.add_child(row)
+		row.add_child(_portrait(id, Vector2(44, 44)))
+		var tag := "出撃 %d" % (party.find(id) + 1) if id in party else "控え"
+		var caption := _label("%s   %s   Lv.%d    HP %d/%d" % [tag, _name_of(id), _level(id), hp[id], _max_hp(id)], 17, INK)
+		caption.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(caption)
+		var action := _button("外す" if id in party else "編成する", _change_party.bind(id))
+		action.disabled = (party.size() == 1 if id in party else party.size() == PARTY_LIMIT)
+		row.add_child(action)
+	guide_line.text = message
+
+
+func _change_party(id: String) -> void:
+	if id not in team:
+		return
+	if id in party and party.size() > 1:
+		party.erase(id)
+	elif id not in party and party.size() < PARTY_LIMIT:
+		party.append(id)
+	else:
+		return
+	_show_party("出撃メンバーを変更した。 " + _save_feedback())
 
 
 func _show_bestiary() -> void:
@@ -276,9 +577,10 @@ func _show_bestiary() -> void:
 		var caption := _label(_name_of(id) if owned else "？？？", 14, INK if owned else MUTED)
 		caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		card.add_child(caption)
-		var select_leader := _button("先頭中" if id == active else "先頭にする", _set_active.bind(id))
-		select_leader.disabled = not owned or id == active
-		card.add_child(select_leader)
+		if owned:
+			var level_label := _label("Lv.%d" % _level(id), 14, MUTED)
+			level_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			card.add_child(level_label)
 	if page_count > 1:
 		var pagination := HBoxContainer.new()
 		pagination.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -290,21 +592,12 @@ func _show_bestiary() -> void:
 		pagination.add_child(previous)
 		pagination.add_child(_label("%d / %d" % [bestiary_page + 1, page_count], 14, MUTED))
 		pagination.add_child(following)
-	guide_line.text = "仲間を選んで「先頭にする」を押すと、次の戦闘に出る。"
+	guide_line.text = "仲間にしたまものを確認できる。出撃メンバーは「編成」で変更できる。"
 
 
 func _change_bestiary_page(step: int) -> void:
 	bestiary_page += step
 	_show_bestiary()
-
-
-func _set_active(id: String) -> void:
-	if id not in team:
-		return
-	active = id
-	var result := _save_feedback()
-	_show_bestiary()
-	guide_line.text = "%sが先頭になった。 %s" % [_name_of(id), result]
 
 
 func _show_fusion(message: String = "親にする2体を仲間にすると配合できる。配合後も親は仲間に残る。") -> void:
@@ -334,7 +627,7 @@ func _fuse(child: String) -> void:
 	for recipe in catalog["recipes"]:
 		var parents: Array = recipe["parents"]
 		if recipe["result"] == child and child not in team and parents[0] in team and parents[1] in team:
-			team.append(child)
+			_add_monster(child)
 			_show_fusion("%sが仲間になった。 %s" % [_name_of(child), _save_feedback()])
 			return
 
@@ -342,10 +635,12 @@ func _fuse(child: String) -> void:
 func _new_panel(next_page: Page, title: String) -> VBoxContainer:
 	page = next_page
 	_clear_panel()
-	field.hide()
+	_stop_repeating_walk()
+	field.stop_walking()
+	field_view.hide()
 	panel = PanelContainer.new()
-	var frame := _style(Color("#193538"), 18)
-	frame.border_color = Color("#3a645d")
+	var frame := _style(Color("#263b36"), 8)
+	frame.border_color = Color("#758063")
 	frame.set_border_width_all(1)
 	for side in [SIDE_LEFT, SIDE_RIGHT, SIDE_TOP, SIDE_BOTTOM]:
 		frame.set_content_margin(side, 15)
@@ -392,17 +687,18 @@ func _button(content: String, action: Callable) -> Button:
 	var button := Button.new()
 	button.text = content
 	button.focus_mode = Control.FOCUS_NONE
-	button.custom_minimum_size = Vector2(98, 36)
+	button.custom_minimum_size = Vector2(100, 42)
 	if OS.has_feature("mobile"):
-		button.custom_minimum_size.y = 44
+		button.custom_minimum_size.y = 48
 	button.add_theme_color_override("font_color", INK)
 	button.add_theme_color_override("font_hover_color", Color.WHITE)
 	button.add_theme_color_override("font_disabled_color", Color("#8aa9a0"))
-	button.add_theme_stylebox_override("normal", _style(Color("#2a514d"), 8))
-	button.add_theme_stylebox_override("hover", _style(Color("#376d61"), 8))
-	button.add_theme_stylebox_override("pressed", _style(Color("#21413e"), 8))
-	button.add_theme_stylebox_override("disabled", _style(Color("#223b3d"), 8))
-	button.pressed.connect(action)
+	button.add_theme_stylebox_override("normal", _style(Color("#38554b"), 5))
+	button.add_theme_stylebox_override("hover", _style(Color("#48705e"), 5))
+	button.add_theme_stylebox_override("pressed", _style(Color("#203a34"), 5))
+	button.add_theme_stylebox_override("disabled", _style(Color("#293d38"), 5))
+	if action.is_valid():
+		button.pressed.connect(action)
 	return button
 
 
@@ -421,12 +717,29 @@ func _name_of(id: String) -> String:
 	return str(monsters[id]["name"])
 
 
+func _level(id: String) -> int:
+	return mini(15, 1 + floori(float(xp.get(id, 0)) / 18.0))
+
+
+func _max_hp(id: String) -> int:
+	return _stat(id, "hp") + (_level(id) - 1) * 4
+
+
+func _tile_from(value: Variant, fallback: Vector2i) -> Vector2i:
+	if value is Array and value.size() == 2 and (value[0] is float or value[0] is int) and (value[1] is float or value[1] is int):
+		return Vector2i(int(value[0]), int(value[1]))
+	return fallback
+
+
 func _manual_save() -> void:
 	guide_line.text = _save_feedback()
 
 
 func _save_feedback() -> String:
-	var data := {"version": 1, "team": team, "active": active, "tile": [field.player.x, field.player.y]}
+	var data := {
+		"version": 2, "team": team, "party": party, "hp": hp, "xp": xp,
+		"area": area_id, "tile": [field.player.x, field.player.y], "cleared": cleared, "fruit": fruit,
+	}
 	var temp_path := SAVE_PATH + ".tmp"
 	var file := FileAccess.open(temp_path, FileAccess.WRITE)
 	if file == null:
@@ -444,18 +757,45 @@ func _load_save() -> void:
 	if not FileAccess.file_exists(SAVE_PATH):
 		return
 	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH))
-	if not data is Dictionary or data.get("version") != 1 or not data.get("team") is Array:
+	if not data is Dictionary or not data.get("team") is Array:
 		return
-	var restored: Array[String] = []
+	var version: Variant = data.get("version")
+	if version != 1 and version != 2:
+		return
+	var roster: Array[String] = []
 	for id in data["team"]:
-		if id is String and monsters.has(id) and id not in restored:
-			restored.append(id)
-	if restored.is_empty():
+		if id is String and monsters.has(id) and id not in roster:
+			roster.append(id)
+	if roster.is_empty():
 		return
-	team = restored
-	active = data.get("active", "") if data.get("active", "") in team else team[0]
-	var tile: Variant = data.get("tile")
-	if tile is Array and tile.size() == 2 and tile[0] is float and tile[1] is float:
-		var location := Vector2i(int(tile[0]), int(tile[1]))
-		if field.can_stand(location) and not field.encounters.has(location):
-			field.player = location
+	team = roster
+	party.clear()
+	hp.clear()
+	xp.clear()
+	var saved_xp: Dictionary = data["xp"] if data.get("xp") is Dictionary else {}
+	var saved_hp: Dictionary = data["hp"] if data.get("hp") is Dictionary else {}
+	for id in team:
+		xp[id] = clampi(int(saved_xp.get(id, 0)), 0, 270)
+		hp[id] = clampi(int(saved_hp.get(id, _max_hp(id))), 0, _max_hp(id))
+	if version == 1:
+		var lead: Variant = data.get("active")
+		if lead in team:
+			party.append(lead)
+		for id in team:
+			if party.size() < PARTY_LIMIT and id not in party:
+				party.append(id)
+		return
+	for id in data.get("party", []) if data.get("party") is Array else []:
+		if id in team and id not in party and party.size() < PARTY_LIMIT:
+			party.append(id)
+	if party.is_empty():
+		party.append(team[0])
+	for id in data.get("cleared", []) if data.get("cleared") is Array else []:
+		if id in ["ridge", "shore"] and id not in cleared:
+			cleared.append(id)
+	fruit = clampi(int(data.get("fruit", SUPPLY_LIMIT)), 0, SUPPLY_LIMIT)
+	var saved_area: Variant = data.get("area")
+	if saved_area == "shore" and "ridge" not in cleared:
+		saved_area = "camp"
+	if areas.has(saved_area):
+		_enter_area(saved_area, _tile_from(data.get("tile"), Vector2i(-1, -1)))
