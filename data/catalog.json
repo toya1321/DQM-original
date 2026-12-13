@@ -1,0 +1,132 @@
+{
+  "starter": "lanternfin",
+  "monsters": {
+    "lanternfin": {
+      "name": "灯びれ",
+      "hp": 38,
+      "attack": 17,
+      "art": "lanternfin.png"
+    },
+    "pebble": {
+      "name": "石根こぞう",
+      "hp": 30,
+      "attack": 12,
+      "art": "pebble.png"
+    },
+    "ember": {
+      "name": "灰尾イタチ",
+      "hp": 34,
+      "attack": 13,
+      "art": "ember.png"
+    },
+    "nacre": {
+      "name": "潮殻ムシ",
+      "hp": 39,
+      "attack": 12,
+      "art": "nacre.png"
+    },
+    "reed": {
+      "name": "笛羽",
+      "hp": 27,
+      "attack": 14,
+      "art": "reed.png"
+    },
+    "sprout": {
+      "name": "つづり茸",
+      "hp": 29,
+      "attack": 11,
+      "art": "sprout.png"
+    },
+    "moth": {
+      "name": "月糸の蛾",
+      "hp": 35,
+      "attack": 15,
+      "art": "moth.png"
+    },
+    "cinder": {
+      "name": "熔灯ヤモリ",
+      "hp": 44,
+      "attack": 20,
+      "art": "cinder.png"
+    },
+    "vault": {
+      "name": "根潮の番人",
+      "hp": 50,
+      "attack": 18,
+      "art": "vault.png"
+    },
+    "veil": {
+      "name": "星織の鳥",
+      "hp": 41,
+      "attack": 22,
+      "art": "veil.png"
+    }
+  },
+  "recipes": [
+    {
+      "parents": [
+        "lanternfin",
+        "ember"
+      ],
+      "result": "cinder"
+    },
+    {
+      "parents": [
+        "pebble",
+        "nacre"
+      ],
+      "result": "vault"
+    },
+    {
+      "parents": [
+        "reed",
+        "moth"
+      ],
+      "result": "veil"
+    }
+  ],
+  "encounters": [
+    {
+      "species": "pebble",
+      "cell": [
+        5,
+        6
+      ]
+    },
+    {
+      "species": "ember",
+      "cell": [
+        9,
+        7
+      ]
+    },
+    {
+      "species": "nacre",
+      "cell": [
+        15,
+        8
+      ]
+    },
+    {
+      "species": "reed",
+      "cell": [
+        9,
+        2
+      ]
+    },
+    {
+      "species": "sprout",
+      "cell": [
+        3,
+        3
+      ]
+    },
+    {
+      "species": "moth",
+      "cell": [
+        18,
+        3
+      ]
+    }
+  ]
+}
