@@ -38,7 +38,7 @@ app="$derived_dir/Build/Products/Release-iphoneos/Kirieda.app"
 executable=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app/Info.plist")
 bundle_id=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Info.plist")
 [[ "$bundle_id" == com.toya1321.kirieda ]]
-lipo -verify_arch arm64 "$app/$executable"
+lipo "$app/$executable" -verify_arch arm64
 test -s "$app/Kirieda.pck"
 LC_ALL=C grep -a -q 'data/catalog.json' "$app/Kirieda.pck"
 
