@@ -1,7 +1,10 @@
 extends Control
 
 const Field := preload("res://scripts/field.gd")
-const Stage := preload("res://scripts/battle_stage.gd")
+const Overworld := preload("res://scripts/trail/overworld.gd")
+const TrailControls := preload("res://scripts/trail/controls.gd")
+const BattleArena := preload("res://scripts/trail/arena.gd")
+const Sound := preload("res://scripts/trail/sound.gd")
 const BESTIARY_PAGE_SIZE := 10
 const SAVE_PATH := "user://expedition.json"
 const PARTY_LIMIT := 3
@@ -47,7 +50,17 @@ var party_button: Button
 var bestiary_button: Button
 var save_button: Button
 var status_line: Label
+var header: HBoxContainer
 var guide_line: Label
+var trail_view: SubViewportContainer
+var trail: Overworld
+var trail_controls: TrailControls
+var battle_view: SubViewportContainer
+var arena: BattleArena
+var sound: Sound
+var resolving := false
+var transition: ColorRect
+var battle_actions: HBoxContainer
 
 
 func _ready() -> void:
@@ -60,7 +73,7 @@ func _ready() -> void:
 	areas = catalog["areas"]
 	_add_monster(catalog["starter"])
 	_build_shell()
-	_enter_area("camp")
+	_enter_area("ridge")
 	_load_save()
 	_show_field(_objective())
 
@@ -82,7 +95,7 @@ func _build_shell() -> void:
 	shell.add_theme_constant_override("separation", 9)
 	margin.add_child(shell)
 
-	var header := HBoxContainer.new()
+	header = HBoxContainer.new()
 	header.add_theme_constant_override("separation", 8)
 	shell.add_child(header)
 	var title := _label("霧枝の群島", 31, AMBER)
@@ -114,6 +127,30 @@ func _build_shell() -> void:
 	walk_repeat.wait_time = Field.STEP_TIME + 0.04
 	walk_repeat.timeout.connect(func(): field.walk(held_direction))
 	add_child(walk_repeat)
+
+	sound = Sound.new()
+	add_child(sound)
+	trail_view = _viewport_view()
+	stack.add_child(trail_view)
+	trail_view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var world_viewport := trail_view.get_child(0) as SubViewport
+	trail = Overworld.new()
+	world_viewport.add_child(trail)
+	trail.encountered.connect(_on_marker)
+	trail.exit_reached.connect(_return_to_camp)
+	trail.noticed_player.connect(sound.cue.bind("alert"))
+	trail_controls = TrailControls.new()
+	stack.add_child(trail_controls)
+	trail_controls.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	trail_controls.direction_changed.connect(func(value: Vector2): trail.input_direction = value)
+	trail_controls.sprint_changed.connect(func(value: bool): trail.sprint = value)
+	trail_controls.jump_pressed.connect(trail.queue_jump)
+	transition = ColorRect.new()
+	transition.color = Color("#172928")
+	transition.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	transition.hide()
+	stack.add_child(transition)
+	transition.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 	guide_line = _label("", 16, AMBER)
 	guide_line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -167,11 +204,13 @@ func _stop_repeating_walk() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and is_instance_valid(walk_repeat):
 		_stop_repeating_walk()
+		if is_instance_valid(trail_controls):
+			trail_controls.reset()
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	var key := event as InputEventKey
-	if key == null or not key.pressed or page != Page.FIELD:
+	if key == null or not key.pressed or page != Page.FIELD or area_id == "ridge":
 		return
 	var direction := Vector2i.ZERO
 	match key.physical_keycode:
@@ -197,6 +236,8 @@ func _objective() -> String:
 
 
 func _refresh_status() -> void:
+	header.visible = page != Page.BATTLE
+	status_line.visible = page != Page.BATTLE
 	var area_name: String = areas[area_id]["name"]
 	status_line.text = "%s   /   出撃 %d/%d   /   仲間 %d/%d   /   木の実 %d" % [
 		area_name, party.size(), PARTY_LIMIT, team.size(), monsters.size(), fruit,
@@ -209,10 +250,52 @@ func _refresh_status() -> void:
 
 func _show_field(message: String) -> void:
 	page = Page.FIELD
+	_dispose_battle_view()
 	_clear_panel()
-	field_view.show()
+	var on_trail := area_id == "ridge"
+	field_view.visible = not on_trail
+	trail_view.visible = on_trail
+	trail_controls.visible = on_trail
+	if on_trail:
+		trail.resume()
+		guide_line.text = message + "\n十字キーで移動  •  右のボタンで走る／ジャンプ"
+	else:
+		guide_line.text = message + "\n移動   十字キーを押す・長押し"
 	_refresh_status()
-	guide_line.text = message + "\n移動   十字キーを押す・長押し" + ("" if OS.has_feature("mobile") else " / WASD・矢印キー")
+
+
+func _viewport_view() -> SubViewportContainer:
+	var holder := SubViewportContainer.new()
+	holder.stretch = true
+	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var viewport := SubViewport.new()
+	viewport.size = Vector2i(900, 405)
+	viewport.render_target_update_mode = SubViewport.UPDATE_WHEN_VISIBLE
+	viewport.own_world_3d = true
+	viewport.msaa_3d = Viewport.MSAA_2X
+	holder.add_child(viewport)
+	return holder
+
+
+func _return_to_camp() -> void:
+	_enter_area("camp", Vector2i(5, 3))
+	_show_field("風待ちの集落に戻った。 " + _save_feedback())
+
+
+func _pause_trail() -> void:
+	trail_controls.reset()
+	trail_controls.hide()
+	trail_view.hide()
+	trail.suspend()
+
+
+func _transition_battle() -> void:
+	stack.move_child(transition, -1)
+	transition.modulate.a = 1.0
+	transition.show()
+	var tween := create_tween()
+	tween.tween_property(transition, "modulate:a", 0.0, 0.31).set_trans(Tween.TRANS_SINE)
+	tween.tween_callback(transition.hide)
 
 
 func _toggle_page(target: Page) -> void:
@@ -226,6 +309,10 @@ func _toggle_page(target: Page) -> void:
 
 func _enter_area(id: String, arrival := Vector2i(-1, -1)) -> void:
 	area_id = id
+	trail.suspend()
+	if id == "ridge":
+		trail.configure(areas["ridge"]["markers"], "ridge" in cleared)
+		trail.set_location(Overworld.START)
 	var area: Dictionary = areas[id]
 	var markers := {}
 	for item in area["markers"]:
@@ -298,7 +385,11 @@ func _start_battle(marker: Dictionary) -> void:
 		_retreat_to_camp("戦える仲間がいない。休憩所へ戻った。")
 		return
 	battle_note = "%sが現れた。" % _name_of(enemy)
+	_dispose_battle_view()
 	_show_battle()
+	arena.prepare(enemy, party)
+	sound.cue("encounter")
+	_transition_battle()
 
 
 func _living_party() -> Array[String]:
@@ -318,69 +409,113 @@ func _next_member() -> String:
 
 func _show_battle() -> void:
 	var title := "番人との戦い" if battle["kind"] == "guardian" else "野生のまもの"
-	var view := _new_panel(Page.BATTLE, title + "   /   %dターン目" % battle_turn)
-	var stage := Stage.new()
-	stage.palette = areas[area_id]["palette"]
-	stage.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	view.add_child(stage)
+	if not is_instance_valid(battle_view):
+		battle_view = _viewport_view()
+		arena = BattleArena.new()
+		battle_view.get_child(0).add_child(arena)
+	elif battle_view.get_parent():
+		battle_view.get_parent().remove_child(battle_view)
+	var view := _new_panel(Page.BATTLE, title + "     /     第 %d ターン" % battle_turn)
+	var stage_shell := PanelContainer.new()
+	stage_shell.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	stage_shell.add_theme_stylebox_override("panel", _battle_frame(Color("#26372f"), Color("#c7a971"), 7, 3))
+	view.add_child(stage_shell)
+	var stage := Control.new()
+	stage.clip_contents = true
+	stage.custom_minimum_size = Vector2(320, 116)
+	stage_shell.add_child(stage)
+	stage.add_child(battle_view)
+	battle_view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
+	var enemy_plate := PanelContainer.new()
+	enemy_plate.add_theme_stylebox_override("panel", _battle_frame(Color("#213933ee"), Color("#e0bd80"), 6, 9))
+	stage.add_child(enemy_plate)
+	enemy_plate.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	enemy_plate.offset_left = -254
+	enemy_plate.offset_right = -12
+	enemy_plate.offset_top = 11
 	var foe := VBoxContainer.new()
-	foe.add_theme_constant_override("separation", 2)
-	stage.add_child(foe)
-	foe.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	foe.offset_left = 150
-	foe.offset_right = -150
-	foe.offset_top = 6
-	foe.offset_bottom = -8
-	var art := _portrait(enemy, Vector2(90, 70))
-	art.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	if enemy_hp == 0:
-		art.modulate = Color(0.80, 0.72, 0.70, 0.44)
-	foe.add_child(art)
-	var caption := _label("%s     HP %d / %d" % [_name_of(enemy), enemy_hp, enemy_max_hp], 19, INK)
+	foe.add_theme_constant_override("separation", 4)
+	enemy_plate.add_child(foe)
+	var caption := _label("%s   %d / %d" % [_name_of(enemy), enemy_hp, enemy_max_hp], 17, INK)
 	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	foe.add_child(caption)
-	var bar := _hp_bar(enemy_hp, enemy_max_hp, Color("#ef9a7a"))
-	bar.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	bar.custom_minimum_size.x = 180
-	foe.add_child(bar)
+	foe.add_child(_hp_bar(enemy_hp, enemy_max_hp, Color("#e6a079")))
 
 	var roster := HBoxContainer.new()
 	roster.add_theme_constant_override("separation", 8)
+	roster.alignment = BoxContainer.ALIGNMENT_BEGIN
 	view.add_child(roster)
 	var next := _next_member() if not battle_done else ""
 	for member in party:
 		roster.add_child(_combat_status(member, member == next))
 
-	var actions := HBoxContainer.new()
-	actions.add_theme_constant_override("separation", 8)
-	view.add_child(actions)
+	battle_actions = HBoxContainer.new()
+	battle_actions.add_theme_constant_override("separation", 6)
+	view.add_child(battle_actions)
 	if battle_done:
-		actions.add_child(_button("探索に戻る", func(): _show_field(_objective())))
+		battle_actions.add_child(_battle_button("探索に戻る", func(): _show_field(_objective()), true))
 	else:
-		actions.add_child(_button("攻撃", _queue_command.bind(Command.ATTACK)))
-		var skill := _button("技 %d" % int(skill_uses.get(next, 0)), _queue_command.bind(Command.SKILL))
+		battle_actions.add_child(_battle_button("攻撃", _queue_command.bind(Command.ATTACK), true))
+		var skill := _battle_button("技  %d" % int(skill_uses.get(next, 0)), _queue_command.bind(Command.SKILL))
 		skill.disabled = skill_uses.get(next, 0) <= 0
-		actions.add_child(skill)
-		actions.add_child(_button("防御", _queue_command.bind(Command.GUARD)))
-		var recruit := _button("仲間にする", _recruit.bind(false))
+		battle_actions.add_child(skill)
+		battle_actions.add_child(_battle_button("防御", _queue_command.bind(Command.GUARD)))
+		var recruit := _battle_button("仲間にする", _recruit.bind(false))
 		recruit.disabled = not _can_recruit(false)
-		actions.add_child(recruit)
-		var use_fruit := _button("木の実で誘う", _recruit.bind(true))
+		battle_actions.add_child(recruit)
+		var use_fruit := _battle_button("木の実で誘う", _recruit.bind(true))
 		use_fruit.disabled = not _can_recruit(true)
-		actions.add_child(use_fruit)
-		actions.add_child(_button("逃げる", func(): _show_field("まものから離れた。")))
+		battle_actions.add_child(use_fruit)
+		battle_actions.add_child(_battle_button("逃げる", _escape_battle))
 	guide_line.text = battle_note
 	if not next.is_empty():
-		guide_line.text += "\n%sの行動を選択。 野生のまものはHPを減らすと誘える。" % _name_of(next)
+		guide_line.text += "\n%sの行動を選択。" % _name_of(next)
+
+
+func _dispose_battle_view() -> void:
+	if is_instance_valid(battle_view):
+		if battle_view.get_parent():
+			battle_view.get_parent().remove_child(battle_view)
+		battle_view.queue_free()
+	battle_view = null
+	arena = null
+
+
+func _escape_battle() -> void:
+	trail.finish_encounter("fled")
+	_show_field("追ってきたまものから離れた。")
+
+
+func _battle_frame(fill: Color, edge: Color, radius: int, margin: int) -> StyleBoxFlat:
+	var frame := _style(fill, radius)
+	frame.border_color = edge
+	frame.set_border_width_all(1)
+	frame.border_width_bottom = 3
+	frame.shadow_color = Color("#15221fa8")
+	frame.shadow_size = 3
+	frame.shadow_offset = Vector2(0, 2)
+	for side in [SIDE_LEFT, SIDE_RIGHT, SIDE_TOP, SIDE_BOTTOM]:
+		frame.set_content_margin(side, margin)
+	return frame
+
+
+func _battle_button(title: String, effect: Callable, primary := false) -> Button:
+	var control := _button(title, effect)
+	control.custom_minimum_size = Vector2(92, 51)
+	control.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	control.add_theme_font_size_override("font_size", 16)
+	control.add_theme_stylebox_override("normal", _battle_frame(Color("#695037") if primary else Color("#2e4942"), Color("#e2b981") if primary else Color("#74937d"), 6, 8))
+	control.add_theme_stylebox_override("hover", _battle_frame(Color("#80613e") if primary else Color("#426457"), Color("#e8cc97"), 6, 8))
+	control.add_theme_stylebox_override("pressed", _battle_frame(Color("#493a29") if primary else Color("#1c3430"), Color("#c5a77b"), 6, 8))
+	control.add_theme_stylebox_override("disabled", _battle_frame(Color("#293b36"), Color("#536757"), 6, 8))
+	return control
 
 
 func _combat_status(id: String, selected: bool) -> PanelContainer:
 	var card := PanelContainer.new()
-	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var frame := _style(Color("#324c44") if selected else Color("#243a37"), 6)
-	frame.border_color = AMBER if selected else Color("#536955")
-	frame.set_border_width_all(1)
+	card.custom_minimum_size = Vector2(231, 0)
+	var frame := _battle_frame(Color("#4e5742") if selected else Color("#263f38"), AMBER if selected else Color("#6b8170"), 6, 6)
 	frame.content_margin_left = 9
 	frame.content_margin_right = 9
 	frame.content_margin_top = 5
@@ -388,7 +523,7 @@ func _combat_status(id: String, selected: bool) -> PanelContainer:
 	card.add_theme_stylebox_override("panel", frame)
 	var line := HBoxContainer.new()
 	card.add_child(line)
-	line.add_child(_portrait(id, Vector2(47, 46)))
+	line.add_child(_portrait(id, Vector2(54, 51)))
 	var stats := VBoxContainer.new()
 	stats.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	line.add_child(stats)
@@ -414,8 +549,9 @@ func _hp_bar(value: int, maximum: int, tint: Color) -> ProgressBar:
 
 
 func _queue_command(action: Command) -> void:
-	if page != Page.BATTLE or battle_done:
+	if page != Page.BATTLE or battle_done or resolving:
 		return
+	sound.cue("select")
 	var member := _next_member()
 	if member.is_empty() or (action == Command.SKILL and skill_uses[member] <= 0):
 		return
@@ -427,8 +563,13 @@ func _queue_command(action: Command) -> void:
 
 
 func _resolve_turn() -> void:
+	resolving = true
+	for button in battle_actions.get_children():
+		button.disabled = true
+	var events: Array[Dictionary] = []
 	var dealt := 0
-	for member in _living_party():
+	var initiators := _living_party()
+	for member in initiators:
 		var action: Command = commands[member]
 		if action == Command.GUARD:
 			continue
@@ -439,15 +580,25 @@ func _resolve_turn() -> void:
 		var hit := mini(enemy_hp, damage)
 		enemy_hp -= hit
 		dealt += hit
+		events.append({"from": member, "damage": hit, "skill": action == Command.SKILL, "down": enemy_hp == 0})
 		if enemy_hp == 0:
-			_finish_battle(false)
-			return
-	var live := _living_party()
-	var target := live[(battle_turn - 1) % live.size()]
-	var counter := int(battle.get("attack", maxi(1, roundi(_stat(enemy, "attack") * 0.65))))
-	if commands[target] == Command.GUARD:
-		counter = maxi(1, ceili(counter / 2.0))
-	hp[target] = maxi(0, hp[target] - counter)
+			break
+	var counter := 0
+	var target := ""
+	if enemy_hp > 0:
+		target = initiators[(battle_turn - 1) % initiators.size()]
+		counter = int(battle.get("attack", maxi(1, roundi(_stat(enemy, "attack") * 0.65))))
+		if commands[target] == Command.GUARD:
+			counter = maxi(1, ceili(counter / 2.0))
+		hp[target] = maxi(0, hp[target] - counter)
+		events.append({"from": target, "damage": counter, "counter": true, "down": hp[target] == 0})
+	if not events.is_empty():
+		sound.cue("impact")
+		await arena.present_turn(events)
+	resolving = false
+	if enemy_hp == 0:
+		_finish_battle(false)
+		return
 	if _living_party().is_empty():
 		_retreat_to_camp("全員が倒れた。休憩所へ戻って体勢を立て直した。")
 		return
@@ -466,7 +617,7 @@ func _can_recruit(with_fruit: bool) -> bool:
 
 
 func _recruit(with_fruit: bool) -> void:
-	if page != Page.BATTLE or battle_done or not _can_recruit(with_fruit):
+	if page != Page.BATTLE or battle_done or resolving or not _can_recruit(with_fruit):
 		return
 	if with_fruit:
 		fruit -= 1
@@ -486,16 +637,25 @@ func _finish_battle(recruited: bool) -> void:
 			leveled.append(_name_of(id))
 	if recruited:
 		_add_monster(enemy)
+		if is_instance_valid(arena.enemy):
+			var joined := create_tween()
+			joined.tween_property(arena.enemy, "position:y", arena.enemy.position.y + 0.42, 0.20)
+			joined.tween_property(arena.enemy, "scale", Vector3.ONE * 0.04, 0.29)
+		sound.cue("join")
 		battle_note = "%sが仲間になった！" % _name_of(enemy)
 	else:
 		battle_note = "%sに勝利した。" % _name_of(enemy)
 	if guardian and area_id not in cleared:
 		cleared.append(area_id)
-		_enter_area(area_id, field.player)
+		if area_id == "ridge":
+			trail.finish_encounter("guardian")
+		else:
+			_enter_area(area_id, field.player)
 		battle_note += " " + _objective()
 	battle_note += " 経験値 +%d。" % reward
 	if not leveled.is_empty():
 		battle_note += " %sのレベルが上がった。" % "・".join(leveled)
+	trail.finish_encounter("finished")
 	battle_note += " " + _save_feedback()
 	battle_done = true
 	commands.clear()
@@ -503,6 +663,7 @@ func _finish_battle(recruited: bool) -> void:
 
 
 func _retreat_to_camp(message: String) -> void:
+	trail.finish_encounter("lost")
 	_enter_area("camp")
 	_restore_supplies()
 	_show_field(message + " " + _save_feedback())
@@ -638,9 +799,11 @@ func _new_panel(next_page: Page, title: String) -> VBoxContainer:
 	_stop_repeating_walk()
 	field.stop_walking()
 	field_view.hide()
+	_pause_trail()
 	panel = PanelContainer.new()
-	var frame := _style(Color("#263b36"), 8)
-	frame.border_color = Color("#758063")
+	var frame := _battle_frame(Color("#21362e"), Color("#b29465"), 8, 12) if next_page == Page.BATTLE else _style(Color("#263b36"), 8)
+	if next_page != Page.BATTLE:
+		frame.border_color = Color("#758063")
 	frame.set_border_width_all(1)
 	for side in [SIDE_LEFT, SIDE_RIGHT, SIDE_TOP, SIDE_BOTTOM]:
 		frame.set_content_margin(side, 15)
@@ -672,6 +835,13 @@ func _portrait(id: String, min_size: Vector2) -> TextureRect:
 
 
 func _texture_of(id: String) -> Texture2D:
+	var portrait_name: String = {
+		"lanternfin": "wasp", "reed": "wasp", "moth": "wasp", "veil": "wasp",
+		"pebble": "frog", "sprout": "frog", "nacre": "frog", "ember": "fox",
+		"cinder": "wolf", "vault": "wolf",
+	}.get(id, "")
+	if not portrait_name.is_empty():
+		return load("res://assets/portraits/" + portrait_name + ".png") as Texture2D
 	return load("res://assets/" + str(monsters[id]["art"])) as Texture2D
 
 
@@ -737,8 +907,9 @@ func _manual_save() -> void:
 
 func _save_feedback() -> String:
 	var data := {
-		"version": 2, "team": team, "party": party, "hp": hp, "xp": xp,
+		"version": 3, "team": team, "party": party, "hp": hp, "xp": xp,
 		"area": area_id, "tile": [field.player.x, field.player.y], "cleared": cleared, "fruit": fruit,
+		"trail": [trail.flat_position.x, trail.flat_position.y],
 	}
 	var temp_path := SAVE_PATH + ".tmp"
 	var file := FileAccess.open(temp_path, FileAccess.WRITE)
@@ -760,7 +931,7 @@ func _load_save() -> void:
 	if not data is Dictionary or not data.get("team") is Array:
 		return
 	var version: Variant = data.get("version")
-	if version != 1 and version != 2:
+	if version != 1 and version != 2 and version != 3:
 		return
 	var roster: Array[String] = []
 	for id in data["team"]:
@@ -784,6 +955,7 @@ func _load_save() -> void:
 		for id in team:
 			if party.size() < PARTY_LIMIT and id not in party:
 				party.append(id)
+		_enter_area("camp")
 		return
 	for id in data.get("party", []) if data.get("party") is Array else []:
 		if id in team and id not in party and party.size() < PARTY_LIMIT:
@@ -799,3 +971,8 @@ func _load_save() -> void:
 		saved_area = "camp"
 	if areas.has(saved_area):
 		_enter_area(saved_area, _tile_from(data.get("tile"), Vector2i(-1, -1)))
+		if saved_area == "ridge" and version == 3:
+			var position_data: Variant = data.get("trail")
+			if position_data is Array and position_data.size() == 2:
+				if position_data[0] is float and position_data[1] is float:
+					trail.set_location(Vector2(position_data[0], position_data[1]))

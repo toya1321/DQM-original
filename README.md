@@ -1,20 +1,21 @@
 # 霧枝の群島
 
-見下ろしの探索と正面視点のコマンド戦闘で、まものを集める2DのRPG試作。風待ちの集落を拠点に、若葉の丘と潮音の入り江を探索できる。
+まものを集めて育てるRPG。v0.3では「若葉の丘」を3D化した。新規セーブで丘から始まる。南側の門から集落へ戻れる。集落と潮音の入り江は2Dで、3D戦闘はどのエリアでも遊べる。
 
-## 遊び方
+## 操作と進行
 
-- フィールドでは画面左の十字キーで歩く。長押しで続けて移動できる。パソコンではWASDと矢印キーでも移動できる。
-- 仲間は最大3体で出撃する。「編成」で控えと入れ替えられる。
-- 戦闘では、出撃している仲間ごとに攻撃、技、防御を選ぶ。技は1体につき1戦で2回使える。
-- 野生のまものはHPが45%以下になると仲間にできる。木の実を使うと75%以下で誘える。味方の一部を防御させると、相手のHPを調整しやすい。
-- 勝利や仲間化で経験値を得られる。減ったHPは戦闘後も続き、集落の休憩所で木の実と一緒に補充できる。
-- 丘の番人を倒すと潮音の門が開く。集落の配合工房には3つのレシピがある。配合後も親は仲間に残る。
-- 門を移動したとき、戦闘・配合・編成を終えたときに自動保存する。現在地を個別に保存したいときは「保存」を押す。
-- v0.1のセーブを読み込むと、集めた仲間を引き継いで集落から始まる。
+- 画面左の方向パッドで移動する。右側の「走る」で切り替え、「ジャンプ」で跳ぶ。押しながら別の指でジャンプできる。キーボードではWASD／矢印キー、Shift、Space。
+- 丘ではモンスターが徘徊し、主人公を見つけると「！」を出して追ってくる。近くまで来るか、ぶつかると戦闘になる。地形や木の陰で視線を切れる。
+- 仲間は最大3体で出撃し、攻撃、技、防御を選択する。HPを減らした野生のまものは仲間に誘える。捕獲、配合、レベル、編成と旧セーブを引き継ぐ。
+- 丘の北側の番人を倒すと、集落の潮音の門が開く。集落の休憩所で回復し、工房で配合できる。
 
 ## 開発
 
-Godot 4.7.2で `project.godot` を開いてF5を押す。モンスター、配合、地形と配置は `data/catalog.json`、モンスター画像は `assets/` にある。地形の `g` は草地、`.` は道、`#` は岩、`~` は水。イベントの座標は左上を `[0, 0]` とする。
+Godot 4.7.2とPython 3を使用する。最初に `python3 ci/fetch_models.py` で固定バージョンのフリーモデルを取得し、Godotで `project.godot` を開く。初回の取得後はオフラインでも実行できる。GitHub Actionsも同じスクリプトでモデルのハッシュを検証してから、未署名のiOS IPAをビルドする。
 
-GitHub Actionsの「Build Kirieda iOS IPA」が成功すると、成果物「Kirieda-iOS」のZIPに `Kirieda.ipa` が入る。IPAは未署名なので、SideStoreなどで署名してからインストールする。
+## 素材
+
+- 主人公と動きは Kay Lousberg の [KayKit Adventurers 1.0](https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0) の Rogue Hooded（CC0）。
+- カエルとハチは Quaternius の [Easy Enemy Pack](https://quaternius.com/packs/easyenemy.html)、キツネとオオカミは [Ultimate Animated Animal Pack](https://quaternius.com/packs/ultimateanimatedanimals.html)（どちらもCC0）。配布用GLBは [Quaternius Showcase](https://github.com/trebeljahr/quaternius-showcase/blob/main/LICENSES.md) の変換版を使用。
+- 樹木と岩は [Kenney Nature Kit](https://kenney.nl/assets/nature-kit)（CC0）。[ai-game-assets](https://github.com/syuhei176/ai-game-assets) のGLBを使用。
+- アイコンは上記モデルをレンダリングしたもの。地形と遺跡、UI、効果音はプロジェクト内で生成する。

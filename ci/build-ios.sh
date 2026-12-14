@@ -26,6 +26,8 @@ if [[ ! -s "$templates/ios.zip" ]]; then
     unzip -j "$build_dir/templates.tpz" 'templates/ios.zip' -d "$templates"
 fi
 
+python3 "$project_dir/ci/fetch_models.py"
+
 "$godot" --headless --path "$project_dir" --editor --import
 "$godot" --headless --path "$project_dir" --export-release iOS "$export_dir/Kirieda.ipa"
 
