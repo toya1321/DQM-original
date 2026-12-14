@@ -8,6 +8,7 @@ const BattleGlyph := preload("res://scripts/trail/battle_glyph.gd")
 const Sound := preload("res://scripts/trail/sound.gd")
 const BESTIARY_PAGE_SIZE := 10
 const SAVE_PATH := "user://expedition.json"
+const CAMERA_PREFS := "user://camera.cfg"
 const PARTY_LIMIT := 3
 const SUPPLY_LIMIT := 4
 const SKILL_LIMIT := 2
@@ -15,7 +16,7 @@ const INK := Color("#f1ead4")
 const MUTED := Color("#b9c8b7")
 const AMBER := Color("#f3be79")
 
-enum Page { FIELD, BATTLE, PARTY, BESTIARY, FUSION }
+enum Page { FIELD, BATTLE, PARTY, BESTIARY, FUSION, CAMERA }
 enum Command { ATTACK, SKILL, GUARD, HOIMI, MERA }
 enum BattleMenu { PARTY, ORDERS, SKILLS, ALLY_TARGET }
 
@@ -51,6 +52,7 @@ var panel: PanelContainer
 var party_button: Button
 var bestiary_button: Button
 var save_button: Button
+var camera_button: Button
 var status_line: Label
 var header: HBoxContainer
 var guide_line: Label
@@ -76,6 +78,7 @@ func _ready() -> void:
 	areas = catalog["areas"]
 	_add_monster(catalog["starter"])
 	_build_shell()
+	_load_camera_options()
 	_enter_area("ridge")
 	_load_save()
 	_show_field(_objective())
@@ -106,8 +109,10 @@ func _build_shell() -> void:
 	header.add_child(title)
 	party_button = _button("編成", func(): _toggle_page(Page.PARTY))
 	bestiary_button = _button("図鑑", func(): _toggle_page(Page.BESTIARY))
+	camera_button = _button("カメラ設定", func(): _toggle_page(Page.CAMERA))
+	camera_button.custom_minimum_size.x = 132
 	save_button = _button("保存", _manual_save)
-	for button in [party_button, bestiary_button, save_button]:
+	for button in [party_button, bestiary_button, camera_button, save_button]:
 		header.add_child(button)
 
 	status_line = _label("", 17, MUTED)
@@ -248,7 +253,8 @@ func _refresh_status() -> void:
 	]
 	party_button.text = "戻る" if page == Page.PARTY else "編成"
 	bestiary_button.text = "戻る" if page == Page.BESTIARY else "図鑑"
-	for button in [party_button, bestiary_button, save_button]:
+	camera_button.text = "設定を閉じる" if page == Page.CAMERA else "カメラ設定"
+	for button in [party_button, bestiary_button, camera_button, save_button]:
 		button.disabled = page == Page.BATTLE
 
 
@@ -307,8 +313,85 @@ func _toggle_page(target: Page) -> void:
 		_show_field(_objective())
 	elif target == Page.PARTY:
 		_show_party()
+	elif target == Page.CAMERA:
+		_show_camera_options()
 	else:
 		_show_bestiary()
+
+
+func _load_camera_options() -> void:
+	var prefs := ConfigFile.new()
+	if prefs.load(CAMERA_PREFS) != OK:
+		return
+	var height: Variant = prefs.get_value("camera", "height", Overworld.DEFAULT_CAMERA_HEIGHT)
+	var inverted: Variant = prefs.get_value("camera", "invert_vertical", false)
+	if height is int:
+		trail.set_camera_height(height)
+	if inverted is bool:
+		trail.invert_vertical = inverted
+
+
+func _save_camera_options() -> void:
+	var prefs := ConfigFile.new()
+	prefs.set_value("camera", "height", trail.camera_height)
+	prefs.set_value("camera", "invert_vertical", trail.invert_vertical)
+	var written := prefs.save(CAMERA_PREFS) == OK
+	var message := "カメラ設定を保存した。" if written else "カメラ設定を保存できなかった。"
+	_show_camera_options(message)
+
+
+func _show_camera_options(message := "右側の空き部分をスワイプして視点を動かせる。") -> void:
+	var view := _new_panel(Page.CAMERA, "3Dカメラ設定")
+	panel.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+	panel.offset_left = 14
+	panel.offset_top = 14
+	panel.offset_right = 406
+	panel.offset_bottom = 392
+	panel.add_theme_stylebox_override("panel", _battle_frame(Color("#1e3435f9"), Color("#b49968"), 8, 17))
+	view.add_theme_constant_override("separation", 12)
+	trail_view.visible = area_id == "ridge"
+	field_view.visible = area_id != "ridge"
+	view.add_child(_label("カメラの高さ", 18, INK))
+	var heights := HBoxContainer.new()
+	heights.add_theme_constant_override("separation", 7)
+	view.add_child(heights)
+	var names := ["低め", "標準", "高め"]
+	for preset in names.size():
+		heights.add_child(_camera_choice(names[preset], trail.camera_height == preset, _choose_camera_height.bind(preset)))
+	view.add_child(_label("上下スワイプの向き", 18, INK))
+	var vertical := HBoxContainer.new()
+	vertical.add_theme_constant_override("separation", 7)
+	view.add_child(vertical)
+	vertical.add_child(_camera_choice("標準", not trail.invert_vertical, _choose_vertical_camera.bind(false)))
+	vertical.add_child(_camera_choice("反転", trail.invert_vertical, _choose_vertical_camera.bind(true)))
+
+	var actions := HBoxContainer.new()
+	actions.add_theme_constant_override("separation", 7)
+	view.add_child(actions)
+	actions.add_child(_camera_choice("背後に戻す", false, trail.center_camera))
+	actions.add_child(_camera_choice("閉じる", false, func(): _show_field(_objective())))
+	guide_line.text = message
+
+
+func _camera_choice(title: String, chosen: bool, effect: Callable) -> Button:
+	var button := _button(title, effect)
+	button.custom_minimum_size = Vector2(88, 49)
+	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	if chosen:
+		button.add_theme_stylebox_override("disabled", _battle_frame(Color("#5c4a35"), Color("#e1b77d"), 6, 8))
+		button.add_theme_color_override("font_disabled_color", INK)
+		button.disabled = true
+	return button
+
+
+func _choose_camera_height(preset: int) -> void:
+	trail.set_camera_height(preset)
+	_save_camera_options()
+
+
+func _choose_vertical_camera(inverted: bool) -> void:
+	trail.invert_vertical = inverted
+	_save_camera_options()
 
 
 func _enter_area(id: String, arrival := Vector2i(-1, -1)) -> void:

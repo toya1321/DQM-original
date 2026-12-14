@@ -9,6 +9,7 @@ const GATE := Vector2(0.0, 18.5)
 const RUINS := Vector2(0.0, -24.0)
 
 var obstacles: Array[Rect2] = []
+var _camera_bounds: Array[AABB] = []
 var camera: Camera3D
 var rng := RandomNumberGenerator.new()
 
@@ -103,6 +104,23 @@ func sees(from: Vector2, to: Vector2, margin := 0.06) -> bool:
 		if not can_walk(from.lerp(to, float(step) / samples), margin):
 			return false
 	return true
+
+
+func clear_camera_distance(focus: Vector3, eye: Vector3) -> float:
+	var span := focus.distance_to(eye)
+	var clear := span
+	for box in _camera_bounds:
+		var intersection: Variant = box.intersects_segment(focus, eye)
+		if intersection is Vector3:
+			clear = minf(clear, maxf(0.0, focus.distance_to(intersection) - 0.21))
+	var steps := maxi(1, ceili(clear / 0.45))
+	var direction := focus.direction_to(eye)
+	for index in range(1, steps + 1):
+		var distance := clear * float(index) / steps
+		var sample := focus + direction * distance
+		if sample.y < floor_height(Vector2(sample.x, sample.z)) + 0.25:
+			return maxf(0.0, distance - 0.45)
+	return clear
 
 
 func _path_center(z: float) -> float:
@@ -220,6 +238,8 @@ func _block(at: Vector3, dimensions: Vector3, color: Color) -> MeshInstance3D:
 	object.material_override = mat
 	object.position = at
 	add_child(object)
+	if dimensions.y > 0.30:
+		_camera_bounds.append(AABB(at - dimensions * 0.5, dimensions).grow(0.18))
 	return object
 
 
@@ -240,6 +260,8 @@ func _populate(is_arena: bool) -> void:
 		prop.rotation.y = rng.randf_range(0, TAU)
 		prop.scale = Vector3.ONE * factor
 		for mesh in prop.find_children("*", "MeshInstance3D", true, false):
+			if not is_arena:
+				_camera_bounds.append((mesh.global_transform * mesh.get_aabb()).grow(0.14))
 			for surface in mesh.mesh.get_surface_count():
 				var base := mesh.mesh.surface_get_material(surface) as StandardMaterial3D
 				if not base:

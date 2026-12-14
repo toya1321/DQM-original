@@ -9,6 +9,11 @@ const Actor := preload("res://scripts/trail/actor.gd")
 const START := Vector2(0.0, 9.3)
 const WALK_SPEED := 5.20
 const RUN_SPEED := 8.00
+const CAMERA_HEIGHTS := [7.0, 15.0, 31.0]
+const DEFAULT_CAMERA_HEIGHT := 1
+const CAMERA_DISTANCE := 6.55
+const LOWEST_PITCH := -12.0
+const HIGHEST_PITCH := 64.0
 const SPOTS := {
 	"sprout": Vector2(-6.2, 2.5), "pebble": Vector2(6.1, 2.0),
 	"ember": Vector2(-6.6, -8.8), "reed": Vector2(3.7, -13.8),
@@ -38,9 +43,12 @@ var _speed := 0.0
 var _step_velocity := Vector2.ZERO
 var _camera_target := Vector3.ZERO
 var camera_yaw := 0.0
-var camera_pitch := deg_to_rad(33.0)
+var camera_pitch := deg_to_rad(CAMERA_HEIGHTS[DEFAULT_CAMERA_HEIGHT])
+var camera_height := DEFAULT_CAMERA_HEIGHT
+var invert_vertical := false
+var _camera_distance := CAMERA_DISTANCE
 var _view_yaw := 0.0
-var _view_pitch := deg_to_rad(33.0)
+var _view_pitch := deg_to_rad(CAMERA_HEIGHTS[DEFAULT_CAMERA_HEIGHT])
 
 
 func _ready() -> void:
@@ -48,6 +56,7 @@ func _ready() -> void:
 	level = Landscape.new()
 	add_child(level)
 	level.build()
+	level.camera.fov = 53.0
 	traveler = Actor.new()
 	add_child(traveler)
 	traveler.configure("traveler", 1.65)
@@ -99,7 +108,20 @@ func orbit_camera(movement: Vector2) -> void:
 	if not enabled:
 		return
 	camera_yaw = wrapf(camera_yaw - movement.x * 0.0066, -PI, PI)
-	camera_pitch = clampf(camera_pitch - movement.y * 0.0044, deg_to_rad(14.0), deg_to_rad(61.0))
+	var vertical_motion := -movement.y if invert_vertical else movement.y
+	camera_pitch = clampf(camera_pitch - vertical_motion * 0.0044, deg_to_rad(LOWEST_PITCH), deg_to_rad(HIGHEST_PITCH))
+
+
+func set_camera_height(preset: int) -> void:
+	camera_height = clampi(preset, 0, CAMERA_HEIGHTS.size() - 1)
+	camera_pitch = deg_to_rad(CAMERA_HEIGHTS[camera_height])
+	_update_camera(1.0)
+
+
+func center_camera() -> void:
+	camera_yaw = atan2(-_heading.x, -_heading.z)
+	camera_pitch = deg_to_rad(CAMERA_HEIGHTS[camera_height])
+	_update_camera(1.0)
 
 
 func queue_jump() -> void:
@@ -177,14 +199,22 @@ func _update_player(delta: float) -> void:
 func _update_camera(weight: float) -> void:
 	_view_yaw = lerp_angle(_view_yaw, camera_yaw, weight)
 	_view_pitch = lerpf(_view_pitch, camera_pitch, weight)
-	var forward := Vector3(_step_velocity.x, 0, _step_velocity.y).limit_length() * 0.54
-	_camera_target = _camera_target.lerp(level.locate(flat_position) + forward, weight)
-	var offset := Vector3(0, sin(_view_pitch), cos(_view_pitch)).rotated(Vector3.UP, _view_yaw) * 9.1
-	var eye := _camera_target + offset
-	eye.y = maxf(eye.y, level.floor_height(Vector2(eye.x, eye.z)) + 0.80)
+	var ground := level.locate(flat_position)
+	var forward := Vector3(_step_velocity.x, 0, _step_velocity.y).limit_length() * 0.38
+	_camera_target = _camera_target.lerp(ground + forward, weight)
+	var pivot := _camera_target + Vector3.UP * 1.14
+	var orbit := Vector3(0, sin(_view_pitch), cos(_view_pitch)).rotated(Vector3.UP, _view_yaw)
+	var desired := pivot + orbit * CAMERA_DISTANCE
+	desired.y = maxf(desired.y, level.floor_height(Vector2(desired.x, desired.z)) + 0.54)
+	var range_to_eye := maxf(1.32, level.clear_camera_distance(pivot, desired))
+	_camera_distance = minf(range_to_eye, lerpf(_camera_distance, range_to_eye, weight))
+	var eye := pivot + pivot.direction_to(desired) * _camera_distance
+	eye.y = maxf(eye.y, level.floor_height(Vector2(eye.x, eye.z)) + 0.42)
 	level.camera.position = eye
-	var center := Vector3(0, 0.82, -1.10).rotated(Vector3.UP, _view_yaw)
-	level.camera.look_at(_camera_target + center)
+	var ahead := 2.8 * cos(_view_pitch) * clampf(_camera_distance / CAMERA_DISTANCE, 0.42, 1.0)
+	var upward := maxf(0.0, -sin(_view_pitch)) * 2.7
+	var target := Vector3(0, 1.31 + upward, -ahead).rotated(Vector3.UP, _view_yaw)
+	level.camera.look_at(_camera_target + target)
 
 
 func _make_grid() -> void:
