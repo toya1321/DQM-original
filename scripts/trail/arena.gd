@@ -3,12 +3,16 @@ extends Node3D
 const Landscape := preload("res://scripts/trail/landscape.gd")
 const Actor := preload("res://scripts/trail/actor.gd")
 
+const HOME_CAMERA := Vector3(0.95, 5.22, 7.96)
+const HOME_LOOK := Vector3(0.0, 0.92, -1.72)
+const ENEMY_POSITION := Vector2(0.40, -4.55)
+
 var stage: Landscape
 var fighters: Dictionary = {}
 var enemy: Actor
-var target_camera := Vector3(3.75, 2.78, 4.78)
-var target_look := Vector3(-0.15, 1.02, -1.55)
-var current_look := Vector3(-0.15, 1.02, -1.55)
+var target_camera := HOME_CAMERA
+var target_look := HOME_LOOK
+var current_look := HOME_LOOK
 var rush: Tween
 
 
@@ -16,19 +20,20 @@ func prepare(species: String, party: Array[String]) -> void:
 	stage = Landscape.new()
 	add_child(stage)
 	stage.build(true)
-	stage.camera.fov = 37
-	stage.camera.position = target_camera + Vector3(0.85, 0.10, 0.38)
+	stage.camera.fov = 41
+	stage.camera.position = target_camera + Vector3(0.42, 0.44, 0.85)
 	stage.camera.look_at(target_look)
 	enemy = Actor.new()
 	add_child(enemy)
-	enemy.configure(species, 2.38 if species == "cinder" else 1.68)
-	enemy.position = stage.locate(Vector2(1.75, -3.75))
-	enemy.face(Vector3(-0.25, 0, 1))
+	enemy.configure(species, 2.64 if species == "cinder" else 1.96)
+	enemy.position = stage.locate(ENEMY_POSITION)
+	enemy.face(Vector3.BACK)
 	for index in party.size():
 		var actor := Actor.new()
 		add_child(actor)
-		actor.configure(party[index], 1.34)
-		actor.position = stage.locate(Vector2(-2.75 + index * 1.22, -0.25 + index * 0.33))
+		actor.configure(party[index], 1.13)
+		var spacing := (index - float(party.size() - 1) / 2.0) * 1.82
+		actor.position = stage.locate(Vector2(spacing, 1.24 - absf(spacing) * 0.14))
 		actor.face(enemy.position - actor.position)
 		fighters[party[index]] = actor
 
@@ -49,8 +54,8 @@ func present_turn(events: Array[Dictionary]) -> void:
 		if not from or not to:
 			continue
 		await _strike(from, to, event)
-	target_camera = Vector3(3.75, 2.78, 4.78)
-	target_look = Vector3(-0.15, 1.02, -1.55)
+	target_camera = HOME_CAMERA
+	target_look = HOME_LOOK
 
 
 func _strike(from: Actor, to: Actor, event: Dictionary) -> void:
@@ -59,12 +64,22 @@ func _strike(from: Actor, to: Actor, event: Dictionary) -> void:
 	var rest := from.position
 	var is_skill: bool = event.get("skill", false)
 	from.face(charge)
-	from.play("attack")
-	target_camera = Vector3(3.50, 2.60, 4.2)
-	target_look = (rest + to.position) * 0.5 + Vector3.UP * 0.93
+	var distance := maxf(0.0, charge.length() - (2.45 if is_skill else 1.28))
+	var step := rest + charge.normalized() * distance
+	step.y = stage.floor_height(Vector2(step.x, step.z))
+	if distance > 0.2:
+		from.play("run", 1.1)
+	var midpoint := (step + to.position) * 0.5
+	var side := -1.0 if rest.x <= 0.0 else 1.0
+	target_camera = midpoint + Vector3(3.25 * side, 2.78, 4.55)
+	target_look = midpoint + Vector3.UP * 0.94
 	rush = create_tween()
-	rush.tween_property(from, "position", rest + charge.normalized() * (0.85 if is_skill else 0.48), 0.17).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	rush.tween_property(from, "position", step, 0.22).set_trans(Tween.TRANS_SINE)
+	rush.tween_callback(from.play.bind("attack"))
+	rush.tween_interval(0.13)
 	rush.tween_callback(_impact.bind(to, int(event["damage"]), is_skill))
+	rush.tween_interval(0.10)
+	rush.tween_callback(from.play.bind("run"))
 	rush.tween_property(from, "position", rest, 0.23).set_trans(Tween.TRANS_SINE)
 	await rush.finished
 	from.play("idle")

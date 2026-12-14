@@ -3,6 +3,7 @@ extends Control
 signal direction_changed(direction: Vector2)
 signal jump_pressed
 signal sprint_changed(enabled: bool)
+signal camera_dragged(movement: Vector2)
 
 const RIM := Color("#d9b87c")
 const PAPER := Color("#f6e6c6")
@@ -15,6 +16,8 @@ var _stick_id := -2
 var _direction := Vector2.ZERO
 var _keys: Dictionary = {}
 var _jump_id := -2
+var _camera_id := -2
+var _camera_point := Vector2.ZERO
 
 
 func _ready() -> void:
@@ -25,6 +28,7 @@ func _ready() -> void:
 func reset() -> void:
 	_stick_id = -2
 	_jump_id = -2
+	_camera_id = -2
 	_keys.clear()
 	_set_direction(Vector2.ZERO)
 	queue_redraw()
@@ -52,15 +56,16 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch:
 		if _pointer(event.index, _local_point(event.position), event.pressed, event.canceled):
 			get_viewport().set_input_as_handled()
-	elif event is InputEventScreenDrag and event.index == _stick_id:
-		_update_direction(_local_point(event.position))
-		get_viewport().set_input_as_handled()
+	elif event is InputEventScreenDrag:
+		if _drag(event.index, _local_point(event.position)):
+			get_viewport().set_input_as_handled()
 	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.device != InputEvent.DEVICE_ID_EMULATION:
 		if _pointer(-1, _local_point(event.position), event.pressed, event.canceled):
 			get_viewport().set_input_as_handled()
-	elif event is InputEventMouseMotion and _stick_id == -1 and event.device != InputEvent.DEVICE_ID_EMULATION:
+	elif event is InputEventMouseMotion and event.device != InputEvent.DEVICE_ID_EMULATION:
 		if event.button_mask & MOUSE_BUTTON_MASK_LEFT:
-			_update_direction(_local_point(event.position))
+			if _drag(-1, _local_point(event.position)):
+				get_viewport().set_input_as_handled()
 		else:
 			_pointer(-1, _local_point(event.position), false, false)
 	elif event is InputEventKey:
@@ -110,6 +115,11 @@ func _pointer(id: int, at: Vector2, pressed: bool, canceled: bool) -> bool:
 			_jump_id = -2
 			queue_redraw()
 			return true
+		if id == _camera_id:
+			_camera_id = -2
+			return true
+		return false
+	if not Rect2(Vector2.ZERO, size).has_point(at):
 		return false
 	if _stick_id == -2 and at.distance_to(_stick_center()) <= 90:
 		_stick_id = id
@@ -122,6 +132,23 @@ func _pointer(id: int, at: Vector2, pressed: bool, canceled: bool) -> bool:
 		return true
 	if at.distance_to(_sprint_center()) <= 33:
 		_toggle_sprint()
+		return true
+	if _camera_id == -2 and at.x >= size.x * 0.50:
+		_camera_id = id
+		_camera_point = at
+		return true
+	return false
+
+
+func _drag(id: int, at: Vector2) -> bool:
+	if id == _stick_id:
+		_update_direction(at)
+		return true
+	if id == _camera_id:
+		var offset := at - _camera_point
+		_camera_point = at
+		if offset.length_squared() > 0.01:
+			camera_dragged.emit(offset)
 		return true
 	return false
 

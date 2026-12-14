@@ -7,8 +7,8 @@ signal noticed_player
 const Landscape := preload("res://scripts/trail/landscape.gd")
 const Actor := preload("res://scripts/trail/actor.gd")
 const START := Vector2(0.0, 9.3)
-const WALK_SPEED := 3.45
-const RUN_SPEED := 5.45
+const WALK_SPEED := 5.20
+const RUN_SPEED := 8.00
 const SPOTS := {
 	"sprout": Vector2(-6.2, 2.5), "pebble": Vector2(6.1, 2.0),
 	"ember": Vector2(-6.6, -8.8), "reed": Vector2(3.7, -13.8),
@@ -37,6 +37,10 @@ var _heading := Vector3.FORWARD
 var _speed := 0.0
 var _step_velocity := Vector2.ZERO
 var _camera_target := Vector3.ZERO
+var camera_yaw := 0.0
+var camera_pitch := deg_to_rad(33.0)
+var _view_yaw := 0.0
+var _view_pitch := deg_to_rad(33.0)
 
 
 func _ready() -> void:
@@ -91,6 +95,13 @@ func resume() -> void:
 	enabled = true
 
 
+func orbit_camera(movement: Vector2) -> void:
+	if not enabled:
+		return
+	camera_yaw = wrapf(camera_yaw - movement.x * 0.0066, -PI, PI)
+	camera_pitch = clampf(camera_pitch - movement.y * 0.0044, deg_to_rad(14.0), deg_to_rad(61.0))
+
+
 func queue_jump() -> void:
 	if enabled and jumping == 0:
 		jump_queued = true
@@ -126,8 +137,9 @@ func _physics_process(delta: float) -> void:
 
 
 func _update_player(delta: float) -> void:
-	var wanted := input_direction.limit_length() * (RUN_SPEED if sprint else WALK_SPEED)
-	_step_velocity = _step_velocity.move_toward(wanted, delta * (19.0 if wanted.length_squared() > 0 else 25.0))
+	var relative := Vector3(input_direction.x, 0, input_direction.y).rotated(Vector3.UP, _view_yaw)
+	var wanted := Vector2(relative.x, relative.z).limit_length() * (RUN_SPEED if sprint else WALK_SPEED)
+	_step_velocity = _step_velocity.move_toward(wanted, delta * (35.0 if wanted.length_squared() > 0 else 43.0))
 	var next := level.move_step(flat_position, _step_velocity * delta, 0.38)
 	_speed = flat_position.distance_to(next) / delta
 	flat_position = next
@@ -151,7 +163,11 @@ func _update_player(delta: float) -> void:
 	elif _land_time > 0:
 		_land_time -= delta
 	else:
-		traveler.play(("run" if sprint else "walk") if _speed > 0.16 else "idle")
+		if _speed > 0.16:
+			var pace := clampf(_speed / (7.5 if sprint else 4.8), 0.68, 1.18)
+			traveler.play("run" if sprint else "walk", pace)
+		else:
+			traveler.play("idle")
 	traveler.position = level.locate(flat_position) + Vector3.UP * lift
 	if flat_position.distance_to(Landscape.GATE) < 1.10:
 		suspend()
@@ -159,10 +175,16 @@ func _update_player(delta: float) -> void:
 
 
 func _update_camera(weight: float) -> void:
-	var forward := Vector3(_step_velocity.x, 0, _step_velocity.y).limit_length(1.0) * 0.64
+	_view_yaw = lerp_angle(_view_yaw, camera_yaw, weight)
+	_view_pitch = lerpf(_view_pitch, camera_pitch, weight)
+	var forward := Vector3(_step_velocity.x, 0, _step_velocity.y).limit_length() * 0.54
 	_camera_target = _camera_target.lerp(level.locate(flat_position) + forward, weight)
-	level.camera.position = _camera_target + Vector3(0, 5.0, 7.7)
-	level.camera.look_at(_camera_target + Vector3(0, 0.82, -1.10))
+	var offset := Vector3(0, sin(_view_pitch), cos(_view_pitch)).rotated(Vector3.UP, _view_yaw) * 9.1
+	var eye := _camera_target + offset
+	eye.y = maxf(eye.y, level.floor_height(Vector2(eye.x, eye.z)) + 0.80)
+	level.camera.position = eye
+	var center := Vector3(0, 0.82, -1.10).rotated(Vector3.UP, _view_yaw)
+	level.camera.look_at(_camera_target + center)
 
 
 func _make_grid() -> void:
@@ -310,7 +332,7 @@ func _follow(creature: Dictionary, delta: float) -> void:
 		creature["path"] = route
 		return
 	var chasing: bool = creature["mode"] == Mode.CHASE
-	var speed := 4.2 if chasing else 1.45
+	var speed := 5.75 if chasing else 1.45
 	if creature["data"]["kind"] == "guardian":
 		speed *= 0.86
 	var intention := offset.normalized()

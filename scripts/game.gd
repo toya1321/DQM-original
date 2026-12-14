@@ -4,6 +4,7 @@ const Field := preload("res://scripts/field.gd")
 const Overworld := preload("res://scripts/trail/overworld.gd")
 const TrailControls := preload("res://scripts/trail/controls.gd")
 const BattleArena := preload("res://scripts/trail/arena.gd")
+const BattleGlyph := preload("res://scripts/trail/battle_glyph.gd")
 const Sound := preload("res://scripts/trail/sound.gd")
 const BESTIARY_PAGE_SIZE := 10
 const SAVE_PATH := "user://expedition.json"
@@ -60,7 +61,8 @@ var arena: BattleArena
 var sound: Sound
 var resolving := false
 var transition: ColorRect
-var battle_actions: HBoxContainer
+var battle_actions: VBoxContainer
+var order_menu := false
 
 
 func _ready() -> void:
@@ -145,6 +147,7 @@ func _build_shell() -> void:
 	trail_controls.direction_changed.connect(func(value: Vector2): trail.input_direction = value)
 	trail_controls.sprint_changed.connect(func(value: bool): trail.sprint = value)
 	trail_controls.jump_pressed.connect(trail.queue_jump)
+	trail_controls.camera_dragged.connect(trail.orbit_camera)
 	transition = ColorRect.new()
 	transition.color = Color("#172928")
 	transition.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -258,7 +261,7 @@ func _show_field(message: String) -> void:
 	trail_controls.visible = on_trail
 	if on_trail:
 		trail.resume()
-		guide_line.text = message + "\n十字キーで移動  •  右のボタンで走る／ジャンプ"
+		guide_line.text = message + "\n十字キーで移動  •  画面右の空いているところをスワイプでカメラ操作"
 	else:
 		guide_line.text = message + "\n移動   十字キーを押す・長押し"
 	_refresh_status()
@@ -376,6 +379,7 @@ func _start_battle(marker: Dictionary) -> void:
 	enemy_max_hp = int(marker.get("hp", _stat(id, "hp")))
 	enemy_hp = enemy_max_hp
 	battle_done = false
+	order_menu = false
 	battle_turn = 1
 	commands.clear()
 	skill_uses.clear()
@@ -408,69 +412,121 @@ func _next_member() -> String:
 
 
 func _show_battle() -> void:
-	var title := "番人との戦い" if battle["kind"] == "guardian" else "野生のまもの"
 	if not is_instance_valid(battle_view):
 		battle_view = _viewport_view()
 		arena = BattleArena.new()
 		battle_view.get_child(0).add_child(arena)
 	elif battle_view.get_parent():
 		battle_view.get_parent().remove_child(battle_view)
-	var view := _new_panel(Page.BATTLE, title + "     /     第 %d ターン" % battle_turn)
+	var view := _new_panel(Page.BATTLE, "")
+	var upper := HBoxContainer.new()
+	upper.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	upper.add_theme_constant_override("separation", 13)
+	view.add_child(upper)
+
+	var deck := PanelContainer.new()
+	deck.custom_minimum_size.x = 224
+	deck.add_theme_stylebox_override("panel", _battle_frame(Color("#172c32"), Color("#9b815d"), 9, 11))
+	upper.add_child(deck)
+	battle_actions = VBoxContainer.new()
+	battle_actions.add_theme_constant_override("separation", 7)
+	deck.add_child(battle_actions)
+	var title := "番人との戦い" if battle["kind"] == "guardian" else "野生戦"
+	var next := _next_member() if not battle_done else ""
+	var heading := _label(title, 23, Color("#f3d4a0"))
+	battle_actions.add_child(heading)
+	var context := "戦闘結果" if battle_done else ("第 %d ターン" % battle_turn)
+	if order_menu and not next.is_empty():
+		context = _name_of(next) + "の行動"
+	battle_actions.add_child(_label(context, 16, Color("#b7cbbd")))
+	var divider := HSeparator.new()
+	divider.add_theme_color_override("separator", Color("#806d54"))
+	battle_actions.add_child(divider)
+
 	var stage_shell := PanelContainer.new()
-	stage_shell.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	stage_shell.add_theme_stylebox_override("panel", _battle_frame(Color("#26372f"), Color("#c7a971"), 7, 3))
-	view.add_child(stage_shell)
+	stage_shell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	stage_shell.add_theme_stylebox_override("panel", _battle_frame(Color("#26372f"), Color("#c7a971"), 8, 3))
+	upper.add_child(stage_shell)
 	var stage := Control.new()
 	stage.clip_contents = true
-	stage.custom_minimum_size = Vector2(320, 116)
+	stage.custom_minimum_size = Vector2(320, 265)
 	stage_shell.add_child(stage)
 	stage.add_child(battle_view)
 	battle_view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 	var enemy_plate := PanelContainer.new()
-	enemy_plate.add_theme_stylebox_override("panel", _battle_frame(Color("#213933ee"), Color("#e0bd80"), 6, 9))
+	enemy_plate.add_theme_stylebox_override("panel", _battle_frame(Color("#192f34ed"), Color("#cba373"), 7, 8))
 	stage.add_child(enemy_plate)
 	enemy_plate.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
-	enemy_plate.offset_left = -254
-	enemy_plate.offset_right = -12
-	enemy_plate.offset_top = 11
+	enemy_plate.offset_left = -235
+	enemy_plate.offset_right = -13
+	enemy_plate.offset_top = 12
 	var foe := VBoxContainer.new()
 	foe.add_theme_constant_override("separation", 4)
 	enemy_plate.add_child(foe)
-	var caption := _label("%s   %d / %d" % [_name_of(enemy), enemy_hp, enemy_max_hp], 17, INK)
+	var caption := _label(_name_of(enemy), 19, INK)
 	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	foe.add_child(caption)
-	foe.add_child(_hp_bar(enemy_hp, enemy_max_hp, Color("#e6a079")))
+	var hp_line := HBoxContainer.new()
+	hp_line.add_theme_constant_override("separation", 8)
+	foe.add_child(hp_line)
+	var enemy_bar := _hp_bar(enemy_hp, enemy_max_hp, Color("#ed9c6c"))
+	enemy_bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	enemy_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	hp_line.add_child(enemy_bar)
+	hp_line.add_child(_label("%d / %d" % [enemy_hp, enemy_max_hp], 13, MUTED))
 
 	var roster := HBoxContainer.new()
-	roster.add_theme_constant_override("separation", 8)
-	roster.alignment = BoxContainer.ALIGNMENT_BEGIN
+	roster.add_theme_constant_override("separation", 9)
 	view.add_child(roster)
-	var next := _next_member() if not battle_done else ""
 	for member in party:
-		roster.add_child(_combat_status(member, member == next))
+		roster.add_child(_combat_status(member, member == next and order_menu))
 
-	battle_actions = HBoxContainer.new()
-	battle_actions.add_theme_constant_override("separation", 6)
-	view.add_child(battle_actions)
 	if battle_done:
-		battle_actions.add_child(_battle_button("探索に戻る", func(): _show_field(_objective()), true))
-	else:
-		battle_actions.add_child(_battle_button("攻撃", _queue_command.bind(Command.ATTACK), true))
-		var skill := _battle_button("技  %d" % int(skill_uses.get(next, 0)), _queue_command.bind(Command.SKILL))
+		battle_actions.add_child(_battle_button("探索に戻る", "leave", func(): _show_field(_objective()), true))
+	elif order_menu:
+		battle_actions.add_child(_battle_button("攻撃", "attack", _queue_command.bind(Command.ATTACK), true))
+		var skill := _battle_button("技  %d" % int(skill_uses.get(next, 0)), "skill", _queue_command.bind(Command.SKILL))
 		skill.disabled = skill_uses.get(next, 0) <= 0
 		battle_actions.add_child(skill)
-		battle_actions.add_child(_battle_button("防御", _queue_command.bind(Command.GUARD)))
-		var recruit := _battle_button("仲間にする", _recruit.bind(false))
+		battle_actions.add_child(_battle_button("防御", "guard", _queue_command.bind(Command.GUARD)))
+		battle_actions.add_child(_battle_button("指示をやめる", "leave", _close_orders))
+	else:
+		battle_actions.add_child(_battle_button("おまかせ攻撃", "attack", _attack_together, true))
+		battle_actions.add_child(_battle_button("個別に指示", "orders", _open_orders))
+		var recruit := _battle_button("仲間にする", "recruit", _recruit.bind(false))
 		recruit.disabled = not _can_recruit(false)
 		battle_actions.add_child(recruit)
-		var use_fruit := _battle_button("木の実で誘う", _recruit.bind(true))
+		var use_fruit := _battle_button("木の実  ×%d" % fruit, "fruit", _recruit.bind(true))
 		use_fruit.disabled = not _can_recruit(true)
 		battle_actions.add_child(use_fruit)
-		battle_actions.add_child(_battle_button("逃げる", _escape_battle))
+		battle_actions.add_child(_battle_button("撤退", "leave", _escape_battle))
+
 	guide_line.text = battle_note
-	if not next.is_empty():
-		guide_line.text += "\n%sの行動を選択。" % _name_of(next)
+	if not battle_done:
+		guide_line.text += "\n%s" % ("%sの行動を選択。" % _name_of(next) if order_menu else "味方全員に攻撃させるか、一体ずつ行動を選べる。")
+
+
+func _open_orders() -> void:
+	sound.cue("select")
+	order_menu = true
+	_show_battle()
+
+
+func _close_orders() -> void:
+	sound.cue("select")
+	commands.clear()
+	order_menu = false
+	_show_battle()
+
+
+func _attack_together() -> void:
+	if resolving or battle_done:
+		return
+	for member in _living_party():
+		commands[member] = Command.ATTACK
+	sound.cue("select")
+	_resolve_turn()
 
 
 func _dispose_battle_view() -> void:
@@ -500,22 +556,32 @@ func _battle_frame(fill: Color, edge: Color, radius: int, margin: int) -> StyleB
 	return frame
 
 
-func _battle_button(title: String, effect: Callable, primary := false) -> Button:
+func _battle_button(title: String, icon: String, effect: Callable, primary := false) -> Button:
 	var control := _button(title, effect)
-	control.custom_minimum_size = Vector2(92, 51)
-	control.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	control.add_theme_font_size_override("font_size", 16)
-	control.add_theme_stylebox_override("normal", _battle_frame(Color("#695037") if primary else Color("#2e4942"), Color("#e2b981") if primary else Color("#74937d"), 6, 8))
-	control.add_theme_stylebox_override("hover", _battle_frame(Color("#80613e") if primary else Color("#426457"), Color("#e8cc97"), 6, 8))
-	control.add_theme_stylebox_override("pressed", _battle_frame(Color("#493a29") if primary else Color("#1c3430"), Color("#c5a77b"), 6, 8))
-	control.add_theme_stylebox_override("disabled", _battle_frame(Color("#293b36"), Color("#536757"), 6, 8))
+	control.custom_minimum_size = Vector2(188, 49)
+	control.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	control.add_theme_font_size_override("font_size", 18)
+	var normal := _battle_frame(Color("#64513b") if primary else Color("#295052"), Color("#d2aa72") if primary else Color("#729287"), 7, 7)
+	var hover := _battle_frame(Color("#806241") if primary else Color("#37706a"), Color("#f3d3a0"), 7, 7)
+	var pressed := _battle_frame(Color("#493a29") if primary else Color("#1d3c40"), Color("#c5a77b"), 7, 7)
+	var disabled := _battle_frame(Color("#21383c"), Color("#4a6867"), 7, 7)
+	for style in [normal, hover, pressed, disabled]:
+		style.content_margin_left = 51
+	control.add_theme_stylebox_override("normal", normal)
+	control.add_theme_stylebox_override("hover", hover)
+	control.add_theme_stylebox_override("pressed", pressed)
+	control.add_theme_stylebox_override("disabled", disabled)
+	var glyph := BattleGlyph.new()
+	glyph.kind = icon
+	control.add_child(glyph)
 	return control
 
 
 func _combat_status(id: String, selected: bool) -> PanelContainer:
 	var card := PanelContainer.new()
-	card.custom_minimum_size = Vector2(231, 0)
-	var frame := _battle_frame(Color("#4e5742") if selected else Color("#263f38"), AMBER if selected else Color("#6b8170"), 6, 6)
+	card.custom_minimum_size = Vector2(200, 70)
+	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var frame := _battle_frame(Color("#4e5742") if selected else Color("#213b42"), AMBER if selected else Color("#6f9290"), 8, 6)
 	frame.content_margin_left = 9
 	frame.content_margin_right = 9
 	frame.content_margin_top = 5
@@ -523,17 +589,17 @@ func _combat_status(id: String, selected: bool) -> PanelContainer:
 	card.add_theme_stylebox_override("panel", frame)
 	var line := HBoxContainer.new()
 	card.add_child(line)
-	line.add_child(_portrait(id, Vector2(54, 51)))
+	line.add_child(_portrait(id, Vector2(57, 52)))
 	var stats := VBoxContainer.new()
 	stats.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	line.add_child(stats)
-	stats.add_child(_label("%s  Lv.%d" % [_name_of(id), _level(id)], 15, INK))
+	stats.add_child(_label("%s   Lv.%d" % [_name_of(id), _level(id)], 17, INK))
 	var current: int = hp[id]
-	var status := "%d / %d" % [current, _max_hp(id)] if current > 0 else "戦闘不能"
+	var status := "HP  %d / %d" % [current, _max_hp(id)] if current > 0 else "戦闘不能"
 	if not battle_done and commands.has(id):
 		status += "  入力済み"
 	stats.add_child(_label(status, 14, MUTED))
-	stats.add_child(_hp_bar(current, _max_hp(id), Color("#9bc498")))
+	stats.add_child(_hp_bar(current, _max_hp(id), Color("#9bcdb1") if current * 3 > _max_hp(id) else Color("#eeb57a")))
 	return card
 
 
@@ -564,8 +630,9 @@ func _queue_command(action: Command) -> void:
 
 func _resolve_turn() -> void:
 	resolving = true
-	for button in battle_actions.get_children():
-		button.disabled = true
+	for child in battle_actions.get_children():
+		if child is Button:
+			child.disabled = true
 	var events: Array[Dictionary] = []
 	var dealt := 0
 	var initiators := _living_party()
@@ -604,6 +671,7 @@ func _resolve_turn() -> void:
 		return
 	battle_note = "%dダメージ。%sは反撃で%dダメージを受けた。" % [dealt, _name_of(target), counter]
 	commands.clear()
+	order_menu = false
 	battle_turn += 1
 	_show_battle()
 
@@ -813,7 +881,8 @@ func _new_panel(next_page: Page, title: String) -> VBoxContainer:
 	var view := VBoxContainer.new()
 	view.add_theme_constant_override("separation", 9)
 	panel.add_child(view)
-	view.add_child(_label(title, 21, AMBER))
+	if not title.is_empty():
+		view.add_child(_label(title, 21, AMBER))
 	_refresh_status()
 	return view
 
