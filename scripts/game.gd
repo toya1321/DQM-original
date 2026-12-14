@@ -16,7 +16,8 @@ const MUTED := Color("#b9c8b7")
 const AMBER := Color("#f3be79")
 
 enum Page { FIELD, BATTLE, PARTY, BESTIARY, FUSION }
-enum Command { ATTACK, SKILL, GUARD }
+enum Command { ATTACK, SKILL, GUARD, HOIMI, MERA }
+enum BattleMenu { PARTY, ORDERS, SKILLS, ALLY_TARGET }
 
 var catalog: Dictionary
 var monsters: Dictionary
@@ -62,7 +63,7 @@ var sound: Sound
 var resolving := false
 var transition: ColorRect
 var battle_actions: VBoxContainer
-var order_menu := false
+var battle_menu := BattleMenu.PARTY
 
 
 func _ready() -> void:
@@ -379,7 +380,7 @@ func _start_battle(marker: Dictionary) -> void:
 	enemy_max_hp = int(marker.get("hp", _stat(id, "hp")))
 	enemy_hp = enemy_max_hp
 	battle_done = false
-	order_menu = false
+	battle_menu = BattleMenu.PARTY
 	battle_turn = 1
 	commands.clear()
 	skill_uses.clear()
@@ -415,6 +416,7 @@ func _show_battle() -> void:
 	if not is_instance_valid(battle_view):
 		battle_view = _viewport_view()
 		arena = BattleArena.new()
+		arena.cue_requested.connect(sound.cue)
 		battle_view.get_child(0).add_child(arena)
 	elif battle_view.get_parent():
 		battle_view.get_parent().remove_child(battle_view)
@@ -436,8 +438,10 @@ func _show_battle() -> void:
 	var heading := _label(title, 23, Color("#f3d4a0"))
 	battle_actions.add_child(heading)
 	var context := "戦闘結果" if battle_done else ("第 %d ターン" % battle_turn)
-	if order_menu and not next.is_empty():
+	if battle_menu != BattleMenu.PARTY and not next.is_empty():
 		context = _name_of(next) + "の行動"
+	if battle_menu == BattleMenu.ALLY_TARGET and not battle_done:
+		context = "ホイミをかける味方"
 	battle_actions.add_child(_label(context, 16, Color("#b7cbbd")))
 	var divider := HSeparator.new()
 	divider.add_theme_color_override("separator", Color("#806d54"))
@@ -480,43 +484,93 @@ func _show_battle() -> void:
 	roster.add_theme_constant_override("separation", 9)
 	view.add_child(roster)
 	for member in party:
-		roster.add_child(_combat_status(member, member == next and order_menu))
+		roster.add_child(_combat_status(member, member == next and battle_menu != BattleMenu.PARTY))
 
 	if battle_done:
 		battle_actions.add_child(_battle_button("探索に戻る", "leave", func(): _show_field(_objective()), true))
-	elif order_menu:
-		battle_actions.add_child(_battle_button("攻撃", "attack", _queue_command.bind(Command.ATTACK), true))
-		var skill := _battle_button("技  %d" % int(skill_uses.get(next, 0)), "skill", _queue_command.bind(Command.SKILL))
-		skill.disabled = skill_uses.get(next, 0) <= 0
-		battle_actions.add_child(skill)
-		battle_actions.add_child(_battle_button("防御", "guard", _queue_command.bind(Command.GUARD)))
-		battle_actions.add_child(_battle_button("指示をやめる", "leave", _close_orders))
 	else:
-		battle_actions.add_child(_battle_button("おまかせ攻撃", "attack", _attack_together, true))
-		battle_actions.add_child(_battle_button("個別に指示", "orders", _open_orders))
-		var recruit := _battle_button("仲間にする", "recruit", _recruit.bind(false))
-		recruit.disabled = not _can_recruit(false)
-		battle_actions.add_child(recruit)
-		var use_fruit := _battle_button("木の実  ×%d" % fruit, "fruit", _recruit.bind(true))
-		use_fruit.disabled = not _can_recruit(true)
-		battle_actions.add_child(use_fruit)
-		battle_actions.add_child(_battle_button("撤退", "leave", _escape_battle))
-
+		_build_battle_actions(next)
 	guide_line.text = battle_note
 	if not battle_done:
-		guide_line.text += "\n%s" % ("%sの行動を選択。" % _name_of(next) if order_menu else "味方全員に攻撃させるか、一体ずつ行動を選べる。")
+		match battle_menu:
+			BattleMenu.PARTY:
+				guide_line.text += "\n味方全員に攻撃させるか、一体ずつ行動を選べる。"
+			BattleMenu.ORDERS:
+				guide_line.text += "\n%sの行動を選択。" % _name_of(next)
+			BattleMenu.SKILLS:
+				guide_line.text += "\n技・呪文は1体につき1戦で合計2回まで。"
+			BattleMenu.ALLY_TARGET:
+				guide_line.text += "\nHPの減った、戦闘中の味方を選ぶ。"
+
+
+func _build_battle_actions(member: String) -> void:
+	match battle_menu:
+		BattleMenu.PARTY:
+			battle_actions.add_child(_battle_button("おまかせ攻撃", "attack", _attack_together, true))
+			battle_actions.add_child(_battle_button("個別に指示", "orders", _open_orders))
+			var recruit := _battle_button("仲間にする", "recruit", _recruit.bind(false))
+			recruit.disabled = not _can_recruit(false)
+			battle_actions.add_child(recruit)
+			var use_fruit := _battle_button("木の実  ×%d" % fruit, "fruit", _recruit.bind(true))
+			use_fruit.disabled = not _can_recruit(true)
+			battle_actions.add_child(use_fruit)
+			battle_actions.add_child(_battle_button("撤退", "leave", _escape_battle))
+		BattleMenu.ORDERS:
+			battle_actions.add_child(_battle_button("攻撃", "attack", _queue_command.bind(Command.ATTACK), true))
+			var skill := _battle_button("技・呪文  %d" % int(skill_uses.get(member, 0)), "skill", _show_battle_menu.bind(BattleMenu.SKILLS))
+			skill.disabled = skill_uses.get(member, 0) <= 0
+			battle_actions.add_child(skill)
+			battle_actions.add_child(_battle_button("防御", "guard", _queue_command.bind(Command.GUARD)))
+			battle_actions.add_child(_battle_button("指示をやめる", "leave", _close_orders))
+		BattleMenu.SKILLS:
+			battle_actions.add_child(_battle_button("強打", "attack", _queue_command.bind(Command.SKILL)))
+			if _knows_spell(member, "hoimi"):
+				var hoimi := _battle_button("ホイミ", "heal", _show_battle_menu.bind(BattleMenu.ALLY_TARGET))
+				hoimi.disabled = _healable_allies().is_empty()
+				battle_actions.add_child(hoimi)
+			if _knows_spell(member, "mera"):
+				battle_actions.add_child(_battle_button("メラ", "flame", _queue_command.bind(Command.MERA)))
+			battle_actions.add_child(_battle_button("戻る", "leave", _show_battle_menu.bind(BattleMenu.ORDERS)))
+		BattleMenu.ALLY_TARGET:
+			for ally in party:
+				var choice := _battle_button("%s  %d/%d" % [_name_of(ally), hp[ally], _max_hp(ally)], "heal", _queue_command.bind(Command.HOIMI, ally))
+				choice.disabled = not _can_heal(ally)
+				battle_actions.add_child(choice)
+			battle_actions.add_child(_battle_button("戻る", "leave", _show_battle_menu.bind(BattleMenu.SKILLS)))
+
+
+func _show_battle_menu(next_menu: BattleMenu) -> void:
+	if page != Page.BATTLE or battle_done or resolving:
+		return
+	sound.cue("select")
+	battle_menu = next_menu
+	_show_battle()
+
+
+func _knows_spell(id: String, spell: String) -> bool:
+	return spell in monsters[id].get("spells", [])
+
+
+func _can_heal(id: String) -> bool:
+	return id in party and hp.get(id, 0) > 0 and hp[id] < _max_hp(id)
+
+
+func _healable_allies() -> Array[String]:
+	var targets: Array[String] = []
+	for ally in party:
+		if _can_heal(ally):
+			targets.append(ally)
+	return targets
 
 
 func _open_orders() -> void:
-	sound.cue("select")
-	order_menu = true
-	_show_battle()
+	_show_battle_menu(BattleMenu.ORDERS)
 
 
 func _close_orders() -> void:
 	sound.cue("select")
 	commands.clear()
-	order_menu = false
+	battle_menu = BattleMenu.PARTY
 	_show_battle()
 
 
@@ -524,7 +578,7 @@ func _attack_together() -> void:
 	if resolving or battle_done:
 		return
 	for member in _living_party():
-		commands[member] = Command.ATTACK
+		commands[member] = {"action": Command.ATTACK}
 	sound.cue("select")
 	_resolve_turn()
 
@@ -595,6 +649,8 @@ func _combat_status(id: String, selected: bool) -> PanelContainer:
 	line.add_child(stats)
 	stats.add_child(_label("%s   Lv.%d" % [_name_of(id), _level(id)], 17, INK))
 	var current: int = hp[id]
+	if battle_menu == BattleMenu.ALLY_TARGET and _can_heal(id):
+		card.add_theme_stylebox_override("panel", _battle_frame(Color("#25483f"), Color("#93cbb1"), 8, 6))
 	var status := "HP  %d / %d" % [current, _max_hp(id)] if current > 0 else "戦闘不能"
 	if not battle_done and commands.has(id):
 		status += "  入力済み"
@@ -614,14 +670,21 @@ func _hp_bar(value: int, maximum: int, tint: Color) -> ProgressBar:
 	return bar
 
 
-func _queue_command(action: Command) -> void:
+func _queue_command(action: Command, ally := "") -> void:
 	if page != Page.BATTLE or battle_done or resolving:
 		return
-	sound.cue("select")
 	var member := _next_member()
-	if member.is_empty() or (action == Command.SKILL and skill_uses[member] <= 0):
+	if member.is_empty():
 		return
-	commands[member] = action
+	if action in [Command.SKILL, Command.HOIMI, Command.MERA] and skill_uses[member] <= 0:
+		return
+	if action == Command.HOIMI and (not _knows_spell(member, "hoimi") or not _can_heal(ally)):
+		return
+	if action == Command.MERA and not _knows_spell(member, "mera"):
+		return
+	sound.cue("select")
+	commands[member] = {"action": action, "ally": ally}
+	battle_menu = BattleMenu.ORDERS
 	if _next_member().is_empty():
 		_resolve_turn()
 	else:
@@ -634,20 +697,39 @@ func _resolve_turn() -> void:
 		if child is Button:
 			child.disabled = true
 	var events: Array[Dictionary] = []
+	var spell_notes: PackedStringArray = []
 	var dealt := 0
 	var initiators := _living_party()
 	for member in initiators:
-		var action: Command = commands[member]
+		var order: Dictionary = commands[member]
+		var action: Command = order["action"]
 		if action == Command.GUARD:
 			continue
-		var damage := _stat(member, "attack") + (_level(member) - 1) * 2
+		var level := _level(member)
+		if action == Command.HOIMI:
+			var ally: String = order["ally"]
+			var restoration := mini(18 + (level - 1) * 3, _max_hp(ally) - int(hp[ally]))
+			if restoration > 0:
+				hp[ally] += restoration
+				skill_uses[member] -= 1
+				events.append({"from": member, "to": ally, "spell": "hoimi", "amount": restoration})
+				spell_notes.append("ホイミで%sのHPが%d回復。" % [_name_of(ally), restoration])
+			continue
+		var damage := _stat(member, "attack") + (level - 1) * 2
+		var spell := ""
 		if action == Command.SKILL:
 			skill_uses[member] -= 1
 			damage = roundi(damage * 1.45)
+		elif action == Command.MERA:
+			skill_uses[member] -= 1
+			damage = 17 + roundi(_stat(member, "attack") * 0.55) + (level - 1) * 3
+			spell = "mera"
 		var hit := mini(enemy_hp, damage)
 		enemy_hp -= hit
 		dealt += hit
-		events.append({"from": member, "damage": hit, "skill": action == Command.SKILL, "down": enemy_hp == 0})
+		events.append({"from": member, "damage": hit, "spell": spell, "skill": action == Command.SKILL, "down": enemy_hp == 0})
+		if action == Command.MERA:
+			spell_notes.append("メラが%dダメージ。" % hit)
 		if enemy_hp == 0:
 			break
 	var counter := 0
@@ -655,23 +737,25 @@ func _resolve_turn() -> void:
 	if enemy_hp > 0:
 		target = initiators[(battle_turn - 1) % initiators.size()]
 		counter = int(battle.get("attack", maxi(1, roundi(_stat(enemy, "attack") * 0.65))))
-		if commands[target] == Command.GUARD:
+		if commands[target]["action"] == Command.GUARD:
 			counter = maxi(1, ceili(counter / 2.0))
 		hp[target] = maxi(0, hp[target] - counter)
 		events.append({"from": target, "damage": counter, "counter": true, "down": hp[target] == 0})
 	if not events.is_empty():
-		sound.cue("impact")
 		await arena.present_turn(events)
 	resolving = false
+	var spell_log := " ".join(spell_notes)
 	if enemy_hp == 0:
-		_finish_battle(false)
+		_finish_battle(false, spell_log)
 		return
 	if _living_party().is_empty():
 		_retreat_to_camp("全員が倒れた。休憩所へ戻って体勢を立て直した。")
 		return
 	battle_note = "%dダメージ。%sは反撃で%dダメージを受けた。" % [dealt, _name_of(target), counter]
+	if not spell_log.is_empty():
+		battle_note = spell_log + " " + battle_note
 	commands.clear()
-	order_menu = false
+	battle_menu = BattleMenu.PARTY
 	battle_turn += 1
 	_show_battle()
 
@@ -692,7 +776,7 @@ func _recruit(with_fruit: bool) -> void:
 	_finish_battle(true)
 
 
-func _finish_battle(recruited: bool) -> void:
+func _finish_battle(recruited: bool, opening_log := "") -> void:
 	var guardian: bool = battle["kind"] == "guardian"
 	var reward := 15 if guardian else 8
 	var leveled: Array[String] = []
@@ -713,6 +797,8 @@ func _finish_battle(recruited: bool) -> void:
 		battle_note = "%sが仲間になった！" % _name_of(enemy)
 	else:
 		battle_note = "%sに勝利した。" % _name_of(enemy)
+		if not opening_log.is_empty():
+			battle_note = opening_log + " " + battle_note
 	if guardian and area_id not in cleared:
 		cleared.append(area_id)
 		if area_id == "ridge":

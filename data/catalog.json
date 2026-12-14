@@ -5,7 +5,11 @@
       "name": "灯びれ",
       "hp": 38,
       "attack": 17,
-      "art": "lanternfin.png"
+      "art": "lanternfin.png",
+      "spells": [
+        "hoimi",
+        "mera"
+      ]
     },
     "pebble": {
       "name": "石根こぞう",
@@ -17,13 +21,19 @@
       "name": "灰尾イタチ",
       "hp": 34,
       "attack": 13,
-      "art": "ember.png"
+      "art": "ember.png",
+      "spells": [
+        "mera"
+      ]
     },
     "nacre": {
       "name": "潮殻ムシ",
       "hp": 39,
       "attack": 12,
-      "art": "nacre.png"
+      "art": "nacre.png",
+      "spells": [
+        "hoimi"
+      ]
     },
     "reed": {
       "name": "笛羽",
@@ -35,19 +45,28 @@
       "name": "つづり茸",
       "hp": 29,
       "attack": 11,
-      "art": "sprout.png"
+      "art": "sprout.png",
+      "spells": [
+        "hoimi"
+      ]
     },
     "moth": {
       "name": "月糸の蛾",
       "hp": 35,
       "attack": 15,
-      "art": "moth.png"
+      "art": "moth.png",
+      "spells": [
+        "mera"
+      ]
     },
     "cinder": {
       "name": "熔灯ヤモリ",
       "hp": 44,
       "attack": 20,
-      "art": "cinder.png"
+      "art": "cinder.png",
+      "spells": [
+        "mera"
+      ]
     },
     "vault": {
       "name": "根潮の番人",
@@ -59,7 +78,10 @@
       "name": "星織の鳥",
       "hp": 41,
       "attack": 22,
-      "art": "veil.png"
+      "art": "veil.png",
+      "spells": [
+        "hoimi"
+      ]
     }
   },
   "recipes": [

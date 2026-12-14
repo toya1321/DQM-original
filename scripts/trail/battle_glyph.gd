@@ -28,6 +28,10 @@ func _draw() -> void:
 				draw_line(Vector2(13, y), Vector2(21, y), ink, 1.7, true)
 		"skill":
 			_path([Vector2(15, 6), Vector2(17, 13), Vector2(24, 15), Vector2(17, 17), Vector2(15, 24), Vector2(13, 17), Vector2(6, 15), Vector2(13, 13), Vector2(15, 6)], ink)
+		"heal":
+			_path([Vector2(12, 8), Vector2(18, 8), Vector2(18, 12), Vector2(22, 12), Vector2(22, 18), Vector2(18, 18), Vector2(18, 22), Vector2(12, 22), Vector2(12, 18), Vector2(8, 18), Vector2(8, 12), Vector2(12, 12), Vector2(12, 8)], ink)
+		"flame":
+			_path([Vector2(15, 6), Vector2(21, 13), Vector2(22, 17), Vector2(18, 23), Vector2(12, 23), Vector2(8, 18), Vector2(9, 14), Vector2(12, 17), Vector2(15, 12), Vector2(15, 6)], ink)
 		"guard":
 			_path([Vector2(9, 9), Vector2(21, 9), Vector2(20, 17), Vector2(15, 22), Vector2(10, 17), Vector2(9, 9)], ink)
 			draw_line(Vector2(15, 11), Vector2(15, 18), ink, 1.3, true)
