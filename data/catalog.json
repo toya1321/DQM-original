@@ -1,306 +1,425 @@
 {
-  "starter": "lanternfin",
+  "starter": "slime",
   "monsters": {
     "lanternfin": {
       "name": "灯びれ",
-      "hp": 38,
-      "attack": 17,
       "art": "lanternfin.png",
+      "spells": [
+        "hoimi",
+        "mera"
+      ],
+      "base": {
+        "hp": 38,
+        "mp": 10,
+        "attack": 17,
+        "defense": 9,
+        "agility": 14,
+        "wisdom": 13
+      },
+      "growth": {
+        "hp": 4,
+        "mp": 2,
+        "attack": 2,
+        "defense": 1,
+        "agility": 3,
+        "wisdom": 3
+      }
+    },
+    "pebble": {
+      "name": "石根こぞう",
+      "art": "pebble.png",
+      "base": {
+        "hp": 30,
+        "mp": 5,
+        "attack": 12,
+        "defense": 17,
+        "agility": 6,
+        "wisdom": 5
+      },
+      "growth": {
+        "hp": 5,
+        "mp": 1,
+        "attack": 2,
+        "defense": 3,
+        "agility": 1,
+        "wisdom": 1
+      }
+    },
+    "ember": {
+      "name": "灰尾イタチ",
+      "art": "ember.png",
+      "spells": [
+        "mera"
+      ],
+      "base": {
+        "hp": 34,
+        "mp": 8,
+        "attack": 13,
+        "defense": 10,
+        "agility": 16,
+        "wisdom": 10
+      },
+      "growth": {
+        "hp": 4,
+        "mp": 2,
+        "attack": 2,
+        "defense": 2,
+        "agility": 3,
+        "wisdom": 2
+      }
+    },
+    "nacre": {
+      "name": "潮殻ムシ",
+      "art": "nacre.png",
+      "spells": [
+        "hoimi"
+      ],
+      "base": {
+        "hp": 39,
+        "mp": 9,
+        "attack": 12,
+        "defense": 16,
+        "agility": 8,
+        "wisdom": 12
+      },
+      "growth": {
+        "hp": 5,
+        "mp": 2,
+        "attack": 2,
+        "defense": 3,
+        "agility": 1,
+        "wisdom": 2
+      }
+    },
+    "reed": {
+      "name": "笛羽",
+      "art": "reed.png",
+      "base": {
+        "hp": 27,
+        "mp": 6,
+        "attack": 14,
+        "defense": 8,
+        "agility": 18,
+        "wisdom": 8
+      },
+      "growth": {
+        "hp": 3,
+        "mp": 2,
+        "attack": 2,
+        "defense": 1,
+        "agility": 3,
+        "wisdom": 2
+      }
+    },
+    "sprout": {
+      "name": "つづり茸",
+      "art": "sprout.png",
+      "spells": [
+        "hoimi"
+      ],
+      "base": {
+        "hp": 29,
+        "mp": 10,
+        "attack": 11,
+        "defense": 8,
+        "agility": 8,
+        "wisdom": 15
+      },
+      "growth": {
+        "hp": 4,
+        "mp": 3,
+        "attack": 1,
+        "defense": 1,
+        "agility": 2,
+        "wisdom": 3
+      }
+    },
+    "moth": {
+      "name": "月糸の蛾",
+      "art": "moth.png",
+      "spells": [
+        "mera"
+      ],
+      "base": {
+        "hp": 35,
+        "mp": 13,
+        "attack": 15,
+        "defense": 9,
+        "agility": 17,
+        "wisdom": 14
+      },
+      "growth": {
+        "hp": 4,
+        "mp": 3,
+        "attack": 2,
+        "defense": 2,
+        "agility": 3,
+        "wisdom": 3
+      }
+    },
+    "cinder": {
+      "name": "熔灯ヤモリ",
+      "art": "cinder.png",
+      "spells": [
+        "mera"
+      ],
+      "base": {
+        "hp": 44,
+        "mp": 12,
+        "attack": 20,
+        "defense": 14,
+        "agility": 13,
+        "wisdom": 13
+      },
+      "growth": {
+        "hp": 6,
+        "mp": 2,
+        "attack": 3,
+        "defense": 3,
+        "agility": 2,
+        "wisdom": 3
+      }
+    },
+    "vault": {
+      "name": "根潮の番人",
+      "art": "vault.png",
+      "base": {
+        "hp": 50,
+        "mp": 7,
+        "attack": 18,
+        "defense": 20,
+        "agility": 6,
+        "wisdom": 8
+      },
+      "growth": {
+        "hp": 7,
+        "mp": 1,
+        "attack": 3,
+        "defense": 4,
+        "agility": 1,
+        "wisdom": 2
+      }
+    },
+    "veil": {
+      "name": "星織の鳥",
+      "art": "veil.png",
+      "spells": [
+        "hoimi"
+      ],
+      "base": {
+        "hp": 41,
+        "mp": 15,
+        "attack": 22,
+        "defense": 12,
+        "agility": 19,
+        "wisdom": 17
+      },
+      "growth": {
+        "hp": 5,
+        "mp": 3,
+        "attack": 3,
+        "defense": 3,
+        "agility": 3,
+        "wisdom": 4
+      }
+    },
+    "slime": {
+      "name": "スライム",
+      "art": "slime.png",
+      "bestiary": {
+        "number": 1,
+        "family": "スライム系",
+        "rank": "G",
+        "size": "スモール",
+        "habitat": "陸上",
+        "area": "若葉の丘 ほか",
+        "description": "青いしずくのような体で、草原をぴょんぴょん跳ねまわる。やわらかい体をぎゅっと縮めてから繰り出す体当たりは、見た目よりも勢いがある。"
+      },
+      "base": {
+        "hp": 30,
+        "mp": 8,
+        "attack": 14,
+        "defense": 10,
+        "agility": 15,
+        "wisdom": 11
+      },
+      "growth": {
+        "hp": 4,
+        "mp": 2,
+        "attack": 2,
+        "defense": 2,
+        "agility": 3,
+        "wisdom": 2
+      },
       "spells": [
         "hoimi",
         "mera"
       ]
     },
-    "pebble": {
-      "name": "石根こぞう",
-      "hp": 30,
-      "attack": 12,
-      "art": "pebble.png"
-    },
-    "ember": {
-      "name": "灰尾イタチ",
-      "hp": 34,
-      "attack": 13,
-      "art": "ember.png",
-      "spells": [
-        "mera"
-      ]
-    },
-    "nacre": {
-      "name": "潮殻ムシ",
-      "hp": 39,
-      "attack": 12,
-      "art": "nacre.png",
-      "spells": [
-        "hoimi"
-      ]
-    },
-    "reed": {
-      "name": "笛羽",
-      "hp": 27,
-      "attack": 14,
-      "art": "reed.png"
-    },
-    "sprout": {
-      "name": "つづり茸",
-      "hp": 29,
-      "attack": 11,
-      "art": "sprout.png",
-      "spells": [
-        "hoimi"
-      ]
-    },
-    "moth": {
-      "name": "月糸の蛾",
-      "hp": 35,
-      "attack": 15,
-      "art": "moth.png",
-      "spells": [
-        "mera"
-      ]
-    },
-    "cinder": {
-      "name": "熔灯ヤモリ",
-      "hp": 44,
-      "attack": 20,
-      "art": "cinder.png",
-      "spells": [
-        "mera"
-      ]
-    },
-    "vault": {
-      "name": "根潮の番人",
-      "hp": 50,
-      "attack": 18,
-      "art": "vault.png"
-    },
-    "veil": {
-      "name": "星織の鳥",
-      "hp": 41,
-      "attack": 22,
-      "art": "veil.png",
-      "spells": [
-        "hoimi"
-      ]
+    "prisunyan": {
+      "name": "プリズニャン",
+      "art": "prisunyan.png",
+      "bestiary": {
+        "number": 4,
+        "family": "魔獣系",
+        "rank": "E",
+        "size": "スモール",
+        "habitat": "陸上",
+        "area": "若葉の丘",
+        "description": "青い縞と長い舌が目印の、ネコに似たまもの。草むらで身を伏せ、獲物が近づくと鋭い爪で飛びかかる。"
+      },
+      "base": {
+        "hp": 31,
+        "mp": 5,
+        "attack": 15,
+        "defense": 9,
+        "agility": 18,
+        "wisdom": 9
+      },
+      "growth": {
+        "hp": 4,
+        "mp": 1,
+        "attack": 2,
+        "defense": 1,
+        "agility": 3,
+        "wisdom": 2
+      }
     }
   },
-  "recipes": [
+  "recipes": [],
+  "encounters": [
     {
-      "parents": [
-        "lanternfin",
-        "ember"
+      "species": "slime",
+      "kind": "wild",
+      "position": [
+        2.7,
+        6.5
       ],
-      "result": "cinder"
+      "agility": 12
     },
     {
-      "parents": [
-        "pebble",
-        "nacre"
-      ],
-      "result": "vault"
+      "species": "prisunyan",
+      "kind": "wild",
+      "moves": ["rariho", "dazzle"],
+      "move_interval": 2,
+      "position": [
+        6.1,
+        2.0
+      ]
     },
     {
-      "parents": [
-        "reed",
-        "moth"
+      "species": "slime",
+      "kind": "wild",
+      "position": [
+        -6.2,
+        2.5
+      ]
+    },
+    {
+      "species": "prisunyan",
+      "kind": "wild",
+      "moves": ["rariho", "dazzle"],
+      "move_interval": 2,
+      "companions": [{"species": "slime", "level": 1}],
+      "position": [
+        -6.6,
+        -8.8
+      ]
+    },
+    {
+      "species": "slime",
+      "kind": "guardian",
+      "region": "ridge",
+      "position": [
+        0.8,
+        -21.8
       ],
-      "result": "veil"
-    }
+      "level": 3,
+      "hp": 61,
+      "attack": 15,
+      "label": "丘の番人",
+      "moves": ["medapani", "war_cry", "oomph"],
+      "move_interval": 2
+    },
+    {
+      "species": "slime",
+      "kind": "wild",
+      "position": [
+        17.3,
+        -1.5
+      ],
+      "level": 2,
+      "companions": [{"species": "slime", "level": 2}]
+    },
+    {
+      "species": "slime",
+      "kind": "wild",
+      "position": [
+        8.4,
+        -14.8
+      ]
+    },
+    {
+      "species": "slime",
+      "kind": "wild",
+      "position": [
+        16.0,
+        -17.6
+      ],
+      "level": 2
+    },
+    {
+      "species": "slime",
+      "kind": "guardian",
+      "region": "shore",
+      "needs": "ridge",
+      "position": [
+        16.5,
+        -23.8
+      ],
+      "level": 5,
+      "hp": 87,
+      "attack": 21,
+      "element": "water",
+      "label": "水辺の番人",
+      "moves": ["fizzle", "shibii", "mp_drain", "decay"],
+      "move_interval": 2
+    },
+    {"species": "slime", "kind": "wild", "position": [-24, -12], "level": 2},
+    {"species": "slime", "kind": "wild", "position": [-35, -17], "level": 3},
+    {"species": "slime", "kind": "wild", "position": [-42, -31], "level": 4, "moves": ["poison_breath", "slow"]},
+    {"species": "slime", "kind": "wild", "position": [-49, -50], "level": 5},
+    {"species": "slime", "kind": "wild", "position": [-20, -46], "level": 4},
+    {"species": "slime", "kind": "wild", "position": [7, -38], "level": 3},
+    {"species": "slime", "kind": "wild", "position": [12, -52], "level": 4},
+    {"species": "slime", "kind": "wild", "position": [24, -57], "level": 5},
+    {"species": "slime", "kind": "wild", "position": [32, -23], "level": 3},
+    {"species": "slime", "kind": "wild", "position": [38, -44], "level": 5},
+    {"species": "slime", "kind": "wild", "position": [52, -45], "level": 6},
+    {"species": "slime", "kind": "wild", "position": [63, -47], "level": 5},
+    {"species": "slime", "kind": "wild", "position": [46, -62], "level": 6},
+    {"species": "slime", "kind": "wild", "position": [-24, -66], "level": 5},
+    {"species": "slime", "kind": "wild", "position": [-34, -81], "level": 6},
+    {"species": "slime", "kind": "wild", "position": [-19, -95], "level": 7, "moves": ["venom_breath", "blunt"]},
+    {"species": "slime", "kind": "wild", "position": [-48, -94], "level": 7},
+    {"species": "slime", "kind": "wild", "position": [10, -98], "level": 7, "moves": ["seal_breath", "dim"]},
+    {"species": "slime", "kind": "wild", "position": [42, -96], "level": 7},
+    {"species": "slime", "kind": "wild", "position": [53, -85], "level": 8},
+    {"species": "slime", "kind": "wild", "position": [-73, -31], "level": 4},
+    {"species": "slime", "kind": "wild", "position": [-93, -39], "level": 5},
+    {"species": "slime", "kind": "wild", "position": [-94, -59], "level": 6},
+    {"species": "slime", "kind": "wild", "position": [-40, -135], "level": 7},
+    {"species": "slime", "kind": "wild", "position": [-27, -153], "level": 8},
+    {"species": "slime", "kind": "wild", "position": [15, -137], "level": 8, "moves": ["mp_drain", "instant"]},
+    {"species": "slime", "kind": "wild", "position": [77, -29], "level": 5},
+    {"species": "slime", "kind": "wild", "position": [92, -48], "level": 6},
+    {"species": "slime", "kind": "wild", "position": [96, -27], "level": 7},
+    {"species": "slime", "kind": "wild", "position": [-25, 40], "level": 2},
+    {"species": "slime", "kind": "wild", "position": [20, 30], "level": 2},
+    {"species": "slime", "kind": "wild", "position": [48, 38], "level": 3}
   ],
-  "areas": {
-    "camp": {
-      "name": "風待ちの集落",
-      "palette": "camp",
-      "entry": [
-        8,
-        7
-      ],
-      "terrain": [
-        "~~~##gg####gg#~~~",
-        "~~#ggggggggggg#~~",
-        "~#ggggggggggggg#~",
-        "~#ggg..ggg..ggg#~",
-        "~#ggg.......ggg#~",
-        "~#ggggg...ggggg#~",
-        "~#ggg..g.g..ggg#~",
-        "~#gggggg.gggggg#~",
-        "~~~#gggg.gg#~~~~~"
-      ],
-      "markers": [
-        {
-          "kind": "portal",
-          "cell": [
-            5,
-            2
-          ],
-          "to": "ridge",
-          "label": "若葉の門"
-        },
-        {
-          "kind": "portal",
-          "cell": [
-            11,
-            2
-          ],
-          "to": "shore",
-          "label": "潮音の門",
-          "needs": "ridge"
-        },
-        {
-          "kind": "rest",
-          "cell": [
-            5,
-            6
-          ],
-          "label": "休憩所"
-        },
-        {
-          "kind": "fusion",
-          "cell": [
-            11,
-            6
-          ],
-          "label": "配合の工房"
-        }
-      ]
-    },
-    "ridge": {
-      "name": "若葉の丘",
-      "palette": "ridge",
-      "entry": [
-        8,
-        7
-      ],
-      "terrain": [
-        "####ggggggggg####",
-        "##ggggg...ggggg##",
-        "#ggg...g.g...ggg#",
-        "#gggg#gg.gg#gggg#",
-        "#g...#gg.gg#...g#",
-        "#ggg...g.g...ggg#",
-        "##gg##gg.gg##gg##",
-        "###ggggg.ggggg###",
-        "#####ggg.ggg#####"
-      ],
-      "markers": [
-        {
-          "kind": "portal",
-          "cell": [
-            8,
-            8
-          ],
-          "to": "camp",
-          "arrival": [
-            5,
-            3
-          ],
-          "label": "集落へ"
-        },
-        {
-          "kind": "wild",
-          "cell": [
-            5,
-            5
-          ],
-          "species": "pebble"
-        },
-        {
-          "kind": "wild",
-          "cell": [
-            11,
-            5
-          ],
-          "species": "sprout"
-        },
-        {
-          "kind": "wild",
-          "cell": [
-            4,
-            2
-          ],
-          "species": "ember"
-        },
-        {
-          "kind": "guardian",
-          "cell": [
-            8,
-            1
-          ],
-          "species": "cinder",
-          "hp": 61,
-          "attack": 10,
-          "label": "丘の番人"
-        }
-      ]
-    },
-    "shore": {
-      "name": "潮音の入り江",
-      "palette": "shore",
-      "entry": [
-        8,
-        7
-      ],
-      "terrain": [
-        "~~###gggggg###~~~",
-        "~##gggg...gggg##~",
-        "~~gg...g.g..ggg~~",
-        "~~~ggg~~.~~gggg~~",
-        "~gggg~~~.~~~gggg~",
-        "~ggg..gg.gg..ggg~",
-        "~~gggggg.gggggg~~",
-        "~~~##ggg.ggg#~~~~",
-        "~~~~~~gg.gg~~~~~~"
-      ],
-      "markers": [
-        {
-          "kind": "portal",
-          "cell": [
-            8,
-            8
-          ],
-          "to": "camp",
-          "arrival": [
-            11,
-            3
-          ],
-          "label": "集落へ"
-        },
-        {
-          "kind": "wild",
-          "cell": [
-            5,
-            5
-          ],
-          "species": "nacre"
-        },
-        {
-          "kind": "wild",
-          "cell": [
-            11,
-            2
-          ],
-          "species": "reed"
-        },
-        {
-          "kind": "wild",
-          "cell": [
-            12,
-            5
-          ],
-          "species": "moth"
-        },
-        {
-          "kind": "guardian",
-          "cell": [
-            8,
-            1
-          ],
-          "species": "veil",
-          "hp": 87,
-          "attack": 14,
-          "label": "入り江の番人"
-        }
-      ]
-    }
-  }
+  "available": [
+    "slime",
+    "prisunyan"
+  ]
 }

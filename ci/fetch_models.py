@@ -3,13 +3,10 @@ from hashlib import sha256
 from pathlib import Path
 from urllib.request import urlopen
 
-KAYKIT = "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/672074b73ba276876a19e8816ecdc5241817ab47/addons/kaykit_character_pack_adventures/Characters/gltf/"
 QUATERNIUS = "https://raw.githubusercontent.com/trebeljahr/quaternius-showcase/e47a86cdc6a7c57ea8c8e515602953da2e24c50e/public/glb/"
 KENNEY = "https://raw.githubusercontent.com/syuhei176/ai-game-assets/ebfd758dea8db5793c765cc72564efadb36a4ed0/models/environment/"
 
 MODELS = {
-    "traveler": (KAYKIT + "Rogue_Hooded.glb",
-        "93e6e25213009952276d9cf34f5d96a243767334c66f280db0433ddfabb91545"),
     "frog": (QUATERNIUS + "easy_enemies_pack/Frog.glb",
         "92dc96c90e7228676f8c43dc7711ba5ed5505029ebb2f6d4ad198d9e35bdbfe0"),
     "wasp": (QUATERNIUS + "easy_enemies_pack/Wasp.glb",

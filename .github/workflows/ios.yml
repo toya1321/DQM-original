@@ -1,4 +1,4 @@
-name: Build Kirieda iOS IPA
+name: Build DQM original iOS IPA
 
 on:
   push:
@@ -18,7 +18,7 @@ jobs:
         run: bash ci/build-ios.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: Kirieda-iOS
-          path: dist/Kirieda.ipa
+          name: DQM-original-iOS
+          path: dist/DQM_Original.ipa
           if-no-files-found: error
           compression-level: 0

@@ -45,7 +45,7 @@ test -s "$app/Kirieda.pck"
 LC_ALL=C grep -a -q 'data/catalog.json' "$app/Kirieda.pck"
 
 ditto "$app" "$package_dir/Payload/Kirieda.app"
-ipa="$project_dir/dist/Kirieda.ipa"
+ipa="$project_dir/dist/DQM_Original.ipa"
 ditto -c -k --keepParent "$package_dir/Payload" "$ipa"
 unzip -tq "$ipa"
 du -h "$ipa"

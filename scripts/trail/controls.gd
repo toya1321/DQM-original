@@ -4,14 +4,16 @@ signal direction_changed(direction: Vector2)
 signal jump_pressed
 signal sprint_changed(enabled: bool)
 signal camera_dragged(movement: Vector2)
+signal interact_pressed
 
-const RIM := Color("#d9b87c")
-const PAPER := Color("#f6e6c6")
-const CENTER := Color("#1b302cdd")
-const KEY := Color("#2d4943")
-const ACTIVE := Color("#a6763c")
+const Layout := preload("res://scripts/trail/field_layout.gd")
+
+const WindowStyle := preload("res://scripts/window_style.gd")
 
 var sprint := false
+var interaction_label := ""
+var blocks_pointer: Callable
+var _interaction_id := -2
 var _stick_id := -2
 var _direction := Vector2.ZERO
 var _keys: Dictionary = {}
@@ -29,6 +31,7 @@ func reset() -> void:
 	_stick_id = -2
 	_jump_id = -2
 	_camera_id = -2
+	_interaction_id = -2
 	_keys.clear()
 	_set_direction(Vector2.ZERO)
 	queue_redraw()
@@ -48,6 +51,25 @@ func _jump_center() -> Vector2:
 
 func _sprint_center() -> Vector2:
 	return Vector2(size.x - 170, size.y - 53)
+
+
+func _interaction_center() -> Vector2:
+	return Vector2(size.x - 82, size.y - 167)
+
+
+func set_interaction(site: String) -> void:
+	interaction_label = {"inn": "泊まる", "royal_inn":"泊まる", "royal_shop":"交換", "royal_tavern":"話す", "royal_fusion":"配合", "royal_archive":"閲覧", "fusion": "配合", "church": "祈る", "keeper": "預かり所", "elder": "話す", "weaver": "話す", "farmer": "話す"}.get(site, "")
+	if site.begins_with("talk:"):
+		interaction_label = "話す"
+	elif site.begins_with("search:"):
+		interaction_label = "調べる"
+	elif site.begins_with("door:"):
+		interaction_label = "入る"
+	elif site.begins_with("ladder:"):
+		interaction_label = "登る" if site.ends_with(":up") else "降りる"
+	elif site.begins_with("loot:"):
+		interaction_label = "開ける" if Layout.LOOT[site.get_slice(":", 1)].get("chest", false) else "拾う"
+	queue_redraw()
 
 
 func _input(event: InputEvent) -> void:
@@ -76,7 +98,10 @@ func _keyboard(event: InputEventKey) -> void:
 	if event.echo:
 		return
 	var key := event.physical_keycode
-	if key == KEY_SPACE and event.pressed:
+	if key == KEY_E and event.pressed and not interaction_label.is_empty():
+		interact_pressed.emit()
+		get_viewport().set_input_as_handled()
+	elif key == KEY_SPACE and event.pressed:
 		jump_pressed.emit()
 		get_viewport().set_input_as_handled()
 	elif key == KEY_SHIFT and event.pressed:
@@ -118,8 +143,16 @@ func _pointer(id: int, at: Vector2, pressed: bool, canceled: bool) -> bool:
 		if id == _camera_id:
 			_camera_id = -2
 			return true
+		if id == _interaction_id:
+			_interaction_id = -2
+			queue_redraw()
+			if not canceled and not interaction_label.is_empty() and at.distance_to(_interaction_center()) <= 39.0:
+				interact_pressed.emit()
+			return true
 		return false
 	if not Rect2(Vector2.ZERO, size).has_point(at):
+		return false
+	if blocks_pointer.is_valid() and blocks_pointer.call(get_global_transform_with_canvas() * at):
 		return false
 	if _stick_id == -2 and at.distance_to(_stick_center()) <= 90:
 		_stick_id = id
@@ -132,6 +165,10 @@ func _pointer(id: int, at: Vector2, pressed: bool, canceled: bool) -> bool:
 		return true
 	if at.distance_to(_sprint_center()) <= 33:
 		_toggle_sprint()
+		return true
+	if not interaction_label.is_empty() and at.distance_to(_interaction_center()) <= 39.0:
+		_interaction_id = id
+		queue_redraw()
 		return true
 	if _camera_id == -2 and at.x >= size.x * 0.50:
 		_camera_id = id
@@ -177,32 +214,33 @@ func _set_direction(direction: Vector2) -> void:
 
 func _draw() -> void:
 	var center := _stick_center()
-	draw_circle(center + Vector2(0, 5), 87, Color(0.03, 0.07, 0.07, 0.45), true, -1, true)
-	draw_circle(center, 86, CENTER, true, -1, true)
-	draw_arc(center, 85, 0, TAU, 72, Color("#c5aa7588"), 2, true)
+	_draw_disc(center, 73, false, Color(1, 1, 1, 0.88))
 	const POINTERS := [Vector2.UP, Vector2.RIGHT, Vector2.DOWN, Vector2.LEFT]
 	for direction in POINTERS:
-		var point: Vector2 = center + direction * 47
+		var point: Vector2 = center + direction * 38
 		var selected := _direction.dot(direction) > 0.59
-		draw_circle(point, 30, ACTIVE if selected else KEY, true, -1, true)
-		draw_arc(point, 29, 0, TAU, 32, RIM if selected else Color("#809275"), 1.5, true)
+		_draw_disc(point, 23, selected)
 		var sideways: Vector2 = direction.orthogonal()
 		draw_colored_polygon(PackedVector2Array([
 			point + direction * 10.0,
 			point - direction * 7.0 + sideways * 9.0,
 			point - direction * 7.0 - sideways * 9.0,
-		]), PAPER)
-	draw_circle(center, 12, Color("#42594d"), true, -1, true)
-	draw_arc(center, 12, 0, TAU, 24, Color("#a79166"), 1.5, true)
-	_draw_action(_sprint_center(), 32, "走る", sprint, 15)
-	_draw_action(_jump_center(), 42, "ジャンプ", _jump_id != -2, 16)
+		]), WindowStyle.INK)
+	_draw_disc(center, 9, not _direction.is_zero_approx())
+	_draw_action(_sprint_center(), 29, "走る", sprint, 15)
+	_draw_action(_jump_center(), 38, "ジャンプ", _jump_id != -2, 16)
+	if not interaction_label.is_empty():
+		_draw_action(_interaction_center(), 36, interaction_label, _interaction_id != -2, 18)
 
 
 func _draw_action(at: Vector2, radius: float, text: String, active: bool, font_size: int) -> void:
-	draw_circle(at + Vector2(0, 4), radius + 1, Color("#121f1dbb"), true, -1, true)
-	draw_circle(at, radius, ACTIVE if active else CENTER, true, -1, true)
-	draw_arc(at, radius - 2, 0, TAU, 48, RIM, 2, true)
-	draw_arc(at, radius - 6, 0, TAU, 48, Color("#e5c58d55"), 1, true)
+	_draw_disc(at, radius + 2, active)
 	var font := ThemeDB.fallback_font
 	var width := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
-	draw_string(font, at + Vector2(-width / 2, font_size * 0.31), text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, PAPER)
+	draw_string(font, at + Vector2(-width / 2, font_size * 0.31), text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, WindowStyle.INK)
+
+
+func _draw_disc(at: Vector2, radius: float, active: bool, tint := Color.WHITE) -> void:
+	var extent := Vector2.ONE * radius
+	var texture := WindowStyle.DIAL_ACTIVE if active else WindowStyle.DIAL
+	draw_texture_rect(texture, Rect2(at - extent, extent * 2.0), false, tint)
