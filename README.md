@@ -68,7 +68,11 @@ UIの日本語書体は M PLUS 1p の Medium と Bold。革の上では明るい
 
 ## 開発
 
-Godot 4.7.2とPython 3を使用する。ソースZIPを展開して、Godotで `project.godot` を開く。`assets/3d/` にフリーモデルがない場合は `python3 ci/fetch_models.py` で固定バージョンを取得できる。GitHub Actionsも同じスクリプトでモデルのハッシュを検証してから、未署名のiOS IPAをビルドする。
+Godot 4.7.2とPython 3を使用する。ソースZIPを展開して、Godotで `project.godot` を開く。`assets/3d/` にフリーモデルがない場合は `python3 ci/fetch_models.py` で固定バージョンを取得できる。
+
+`main` にプッシュすると、GitHub ActionsがiOS用の `Kirieda.pck` を書き出し、前回のネイティブビルドで生成した未署名IPAに差し替える。iOS側の設定が変わった場合や土台のIPAが期限切れの場合は、Xcodeで新しい土台を作る。Xcodeで作り直す場合は、Actionsの「Run workflow」で `native` を選べる。
+
+手元に未署名IPAと同じバージョンのGodotがあれば、`python3 ci/repack_ios.py /path/to/base.ipa --godot /path/to/godot` で `dist/DQM_Original.ipa` を作成できる。
 
 ## 素材
 

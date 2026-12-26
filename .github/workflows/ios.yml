@@ -4,12 +4,83 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      native:
+        description: Rebuild the native iOS app with Xcode
+        type: boolean
+        default: false
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
+  pack:
+    if: ${{ !inputs.native }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    outputs:
+      base_run: ${{ steps.base.outputs.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Find a compatible unsigned IPA
+        id: base
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          endpoint="repos/$GITHUB_REPOSITORY/actions/artifacts"
+          candidate=$(gh api "$endpoint?name=DQM-original-iOS-native" --jq '
+            [.artifacts[] | select(.expired == false and .workflow_run.head_branch == "main")]
+            | sort_by(.id) | reverse | .[] | .workflow_run | [.id, .head_sha] | @tsv
+          ')
+          artifact_name=DQM-original-iOS-native
+          if [[ -z "$candidate" ]]; then
+            # The existing Xcode build provides the first reusable IPA.
+            candidate=$(gh api --paginate "$endpoint?name=DQM-original-iOS&per_page=100" --jq '
+              .artifacts[] | select(.id == 17921066495 and .expired == false)
+              | .workflow_run | [.id, .head_sha] | @tsv
+            ')
+            artifact_name=DQM-original-iOS
+          fi
+
+          IFS=$'\t' read -r run_id base_commit <<< "$candidate"
+          if [[ -z "$run_id" || -z "$base_commit" ]]; then
+            echo "No reusable IPA is available. A native build will provide one."
+            exit 0
+          fi
+          git fetch --no-tags --depth=1 origin "$base_commit"
+          if ! git diff --quiet "$base_commit" HEAD -- ci/build-ios.sh export_presets.cfg \
+              project.godot assets/branding ios ':(glob)**/*.gdextension'; then
+            echo "Native app inputs changed. The IPA needs a new native build."
+            exit 0
+          fi
+          gh run download "$run_id" --name "$artifact_name" --dir "$RUNNER_TEMP/ios-base"
+          echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
+
+      - name: Export the iOS game pack and update the IPA
+        if: steps.base.outputs.run_id != ''
+        run: |
+          version=$(sed -nE 's/^godot_version=([0-9]+\.[0-9]+(\.[0-9]+)?)$/\1/p' ci/build-ios.sh)
+          test -n "$version"
+          release="$version-stable"
+          editor="Godot_v${release}_linux.x86_64"
+          curl --fail --location --retry 3 \
+            "https://github.com/godotengine/godot-builds/releases/download/$release/$editor.zip" \
+            -o "$RUNNER_TEMP/godot.zip"
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP"
+          python3 ci/repack_ios.py "$RUNNER_TEMP/ios-base/DQM_Original.ipa" \
+            --godot "$RUNNER_TEMP/$editor"
+      - uses: actions/upload-artifact@v4
+        if: steps.base.outputs.run_id != ''
+        with:
+          name: DQM-original-iOS
+          path: dist/DQM_Original.ipa
+          if-no-files-found: error
+          compression-level: 0
+
   ios:
+    needs: pack
+    if: ${{ !cancelled() && (inputs.native || (needs.pack.result == 'success' && needs.pack.outputs.base_run == '')) }}
     runs-on: macos-26-intel
     timeout-minutes: 25
     steps:
@@ -18,7 +89,7 @@ jobs:
         run: bash ci/build-ios.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: DQM-original-iOS
+          name: DQM-original-iOS-native
           path: dist/DQM_Original.ipa
           if-no-files-found: error
           compression-level: 0
