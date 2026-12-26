@@ -23,7 +23,7 @@ const WALK_SPEED := 5.20
 const RUN_SPEED := 8.00
 const CAMERA_HEIGHTS := [7.0, 14.0, 28.0]
 const DEFAULT_CAMERA_HEIGHT := 1
-const CAMERA_DISTANCE := 8.6
+const CAMERA_DISTANCE := 5.2
 const DEFAULT_YAW := PI / 6.0
 const CLIMB_SPEED := 2.35
 const CLIMB_ALIGN_TIME := 0.27
@@ -387,9 +387,15 @@ func travel_through(site: String) -> void:
 		set_location(flat_position + ahead)
 	elif site == "leave_room" and Town.is_room(area_id):
 		if City.is_room(area_id):
-			load_location(City.ID, City.outside(area_id))
+			if City.INTERIORS.has(area_id):
+				var inner: Dictionary = City.INTERIORS[area_id]
+				load_location(inner["parent"], inner["back"])
+			else:
+				load_location(City.ID, City.outside(area_id))
 		else:
 			load_location(Town.VILLAGE, Town.outside_door(area_id))
+	elif site.begins_with("go:") and site == nearby_site:
+		load_location(site.trim_prefix("go:"), Vector2(0, 2.48))
 	elif site.begins_with("door:") and area_id in [Town.VILLAGE, City.ID] and site == nearby_site:
 		var id := site.get_slice(":", 1)
 		if Town.is_room(id):
@@ -405,7 +411,12 @@ func map_heading() -> Vector2:
 	return -heading if area_id == Town.VILLAGE else heading
 
 
+const OLD_CASTLE_ROOMS := ["royal_hall_w", "royal_hall_e", "upper_keep", "castle_gallery", "castle_guest", "castle_throne", "castle_royal", "castle_princess", "castle_top"]
+
+
 func load_location(area: String, at: Vector2) -> void:
+	if area in OLD_CASTLE_ROOMS:
+		area = "royal_keep"
 	var current_room := Town.is_room(area_id)
 	var room := Town.is_room(area)
 	if area == Town.VILLAGE:
@@ -431,8 +442,8 @@ func load_location(area: String, at: Vector2) -> void:
 		level.camera.make_current()
 		level.set_field_hour(field_minutes / 60.0)
 		camera_yaw = 0.0 if room else _field_yaw
-		camera_pitch = deg_to_rad(38.0) if room else _field_pitch
-		_camera_distance = 4.25 if room else CAMERA_DISTANCE
+		camera_pitch = deg_to_rad(12.0 if area_id == "royal_keep" else 20.0) if room else _field_pitch
+		_camera_distance = (4.8 if area_id == "royal_keep" else 3.9) if room else CAMERA_DISTANCE
 		_heading = Vector3.FORWARD
 		_show_field_creatures(not room)
 	area_id = area
@@ -448,6 +459,8 @@ func _show_field_creatures(outdoors: bool) -> void:
 
 
 func set_location(requested: Vector2) -> void:
+	if level != null and level.has_method("reset_storey"):
+		level.reset_storey(requested)
 	_ladder = {}
 	if requested.is_finite() and level.can_walk(requested, ACTOR_CLEARANCE, level.support_height(requested, INF, ACTOR_CLEARANCE)):
 		flat_position = requested
@@ -487,10 +500,9 @@ func orbit_camera(movement: Vector2) -> void:
 		return
 	camera_yaw = wrapf(camera_yaw - movement.x * 0.0066, -PI, PI)
 	var vertical_motion := -movement.y if invert_vertical else movement.y
-	camera_pitch = clampf(camera_pitch - vertical_motion * 0.0044, deg_to_rad(LOWEST_PITCH), deg_to_rad(HIGHEST_PITCH))
+	camera_pitch = clampf(camera_pitch - vertical_motion * 0.0044, deg_to_rad(-30.0 if area_id == "royal_keep" else LOWEST_PITCH), deg_to_rad(HIGHEST_PITCH))
 	if Town.is_room(area_id):
-		camera_yaw = clampf(camera_yaw, -0.56, 0.56)
-		camera_pitch = clampf(camera_pitch, deg_to_rad(17), deg_to_rad(42))
+		camera_pitch = clampf(camera_pitch, deg_to_rad(-30 if area_id == "royal_keep" else 6), deg_to_rad(42))
 
 
 func set_camera_height(preset: int) -> void:
@@ -579,6 +591,10 @@ func _physics_process(delta: float) -> void:
 		_update_followers(delta)
 	if not enabled:
 		return
+	if room and level.has_method("advance"):
+		level.advance(flat_position)
+		folk.show_floor(level)
+	folk.update(delta, flat_position)
 	if not room and _shown_town.is_empty():
 		for creature in creatures:
 			_update_creature(creature, delta)
@@ -654,8 +670,8 @@ func _advance_jump(delta: float) -> float:
 
 func _update_camera(weight: float) -> void:
 	var room := Town.is_room(area_id)
-	var target_yaw := clampf(camera_yaw, -0.56, 0.56) if room else camera_yaw
-	var target_pitch := clampf(camera_pitch, deg_to_rad(17), deg_to_rad(42)) if room else camera_pitch
+	var target_yaw := camera_yaw
+	var target_pitch := clampf(camera_pitch, deg_to_rad(-30 if area_id == "royal_keep" else 6), deg_to_rad(42)) if room else camera_pitch
 	_view_yaw = lerp_angle(_view_yaw, target_yaw, weight)
 	_view_pitch = lerpf(_view_pitch, target_pitch, weight)
 	var ground := traveler.position if not _ladder.is_empty() else level.field_position(flat_position)
@@ -663,7 +679,7 @@ func _update_camera(weight: float) -> void:
 	_camera_target = _camera_target.lerp(ground + forward, weight)
 	var pivot := _camera_target + Vector3.UP * 1.15
 	var orbit := Vector3(0, sin(_view_pitch), cos(_view_pitch)).rotated(Vector3.UP, _view_yaw)
-	var camera_span := 4.25 if room else CAMERA_DISTANCE
+	var camera_span := (4.8 if area_id == "royal_keep" else 3.9) if room else CAMERA_DISTANCE
 	var desired := pivot + orbit * camera_span
 	desired.y = maxf(desired.y, level.field_position(Layout.map_point(desired)).y + 0.54)
 	var range_to_eye := maxf(1.32, level.clear_camera_distance(pivot, desired))
@@ -673,7 +689,8 @@ func _update_camera(weight: float) -> void:
 	level.camera.position = eye
 	var ahead := (0.95 if room else 1.85) * cos(_view_pitch) * clampf(_camera_distance / camera_span, 0.42, 1.0)
 	var upward := maxf(0.0, -sin(_view_pitch)) * 3.0
-	var target := Vector3(0, 0.94 + upward, -ahead).rotated(Vector3.UP, _view_yaw)
+	var lift := 1.7 if room and area_id == "royal_keep" else 0.94
+	var target := Vector3(0, lift + upward, -ahead).rotated(Vector3.UP, _view_yaw)
 	level.camera.look_at(_camera_target + target)
 
 
@@ -899,7 +916,7 @@ func _build_town_views() -> void:
 		if pair[0] == Town.VILLAGE:
 			proxy.build_village(detail)
 		else:
-			proxy.build_city(_outdoors)
+			proxy.build_city(detail.terrain)
 		_town_views[pair[0]] = [detail, proxy]
 
 
@@ -924,6 +941,8 @@ func _populate() -> void:
 
 func can_walk_past_folk(at: Vector2) -> bool:
 	for entry: Dictionary in folk.spots:
+		if not folk.same_floor(entry):
+			continue
 		var gap: float = at.distance_to(entry["at"])
 		if gap < 0.42 and gap < flat_position.distance_to(entry["at"]):
 			return false

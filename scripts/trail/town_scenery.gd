@@ -31,6 +31,7 @@ func build_village(field_floor: Callable) -> void:
 	_masonry_well(Vector2(4.8, 3.15))
 	_fence()
 	_greenery()
+	_village_gate()
 	for row in 3:
 		for column in 7:
 			var at := Vector2(-12.86 + column * 0.52, 5.72 + row * 0.55)
@@ -475,6 +476,7 @@ func build_room(id: String) -> void:
 			_bench(Vector3(2.20,0,-0.19),1.45)
 			_bench(Vector3(2.31,0,1.45),1.50)
 	_interior_details()
+	_inward_front()
 
 
 
@@ -489,6 +491,12 @@ func _rug(at: Vector2, size: Vector2, tint: Color) -> void:
 
 
 func _bench(p: Vector3, width: float) -> void:
+	var marks := [get_child_count(), footprints.size()]
+	_bench_full(p, width)
+	_shrink(marks, p, 0.76)
+
+
+func _bench_full(p: Vector3, width: float) -> void:
 	_solid(p + Vector3.UP * 0.31, Vector3(width, 0.12, 0.44), "wood", WOOD_COLOR)
 	for side in [-1.0, 1.0]:
 		_tile(p + Vector3(side * (width * 0.5 - 0.13), 0.17, 0.02), Vector3(0.14, 0.34, 0.32), "wood", BINDING)
@@ -496,6 +504,12 @@ func _bench(p: Vector3, width: float) -> void:
 
 
 func _table(p: Vector3, size: Vector2) -> void:
+	var marks := [get_child_count(), footprints.size()]
+	_table_full(p, size)
+	_shrink(marks, p, 0.76)
+
+
+func _table_full(p: Vector3, size: Vector2) -> void:
 	_solid(p + Vector3.UP * 0.71, Vector3(size.x, 0.14, size.y), "wood", WOOD_COLOR)
 	for x in [-1.0, 1.0]:
 		for z in [-1.0, 1.0]:
@@ -509,6 +523,12 @@ func _desk_book(p: Vector3, cover: Color) -> void:
 
 
 func _shelf(x: float, z: float) -> void:
+	var marks := [get_child_count(), footprints.size()]
+	_shelf_full(x, z)
+	_shrink(marks, Vector3(x, 0, z), 0.76)
+
+
+func _shelf_full(x: float, z: float) -> void:
 	var p := Vector3(x, 0, z)
 	_solid(p + Vector3.UP * 0.82, Vector3(1.06, 1.64, 0.45), "wood", BINDING)
 	for row in 3:
@@ -519,6 +539,12 @@ func _shelf(x: float, z: float) -> void:
 
 
 func _bed(at: Vector2, tint: Color) -> void:
+	var marks := [get_child_count(), footprints.size()]
+	_bed_full(at, tint)
+	_shrink(marks, Vector3(at.x, 0, at.y), 0.76)
+
+
+func _bed_full(at: Vector2, tint: Color) -> void:
 	var p := Vector3(at.x, 0, at.y)
 	_solid(p + Vector3.UP * 0.27, Vector3(1.03, 0.54, 1.61), "wood", WOOD_COLOR)
 	_tile(p + Vector3.UP * 0.55, Vector3(1.03, 0.17, 1.62), "cloth", tint)
@@ -726,10 +752,10 @@ func _fireplace(at: Vector3) -> void:
 
 
 func _interior_details() -> void:
-	var lot: Dictionary = Town.City.LOTS.get(room_id, {})
+	var lot: Dictionary = Town.City.data(room_id)
 	var style: String = lot.get("style", "")
 	# Plank seams or flagstones, skirting and ceiling posts.
-	var stony := style in ["palace", "wing", "shrine", "archive"] or room_id == "church"
+	var stony := style in ["palace", "grandhall", "wing", "shrine", "archive"] or room_id == "church"
 	for i in range(-6, 7):
 		_tile(Vector3(i * 0.58, 0.003, 0), Vector3(0.018, 0.004, 7.5), "", Color("#6a4a34") if not stony else Color("#9d8b6c"))
 	if stony:
@@ -744,7 +770,9 @@ func _interior_details() -> void:
 		_furnish_hall()
 	elif style == "palace":
 		_furnish_throne()
-	if style not in ["palace", "wing", "shrine"] and room_id != "church":
+	elif style == "grandhall":
+		_columns(Color("#9a3440"))
+	if style not in ["palace", "grandhall", "wing", "shrine"] and room_id != "church":
 		_fireplace(Vector3(3.36, 0, -0.75))
 
 
@@ -818,8 +846,11 @@ func _character(p: Vector3, half: Vector2, height: float, id: String) -> void:
 			_tile(p + Vector3(half.x + 0.55, 1.70, -0.1), Vector3(0.08, 0.08, 3.0), "wood", BINDING)
 		"farmer":
 			for i in 3:
-				var bale := _cylinder(p + Vector3(half.x + 0.55, 0.33 + (0.52 if i == 2 else 0.0), -0.7 + (i if i < 2 else 0.5) * 0.72), 0.34, 0.34, 0.75, "", Color("#d9b24c"))
+				var bale := _cylinder(p + Vector3(half.x + 0.55, 0.33 + (0.52 if i == 2 else 0.0), -0.7 + (i if i < 2 else 0.5) * 0.72), 0.34, 0.34, 0.75, "wood", Color("#f0c75a"))
 				bale.rotation.z = PI * 0.5
+				for tie in [-0.2, 0.2]:
+					var band := _cylinder(bale.position + Vector3(tie, 0, 0), 0.352, 0.352, 0.05, "", Color("#8a5a2c"))
+					band.rotation.z = PI * 0.5
 		"keeper":
 			for i in 8:
 				var ivy := _tile(p + Vector3(-half.x - 0.03, 0.4 + (i % 4) * 0.45, -1.4 + i * 0.36), Vector3(0.10, 0.55, 0.48), "", Color("#4f7f35").lightened(0.05 * (i % 3)))
@@ -827,3 +858,46 @@ func _character(p: Vector3, half: Vector2, height: float, id: String) -> void:
 		"church":
 			for side in [-1.0, 1.0]:
 				_tile(front + Vector3(side * 1.9, 0.9, 0.22), Vector3(0.45, 1.8, 0.55), "stone", STONE_COLOR)
+
+
+# Pulls one piece of furniture in toward its own centre, with its collision.
+func _shrink(marks: Array, center: Vector3, factor: float) -> void:
+	# Only indoor furniture was oversized.
+	if ground_height.is_valid():
+		return
+	for index in range(marks[0], get_child_count()):
+		var piece := get_child(index) as Node3D
+		piece.position = Vector3(center.x + (piece.position.x - center.x) * factor, piece.position.y, center.z + (piece.position.z - center.z) * factor)
+		piece.scale *= Vector3(factor, 1.0, factor)
+	for index in range(marks[1], footprints.size()):
+		var box: Rect2 = footprints[index]
+		var middle := Vector2(center.x, center.z) + (box.get_center() - Vector2(center.x, center.z)) * factor
+		footprints[index] = Rect2(middle - box.size * factor * 0.5, box.size * factor)
+
+
+func _village_gate() -> void:
+	var at := _ground(Vector2(0, 18.6))
+	for side in [-1.9, 1.9]:
+		_tile(at + Vector3(side, 0.3, 0), Vector3(0.62, 0.6, 0.62), "stone", STONE_COLOR)
+		_tile(at + Vector3(side, 1.5, 0), Vector3(0.36, 3.0, 0.36), "wood", WOOD_COLOR)
+		footprints.append(Rect2(Vector2(side - 0.31, 18.29), Vector2(0.62, 0.62)))
+	_tile(at + Vector3(0, 2.75, 0), Vector3(4.5, 0.30, 0.28), "wood", BINDING)
+	for side in [-1.0, 1.0]:
+		var slope := _tile(at + Vector3(side * 1.2, 3.3, 0), Vector3(2.65, 0.16, 1.0), "roof", Color("#c4573a"))
+		slope.rotation.z = -side * 0.26
+	_tile(at + Vector3(0, 3.66, 0), Vector3(0.3, 0.18, 1.06), "roof", Color("#a8462f"))
+
+
+func ground_from(other: Node3D) -> void:
+	ground_height = other.ground_height
+
+
+
+# A front wall that only shows to a camera standing inside the room.
+func _inward_front() -> void:
+	for panel: Array in [[-2.19, 1.2, 3.1, 2.4], [2.19, 1.2, 3.1, 2.4], [0.0, 2.15, 1.3, 0.5]]:
+		var shape := QuadMesh.new()
+		shape.size = Vector2(panel[2], panel[3])
+		var wall := _mesh(shape, Vector3(panel[0], panel[1], 3.84), "plaster", PLASTER_COLOR)
+		wall.rotation.y = PI
+		wall.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

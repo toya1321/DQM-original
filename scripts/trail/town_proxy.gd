@@ -11,6 +11,8 @@ const TEXTURES := {
 }
 
 var _paints: Dictionary = {}
+var TownScenery := load("res://scripts/trail/town_scenery.gd")
+var CapitalScenery := load("res://scripts/trail/capital_scenery.gd")
 
 
 func build_village(detail: Node3D) -> void:
@@ -21,36 +23,23 @@ func build_village(detail: Node3D) -> void:
 		if id == "church":
 			_house(at + Vector3(-lot["size"].x * 0.33, 0, -1.2), Vector2(1.5, 1.5), 5.3, Color("#658589"))
 
-	var gate: Vector3 = detail._ground(Vector2(0, 18.6))
-	for side in [-1.9, 1.9]:
-		_box(gate + Vector3(side, 1.5, 0), Vector3(0.38, 3.0, 0.38), Color("#7a4a2c"), "wood")
-	_box(gate + Vector3(0, 2.8, 0), Vector3(4.3, 0.34, 0.3), Color("#7a4a2c"), "wood")
-	var cap := PrismMesh.new()
-	cap.size = Vector3(4.8, 0.7, 0.9)
-	_add(cap, gate + Vector3(0, 3.32, 0), Color("#c4573a"), "roof")
+	var gate: Node3D = TownScenery.new()
+	add_child(gate)
+	gate.ground_from(detail)
+	gate._village_gate()
 
 
 func build_city(terrain: Node3D) -> void:
 	for id: String in City.LOTS:
 		var lot: Dictionary = City.LOTS[id]
-		if lot["style"] != "yard":
+		if lot["style"] not in ["yard", "grandhall"]:
 			_house(terrain.locate(lot["at"]), lot["size"], lot["h"], lot["roof"])
-	var wall := City.WALL
-	var corners := [wall.position, Vector2(wall.end.x, wall.position.y), wall.end, Vector2(wall.position.x, wall.end.y)]
-	for index in 4:
-		var a: Vector2 = corners[index]
-		var b: Vector2 = corners[(index + 1) % 4]
-		var steps := ceili(a.distance_to(b) / 2.0)
-		for step in steps:
-			var at := a.lerp(b, (step + 0.5) / steps)
-			if at.distance_to(City.WEST_GATE) < 2.4 or at.distance_to(City.EAST_GATE) < 2.4:
-				continue
-			var run := (b - a).abs().normalized()
-			_box(terrain.locate(at) + Vector3.UP * 1.6, Vector3(maxf(1.0, run.x * 2.05), 4.0, maxf(1.0, run.y * 2.05)), Color("#c4b08a"), "stone")
-		_tower(terrain.locate(a), 2.6, 5.6, Color("#526d87"))
-	for gate: Vector2 in [City.WEST_GATE, City.EAST_GATE]:
-		for side in [-2.6, 2.6]:
-			_tower(terrain.locate(gate + Vector2(0, side)), 1.8, 5.0, Color("#a46445"))
+	var ramparts: Node3D = CapitalScenery.new()
+	add_child(ramparts)
+	ramparts.terrain = terrain
+	ramparts._fortifications()
+	ramparts._castle()
+	ramparts._flush_blocks()
 
 
 func _house(at: Vector3, size: Vector2, height: float, roof: Color) -> void:
@@ -67,17 +56,6 @@ func _house(at: Vector3, size: Vector2, height: float, roof: Color) -> void:
 		_box(at + Vector3(x * size.x * 0.5, height * 0.5, 0), Vector3(0.12, height, size.y + 0.08), Color("#8a6a4c"), "wood")
 		_box(at + Vector3(x * size.x * 0.5, 0.25, 0), Vector3(0.2, 0.5, size.y + 0.14), Color("#a8977a"), "stone")
 	_add(top, at + Vector3.UP * (height + rise * 0.5), roof, "roof")
-
-
-func _tower(at: Vector3, wide: float, height: float, roof: Color) -> void:
-	_box(at + Vector3.UP * height * 0.5, Vector3(wide, height, wide), Color("#d8c49c"), "stone")
-	_box(at + Vector3.UP * height, Vector3(wide + 0.35, 0.3, wide + 0.35), Color("#c4b08a"), "stone")
-	var cone := CylinderMesh.new()
-	cone.top_radius = 0.0
-	cone.bottom_radius = wide * 0.82
-	cone.height = wide * 0.9
-	cone.radial_segments = 12
-	_add(cone, at + Vector3.UP * (height + 0.15 + wide * 0.45), roof, "roof")
 
 
 func _box(at: Vector3, size: Vector3, tint: Color, style := "plaster") -> void:

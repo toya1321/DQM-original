@@ -116,7 +116,7 @@ static func title(area: String) -> String:
 	if area == City.ID:
 		return City.NAME
 	if City.is_room(area):
-		return City.LOTS[area]["name"]
+		return City.data(area)["name"]
 	return BUILDINGS[area]["name"] if is_room(area) else VILLAGE_NAME
 
 
@@ -130,7 +130,7 @@ static func outside_door(id: String) -> Vector2:
 
 
 static func service_location(area: String) -> Vector2:
-	return City.LOTS[area].get("service", Vector2(0, -1.2)) if City.is_room(area) else BUILDINGS[area]["service"]
+	return City.data(area).get("service", Vector2(0, -1.2)) if City.is_room(area) else BUILDINGS[area]["service"]
 
 
 static func site_at(area: String, at: Vector2) -> String:
@@ -138,7 +138,9 @@ static func site_at(area: String, at: Vector2) -> String:
 		for id: String in BUILDINGS:
 			if door(id).distance_to(at) < 1.16:
 				return "door:" + id
-	elif is_room(area) and (BUILDINGS.has(area) or City.LOTS[area].has("service")):
+	elif not City.link_at(area, at).is_empty():
+		return City.link_at(area, at)
+	elif is_room(area) and (BUILDINGS.has(area) or City.data(area).has("service")):
 		if at.distance_to(service_location(area)) < 1.16:
 			return area
 	return ""

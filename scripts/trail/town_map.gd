@@ -9,6 +9,15 @@ static func draw(canvas: Control, envelope: Rect2, area: String, location: Vecto
 	var unit := minf(envelope.size.x / region.size.x, envelope.size.y / region.size.y)
 	var origin := envelope.get_center() - region.get_center() * unit
 	var rect := Rect2(origin + region.position * unit, region.size * unit)
+	if area == "royal_keep" or (Town.is_room(area) and Town.City.is_room(area)):
+		# Plan of the ground floor; the party is the white dot.
+		var unit_k := minf(envelope.size.x / 46.0, envelope.size.y / 26.0)
+		var mid := envelope.get_center() + Vector2(0, 8.0) * unit_k
+		var plan := Rect2(mid + Vector2(-22, -20) * unit_k, Vector2(44, 23.8) * unit_k)
+		canvas.draw_rect(plan, Color("#c9b893"))
+		canvas.draw_rect(plan, Color("#5a4636"), false, 2.0)
+		canvas.draw_circle(mid + location * unit_k, maxf(3.0, unit_k * 0.8), Color.WHITE)
+		return
 	var indoors := Town.is_room(area)
 	canvas.draw_rect(rect, Color("#564735") if indoors else Color("#53624b"))
 	canvas.draw_rect(rect, Color("#b99f79"), false, 1.0)

@@ -59,7 +59,9 @@ func _interaction_center() -> Vector2:
 
 func set_interaction(site: String) -> void:
 	interaction_label = {"inn": "泊まる", "royal_inn":"泊まる", "royal_shop":"交換", "royal_tavern":"話す", "royal_fusion":"配合", "royal_archive":"閲覧", "fusion": "配合", "church": "祈る", "keeper": "預かり所", "elder": "話す", "weaver": "話す", "farmer": "話す"}.get(site, "")
-	if site.begins_with("talk:"):
+	if site.begins_with("go:"):
+		interaction_label = "進む"
+	elif site.begins_with("talk:"):
 		interaction_label = "話す"
 	elif site.begins_with("search:"):
 		interaction_label = "調べる"

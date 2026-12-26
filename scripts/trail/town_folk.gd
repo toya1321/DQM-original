@@ -4,6 +4,8 @@ extends Node3D
 const Town := preload("res://scripts/trail/town_layout.gd")
 const City := preload("res://scripts/trail/capital_layout.gd")
 const MODELS := {
+	"029": preload("res://assets/npc/n029.glb"),
+	"002": preload("res://assets/npc/n002.glb"), "003": preload("res://assets/npc/n003.glb"), "011": preload("res://assets/npc/n011.glb"),
 	"012": preload("res://assets/npc/n012.glb"), "013": preload("res://assets/npc/n013.glb"),
 	"015": preload("res://assets/npc/n015.glb"), "016": preload("res://assets/npc/n016.glb"),
 	"017": preload("res://assets/npc/n017.glb"), "018": preload("res://assets/npc/n018.glb"),
@@ -11,7 +13,7 @@ const MODELS := {
 	"025": preload("res://assets/npc/n025.glb"),
 }
 # model: [rest height in the file, height in game]
-const HEIGHTS := {"012": [18.56, 1.65], "013": [22.05, 1.75], "015": [17.73, 1.62], "016": [17.27, 1.52], "017": [18.0, 1.62], "018": [16.26, 1.5], "019": [25.37, 1.95], "020": [16.17, 1.55], "025": [12.43, 1.1]}
+const HEIGHTS := {"029": [16.78, 1.62], "002": [17.92, 1.8], "003": [17.28, 1.65], "011": [15.58, 1.65], "012": [18.56, 1.65], "013": [22.05, 1.75], "015": [17.73, 1.62], "016": [17.27, 1.52], "017": [18.0, 1.62], "018": [16.26, 1.5], "019": [25.37, 1.95], "020": [16.17, 1.55], "025": [12.43, 1.1]}
 # area: [model, position, name, pages]. Village positions use the village plan.
 const PEOPLE := {
 	"serica": [
@@ -21,29 +23,48 @@ const PEOPLE := {
 		["017", Vector2(-3.4, 8.2), "青年", ["西の森の　古い聖堂には　不思議な力が　あるらしいんだ。"]],
 	],
 	"grandia": [
-		["012", Vector2(108.2, -101.3), "門番", ["ここは　王都グランディア。どうぞ　お通りください。"]],
-		["012", Vector2(149.3, -100.6), "門番", ["東の街道は　海ぞいだ。灯台まで　足をのばすと　いい。"]],
+		["012", Vector2(129.0, -177.0), "城の衛兵", ["この大階段の上が　王城だ。"]],
+		["012", Vector2(139.0, -177.0), "城の衛兵", ["大広間は　だれでも　入れるぞ。"]],
+		["016", Vector2(128.0, -139.0), "噴水の婦人", ["この噴水は　王都の　じまんなのよ。"]],
+		["017", Vector2(140.0, -152.0), "青年", ["城の塔は　海からも　見えるんだってさ。"]],
+		["012", Vector2(100.2, -101.3), "門番", ["ここは　王都グランディア。どうぞ　お通りください。"]],
+		["012", Vector2(167.0, -100.6), "門番", ["東の街道は　海ぞいだ。灯台まで　足をのばすと　いい。"]],
 		["020", Vector2(135.0, -106.8), "旅の商人", ["王都は　にぎやかで　いいねえ。", "道具屋なら　広場の東だよ。"]],
 		["018", Vector2(130.6, -105.0), "町の娘", ["広場から　坂を上ると　王宮が　見えますよ。"]],
 		["025", Vector2(132.0, -110.2), "元気な男の子", ["ぼく　大きくなったら　騎士になるんだ！"]],
 		["019", Vector2(119.8, -122.6), "覆面の大男", ["ふんっ！　ふんっ！　……なんだ、おまえも　きたえに　きたのか？"]],
 		["013", Vector2(127.8, -130.2), "女戦士", ["王宮の守りは　かたいよ。でも　中の見学なら　できるはずさ。"]],
 	],
-	"inn": [["015", Vector2(0.72, -2.16), "宿屋の主人", []]],
-	"royal_inn": [["016", Vector2(0.72, -2.16), "月桂亭の女将", []]],
-	"royal_shop": [["020", Vector2(0.70, -2.46), "道具屋", []]],
-	"royal_tavern": [["015", Vector2(0.68, -2.48), "酒場の主人", []], ["013", Vector2(-2.2, 0.2), "女戦士", ["ここの　くんせいにくは　まものにも　人気なんだってさ。"]]],
+	"inn": [["015", Vector2(0.72, -2.03), "宿屋の主人", []]],
+	"royal_inn": [["016", Vector2(0.72, -2.03), "月桂亭の女将", []]],
+	"royal_shop": [["020", Vector2(0.70, -2.27), "道具屋", []]],
+	"royal_tavern": [["015", Vector2(0.68, -2.27), "酒場の主人", []], ["013", Vector2(-2.2, 0.2), "女戦士", ["ここの　くんせいにくは　まものにも　人気なんだってさ。"]]],
 	"royal_archive": [["017", Vector2(-0.68, -2.15), "司書", []]],
 	"royal_fusion": [["016", Vector2(1.9, -1.2), "祠の番人", ["配合は　いのちを　つなぐ　儀式です。"]]],
 	"church": [["016", Vector2(1.0, -1.7), "シスター", []]],
 	"elder": [["020", Vector2(0, -2.59), "村長", []]],
-	"keeper": [["013", Vector2(0.68, -2.63), "預かり所の人", []]],
+	"keeper": [["013", Vector2(0.68, -2.48), "預かり所の人", []]],
 	"weaver": [["018", Vector2(-0.60, -2.17), "織り手", []]],
 	"farmer": [["017", Vector2(1.86, -0.97), "農夫", []]],
-	"royal_keep": [["012", Vector2(-1.3, -1.9), "近衛兵", ["玉座の間である。失礼のないようにな。"]], ["012", Vector2(1.3, -1.9), "近衛兵", ["王は　ただいま　おでましに　ならぬ。"]]],
-	"royal_hall_w": [["013", Vector2(1.0, -0.8), "騎士", ["西翼は　騎士団の　詰所だ。"]]],
-	"royal_hall_e": [["018", Vector2(-1.0, -0.8), "侍女", ["お掃除の　とちゅうですの。壺は　割らないで　くださいましね。"]]],
-	"upper_keep": [["012", Vector2(0, -0.9), "衛兵", ["北館には　古い記録が　しまわれている。"]]],
+	"royal_keep": [
+		["012", Vector2(-2.2, -8.0), "近衛兵", ["大階段を上れば　2階の回廊。玉座の間は　3階だ。"], 0],
+		["012", Vector2(2.2, -8.0), "近衛兵", ["西は食堂、東は　われら兵士の詰所だ。"], 0],
+		["018", Vector2(2.0, -1.0), "侍女", ["グランディア城へ　ようこそ。"], 0],
+		["016", Vector2(-18.0, -10.0), "料理長", ["今夜は　ごちそうだよ。つまみ食いは　だめだからね。"], 0],
+		["018", Vector2(-9.0, -4.0), "給仕の娘", ["王さまは　くんせいにくが　大好物なんです。"], 0],
+		["012", Vector2(12.0, -13.0), "兵士長", ["まものが　ふえていると　聞く。そなたも　気をつけよ。"], 0],
+		["019", Vector2(16.0, -9.0), "大男", ["非番の日も　きたえる。それが　おれの　流儀よ。"], 0],
+		["017", Vector2(-2.8, -12.0), "絵師", ["この回廊には　歴代の王の絵が　ならんでいます。3階へは　西の階段ですよ。"], 1],
+		["017", Vector2(10.0, -4.5), "学者", ["古い記録によれば　この城は　一本の塔から　始まったそうです。"], 1],
+		["020", Vector2(-12.0, -14.0), "異国の客人", ["りっぱな城ですな。塔の数は　数えきれませんわい。"], 1],
+		["002", Vector2(-0.8, -14.8), "国王", ["よくぞ　まいった　旅の者よ。", "この城で　ゆるりと　過ごすがよい。"], 2],
+		["003", Vector2(0.9, -14.8), "女王", ["4階には　娘の部屋が　あります。東の階段を　お使いなさい。"], 2],
+		["012", Vector2(-3.0, -14.4), "近衛兵", ["王の御前であるぞ。"], 2],
+		["012", Vector2(3.0, -14.4), "近衛兵", ["……。"], 2],
+		["011", Vector2(-3.0, -11.0), "大臣", ["最上階へは　この奥の　西寄りの階段ですぞ。"], 3],
+		["029", Vector2(5.5, -11.0), "王女", ["塔の上から　見る海は　とても　きれいなのよ。"], 3],
+		["025", Vector2(2.5, -10.8), "見習いの子", ["ここが　お城の　いちばん上だよ！"], 4],
+	],
 }
 const HOME_PEOPLE := [
 	["016", "この家の母", ["いらっしゃい。なにも　ないけど　ゆっくり　していって。"]],
@@ -53,6 +74,10 @@ const HOME_PEOPLE := [
 	["025", "子供", ["かくれんぼ　してるの。しーっ！"]],
 ]
 const FINDS := ["herb", "", "dew", "antidote", "", "fruit", "herb", "moonwort", ""]
+
+# Guards and the man in training stay at their posts.
+const STAYS := ["012", "019"]
+const STROLL_SPEED := 1.15
 
 var spots: Array = []
 var _level: Node3D
@@ -66,9 +91,31 @@ func populate(area: String, level: Node3D, searched: Array) -> void:
 	if people.is_empty() and City.LOTS.has(area):
 		var home: Array = HOME_PEOPLE[absi(hash(area)) % HOME_PEOPLE.size()]
 		people = [[home[0], Vector2(0.9, -1.5), home[1], home[2]]]
+	if level.get("castle") != null and area != "royal_keep":
+		# Two-storey houses: everyone here lives downstairs.
+		people = people.map(func(entry: Array) -> Array: return entry.slice(0, 4) + [0])
 	for index in people.size():
 		var entry: Array = people[index]
-		_person("talk:%s/%d" % [area, index], entry, _place(area, entry[1]))
+		var at := _place(area, entry[1])
+		_person("talk:%s/%d" % [area, index], entry, at)
+		var spot: Dictionary = spots.back()
+		if entry.size() > 4:
+			_raise(spot, entry[4])
+		var outdoors: bool = area in [Town.VILLAGE, City.ID]
+		# Sentries face the way visitors arrive; indoors people face into the room.
+		var look := at + Vector2(0, 1)
+		if area == Town.VILLAGE:
+			look = Town.to_field(Vector2(0, 30) if entry[0] == "012" else Vector2(0, 5))
+		elif area == City.ID:
+			look = at + (Vector2(-1, 0) if at.x < 128.0 else Vector2(1, 0)) if entry[0] == "012" else City.door("royal_shop")
+		elif entry[1].y > -1.4 and area != "royal_keep":
+			look = Vector2(0, 1.0)
+		_turn(spot, look)
+		spot["rest_yaw"] = spot["node"].rotation.y
+		spot["roams"] = outdoors and entry[0] not in STAYS
+		spot["home"] = at
+		spot["goal"] = at
+		spot["wait"] = randf_range(0.5, 3.0)
 	var places: Array = []
 	if area == Town.VILLAGE:
 		for id: String in Town.BUILDINGS:
@@ -76,12 +123,16 @@ func populate(area: String, level: Node3D, searched: Array) -> void:
 			places.append(lot["at"] + Vector2(-lot["size"].x * 0.5 - 0.42, lot["size"].y * 0.5 - 0.45))
 	elif area == City.ID:
 		places = [Vector2(127.4, -110.2), Vector2(140.4, -108.8), Vector2(131.8, -99.2), Vector2(122.3, -96.9), Vector2(147.6, -108.5)]
+	elif area == "royal_keep":
+		places = [Vector2(-21.0, 2.6), Vector2(21.0, 2.6), Vector2(-20.8, -18.8), Vector2(16.8, 0.4), Vector2(-9.0, -0.8), Vector2(12.8, -17.0), Vector2(-10.0, -0.3), Vector2(10.0, -15.0), Vector2(-6.0, -13.0)]
 	else:
 		places = [Vector2(-3.15, 2.55), Vector2(3.15, 2.65), Vector2(2.55, 2.9)]
 	for index in places.size():
 		var key := "%s/%d" % [area, index]
 		if key not in searched:
 			_vessel("search:" + key, _place(area, places[index]), index % 2 == 0)
+			if area == "royal_keep":
+				_raise(spots.back(), [0, 0, 0, 1, 1, 2, 3, 3, 4][index])
 
 
 func clear() -> void:
@@ -90,12 +141,87 @@ func clear() -> void:
 	spots.clear()
 
 
+func update(delta: float, player: Vector2) -> void:
+	for spot: Dictionary in spots:
+		if not spot.has("roams"):
+			continue
+		var at: Vector2 = spot["at"]
+		var close := at.distance_to(player) < 1.7
+		if not spot["roams"]:
+			if not close:
+				spot["node"].rotation.y = spot["rest_yaw"]
+			continue
+		if close:
+			_animate(spot, false)
+			continue
+		if spot["wait"] > 0.0:
+			spot["wait"] -= delta
+			_animate(spot, false)
+			if spot["wait"] <= 0.0:
+				var goal: Vector2 = spot["home"] + Vector2.from_angle(randf() * TAU) * randf_range(1.0, 2.6)
+				if _clear_path(at, goal):
+					spot["goal"] = goal
+			continue
+		var next := at.move_toward(spot["goal"], STROLL_SPEED * delta)
+		if next.is_equal_approx(at) or not _level.can_walk(next, 0.25) or next.distance_to(player) < 0.8:
+			spot["goal"] = next
+			spot["wait"] = randf_range(2.0, 5.0)
+			continue
+		_turn(spot, next + (next - at))
+		spot["at"] = next
+		spot["node"].position = _level.field_position(next)
+		_animate(spot, true)
+
+
+func _clear_path(from: Vector2, to: Vector2) -> bool:
+	for step in range(1, 9):
+		if not _level.can_walk(from.lerp(to, step / 8.0), 0.3):
+			return false
+	return true
+
+
+func _turn(spot: Dictionary, toward: Vector2) -> void:
+	var node: Node3D = spot["node"]
+	var target: Vector3 = _level.field_position(toward)
+	if Vector2(target.x - node.position.x, target.z - node.position.z).length_squared() > 0.0000001:
+		node.rotation.y = atan2(target.x - node.position.x, target.z - node.position.z)
+
+
+func _animate(spot: Dictionary, walking: bool) -> void:
+	var player: AnimationPlayer = spot.get("player")
+	if player == null:
+		return
+	var clip: String = spot["walk"] if walking else spot["idle"]
+	if player.current_animation != clip:
+		player.play(clip, 0.2)
+
+
+func _raise(spot: Dictionary, storey: int) -> void:
+	spot["floor"] = storey
+	var at: Vector2 = spot["at"]
+	spot["node"].position = _level.to_global(Vector3(at.x, storey * _level.castle.h, at.y))
+
+
+func show_floor(level: Node3D) -> void:
+	if level.get("castle") == null:
+		return
+	var top := floori(level.natural_height(level._at) / level.castle.h + 0.5)
+	for spot: Dictionary in spots:
+		spot["node"].visible = spot.get("floor", 0) <= top
+
+
+func same_floor(spot: Dictionary) -> bool:
+	return not spot.has("floor") or spot["floor"] == _level.storey
+
+
 func nearest(at: Vector2) -> String:
 	var best := ""
 	var reach := 1.35
 	for spot: Dictionary in spots:
 		# Counter staff have no lines of their own; the counter handles them.
 		if spot.has("pages") and spot["pages"].is_empty():
+			continue
+		if not same_floor(spot):
 			continue
 		var gap: float = at.distance_to(spot["at"])
 		if gap < reach:
@@ -131,6 +257,8 @@ func shatter(site: String) -> void:
 
 
 func _place(area: String, at: Vector2) -> Vector2:
+	if area == "royal_keep":
+		return at
 	var point := Town.to_field(at) if area == Town.VILLAGE else at
 	if not _level.can_walk(point, 0.2):
 		point = _level.nearby_walkable(point, point, 0.2)
@@ -145,12 +273,18 @@ func _person(site: String, entry: Array, at: Vector2) -> void:
 	model.scale = Vector3.ONE * HEIGHTS[entry[0]][1] / HEIGHTS[entry[0]][0]
 	node.add_child(model)
 	var players := model.find_children("*", "AnimationPlayer", true, false)
+	var extra := {}
 	if not players.is_empty():
 		var player: AnimationPlayer = players[0]
 		var idle := player.get_animation_list()[0]
 		player.get_animation(idle).loop_mode = Animation.LOOP_LINEAR
 		player.play(idle)
+		var clips := player.get_animation_list()
+		var walk: String = clips[3] if clips.size() > 3 else idle
+		player.get_animation(walk).loop_mode = Animation.LOOP_LINEAR
+		extra = {"player": player, "idle": idle, "walk": walk}
 	spots.append({"site": site, "at": at, "node": node, "name": entry[2], "pages": entry[3]})
+	spots.back().merge(extra)
 
 
 func _vessel(site: String, at: Vector2, barrel: bool) -> void:

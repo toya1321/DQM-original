@@ -2,10 +2,12 @@ extends Control
 # Message window: text appears letter by letter; tap to continue.
 
 signal closed
+signal blip
 
 var _pages: Array = []
 var _index := 0
 var _shown := 0.0
+var _voice_wait := 0.0
 var _name := Label.new()
 var _text := Label.new()
 var _more := Label.new()
@@ -71,6 +73,10 @@ func _process(delta: float) -> void:
 	_shown += delta * 34.0
 	_text.visible_characters = int(_shown)
 	_more.visible = _shown >= _text.text.length()
+	_voice_wait -= delta
+	if _voice_wait <= 0.0 and _shown < _text.text.length():
+		_voice_wait = 0.065
+		blip.emit()
 
 
 func advance() -> void:

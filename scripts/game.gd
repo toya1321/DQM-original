@@ -553,7 +553,7 @@ func _on_marker(marker: Dictionary) -> void:
 func _use_site(site: String) -> void:
 	if page != Page.FIELD or changing_area or entering_battle:
 		return
-	if site == "leave_room" or site.begins_with("door:") or site.begins_with("gate:"):
+	if site == "leave_room" or site.begins_with("door:") or site.begins_with("gate:") or site.begins_with("go:"):
 		_fade_to_area(site)
 		return
 	if talk_window != null and talk_window.visible:
@@ -3056,6 +3056,7 @@ func _talk(speaker: String, pages: Array) -> void:
 		talk_window = TalkWindow.new()
 		stack.add_child(talk_window)
 		talk_window.closed.connect(_end_talk)
+		talk_window.blip.connect(sound.cue.bind("talk"))
 	stack.move_child(talk_window, -1)
 	trail_controls.reset()
 	trail.suspend()

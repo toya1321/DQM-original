@@ -6,6 +6,7 @@ const MUSIC_LEVEL := -10.0
 const FIELD_LEVEL := -12.0
 const FIELD_LOOP_START := 49.15
 const CUES := {
+	"talk": [preload("res://assets/audio/talk_blip.wav"), -13.0],
 	"town_steps": [preload("res://assets/audio/town_steps.wav"), -3.0],
 	"swing": [preload("res://assets/audio/swing.wav"), -8.0],
 	"impact": [preload("res://assets/audio/strike.wav"), -5.0],

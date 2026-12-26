@@ -7,7 +7,7 @@ const Town := preload("res://scripts/trail/town_layout.gd")
 # how large the field is next to actors, and how long it takes to cross.
 const PLANAR_SCALE := 2.05
 const WORLD_SCALE := Vector3(PLANAR_SCALE, 1.7, PLANAR_SCALE)
-const BOUNDS := Rect2(-108, -164, 280, 218)
+const BOUNDS := Rect2(-108, -236, 298, 290)
 const VILLAGE := Town.VILLAGE_NAME
 const FOREST := "静寂の森"
 const VALLEY := "古びた石碑の谷"
@@ -139,7 +139,7 @@ const DISTRICT_LABELS := {
 	VALLEY: Vector2(10, -70), "星読みの廃塔": Vector2(-28, -97),
 	MOSS: Vector2(-90, -36), LAKE: Vector2(-13, -138),
 	CUT: Vector2(88, -32), WINDMILL: Vector2(29, 40), MEADOW: Vector2(-12, 41),
-	City.NAME: Vector2(132, -119), "潮風の湾岸": Vector2(149, -43),
+	City.NAME: Vector2(134, -150), "潮風の湾岸": Vector2(149, -43),
 }
 
 const LADDER_RUNOUT := 2.35

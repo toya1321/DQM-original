@@ -214,19 +214,17 @@ func _apply_walk_arm(side: String, sign: float, cycle: float, blend: float) -> v
 
 
 func _apply_run_arm(side: String, sign: float, cycle: float, blend: float) -> void:
-	# The shoulder stays close to the ribs. The trailing hand arcs outward around the elbow.
-	var opening := smoothstep(-0.94, 0.94, sin(cycle))
-	var arm_at_side := Quaternion(Vector3.BACK, 1.39 * sign)
-	var upper := Quaternion(Vector3.RIGHT, lerpf(-0.03, 0.25, opening)) * arm_at_side
-	var sweep := Quaternion(Vector3.UP, -sign * lerpf(0.22, 2.08, opening))
-	var lift := Quaternion(Vector3.RIGHT, -lerpf(1.66, 2.03, opening))
-	var palm_roll := Quaternion(Vector3.RIGHT, -lerpf(0.14, 0.56, opening))
-	var forearm := sweep * lift * Quaternion(Vector3.BACK, PI * 0.5 * sign) * palm_roll
-	var wrist_follow := Quaternion(Vector3.UP, -sign * 0.09 * cos(cycle))
+	# Elbows stay bent and close to the body; the arms pump forward and back.
+	var swing := sin(cycle)
+	var upper_pitch := 0.12 + 0.72 * swing
+	var elbow_bend := 1.40 - 0.20 * swing
+	var arm_at_side := Quaternion(Vector3.BACK, 1.40 * sign)
+	var upper := Quaternion(Vector3.RIGHT, upper_pitch) * arm_at_side
+	var forearm := Quaternion(Vector3.RIGHT, upper_pitch - elbow_bend) * arm_at_side
 
 	_orient_gait_joint(side + "Bicep", upper, blend)
 	_orient_gait_joint(side + "Forearm", forearm, blend)
-	_orient_gait_joint(side + "Hand", wrist_follow * forearm, blend)
+	_orient_gait_joint(side + "Hand", forearm, blend)
 
 
 func _orient_gait_joint(name: String, rotation: Quaternion, blend: float) -> void:
