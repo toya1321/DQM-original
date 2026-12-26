@@ -19,9 +19,9 @@ func build_village(detail: Node3D) -> void:
 	for id: String in Town.BUILDINGS:
 		var lot: Dictionary = Town.BUILDINGS[id]
 		var at: Vector3 = detail._ground(lot["at"])
-		_house(at, lot["size"], lot["height"], lot["roof"])
+		_house(at, lot["size"], lot["height"], _paint("roof", lot["roof"]))
 		if id == "church":
-			_house(at + Vector3(-lot["size"].x * 0.33, 0, -1.2), Vector2(1.5, 1.5), 5.3, Color("#658589"))
+			_house(at + Vector3(-lot["size"].x * 0.33, 0, -1.2), Vector2(1.5, 1.5), 5.3, _paint("roof", Color("#658589")))
 
 	var gate: Node3D = TownScenery.new()
 	add_child(gate)
@@ -30,11 +30,12 @@ func build_village(detail: Node3D) -> void:
 
 
 func build_city(terrain: Node3D) -> void:
+	var ramparts: Node3D = CapitalScenery.new()
+	var roof: Material = ramparts.roof_material()
 	for id: String in City.LOTS:
 		var lot: Dictionary = City.LOTS[id]
 		if lot["style"] not in ["yard", "grandhall"]:
-			_house(terrain.locate(lot["at"]), lot["size"], lot["h"], lot["roof"])
-	var ramparts: Node3D = CapitalScenery.new()
+			_house(terrain.locate(lot["at"]), lot["size"], lot["h"], roof)
 	add_child(ramparts)
 	ramparts.terrain = terrain
 	ramparts._fortifications()
@@ -42,7 +43,7 @@ func build_city(terrain: Node3D) -> void:
 	ramparts._flush_blocks()
 
 
-func _house(at: Vector3, size: Vector2, height: float, roof: Color) -> void:
+func _house(at: Vector3, size: Vector2, height: float, roof: Material) -> void:
 	_box(at + Vector3.UP * height * 0.5, Vector3(size.x, height, size.y), Color("#ecdcb4"))
 	var top := PrismMesh.new()
 	var rise := minf(size.x, size.y) * 0.45
@@ -55,16 +56,16 @@ func _house(at: Vector3, size: Vector2, height: float, roof: Color) -> void:
 	for x in [-1.0, 1.0]:
 		_box(at + Vector3(x * size.x * 0.5, height * 0.5, 0), Vector3(0.12, height, size.y + 0.08), Color("#8a6a4c"), "wood")
 		_box(at + Vector3(x * size.x * 0.5, 0.25, 0), Vector3(0.2, 0.5, size.y + 0.14), Color("#a8977a"), "stone")
-	_add(top, at + Vector3.UP * (height + rise * 0.5), roof, "roof")
+	_add(top, at + Vector3.UP * (height + rise * 0.5), roof)
 
 
 func _box(at: Vector3, size: Vector3, tint: Color, style := "plaster") -> void:
 	var mesh := BoxMesh.new()
 	mesh.size = size
-	_add(mesh, at, tint, style)
+	_add(mesh, at, _paint(style, tint))
 
 
-func _add(mesh: Mesh, at: Vector3, tint: Color, style := "plaster") -> void:
+func _paint(style: String, tint: Color) -> Material:
 	var key := [style, tint]
 	if not _paints.has(key):
 		var paint := ShaderMaterial.new()
@@ -73,8 +74,12 @@ func _add(mesh: Mesh, at: Vector3, tint: Color, style := "plaster") -> void:
 		paint.set_shader_parameter("paint_type", {"stone": 3, "plaster": 4, "wood": 5, "roof": 6}[style])
 		paint.set_shader_parameter("albedo", TEXTURES[style])
 		_paints[key] = paint
+	return _paints[key]
+
+
+func _add(mesh: Mesh, at: Vector3, material: Material) -> void:
 	var piece := MeshInstance3D.new()
 	piece.mesh = mesh
 	piece.position = at
-	piece.material_override = _paints[key]
+	piece.material_override = material
 	add_child(piece)

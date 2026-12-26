@@ -2,6 +2,7 @@ extends "res://scripts/trail/town_scenery.gd"
 
 const City := preload("res://scripts/trail/capital_layout.gd")
 const MASONRY := preload("res://scripts/trail/capital_masonry.gdshader")
+const PlantGeometry := preload("res://scripts/trail/plant_geometry.gd")
 const LIMESTONE := Color("#c0a37b")
 const BASE_STONE := Color("#9f8c6d")
 const IRON := Color("#4b4842")
@@ -27,6 +28,16 @@ func build(field: Node3D) -> void:
 
 func _ground_at(at: Vector2) -> Vector3:
 	return terrain.locate(at)
+
+
+func roof_material() -> Material:
+	return _painted(SLATE, true)
+
+
+func _surface(style: String, tint: Color) -> Material:
+	if style == "roof":
+		return roof_material()
+	return super._surface(style, tint)
 
 
 func _piece(p: Vector3, size: Vector3, material: Material, yaw := 0.0, pitch := 0.0, roll := 0.0) -> void:
@@ -107,13 +118,13 @@ func _fortifications() -> void:
 		_wall(gate+Vector2.DOWN*2.30,Vector2(gate.x,z1),4.35,1.12)
 		_gateway(gate)
 	for at: Vector2 in [Vector2(x0,z0),Vector2(x1,z0),Vector2(x0,z1),Vector2(x1,z1),Vector2(134,z1),Vector2(x0,-140),Vector2(x0,-176),Vector2(x1,-140),Vector2(x1,-176)]:
-		_tower(_ground_at(at),1.9,8.2,Color("#526e85"),true)
+		_tower(_ground_at(at),1.9,8.2,roof_material(),true)
 
 
 func _gateway(at: Vector2) -> void:
 	var p := _ground_at(at)
 	for side in [-1.0,1.0]:
-		_tower(_ground_at(at+Vector2(0,side*3.30)),1.48,6.65,Color("#536a83"),true)
+		_tower(_ground_at(at+Vector2(0,side*3.30)),1.48,6.65,roof_material(),true)
 		_piece(p+Vector3(0,1.05,side*2.18),Vector3(1.64,2.05,0.59),_masonry(LIMESTONE))
 	_gateway_arch(p)
 	_piece(p+Vector3.UP*4.60,Vector3(1.75,1.74,5.72),_masonry(BASE_STONE))
@@ -160,7 +171,7 @@ func _gateway_arch(p: Vector3) -> void:
 	crown.material_override = _masonry(LIMESTONE,Vector2(0.69,0.39))
 
 
-func _tower(p: Vector3, radius: float, high: float, roof: Color, banner: bool) -> void:
+func _tower(p: Vector3, radius: float, high: float, roof: Material, banner: bool) -> void:
 	var body := CylinderMesh.new()
 	body.radial_segments=10
 	body.top_radius=radius*0.92
@@ -181,7 +192,11 @@ func _tower(p: Vector3, radius: float, high: float, roof: Color, banner: bool) -
 	cap.top_radius=0.13
 	cap.bottom_radius=radius*1.14
 	cap.height=high*0.34
-	_mesh(cap,p+Vector3.UP*(high+cap.height*0.29),"roof",roof)
+	cap.material = roof
+	var roof_piece := MeshInstance3D.new()
+	roof_piece.mesh = cap
+	roof_piece.position = p + Vector3.UP * (high + cap.height * 0.29)
+	add_child(roof_piece)
 	for side in [-1.0,1.0]:
 		_piece(p+Vector3(radius*0.93*side,high*0.61,0),Vector3(0.07,0.78,0.14),_surface("",IRON))
 	if banner:
@@ -207,12 +222,12 @@ func _building(id: String, data: Dictionary) -> void:
 		"shrine":
 			_gable_roof(p,w*0.5,h,roof,1.72)
 			_arcade(front+Vector3(0,0,0.36),w.x*0.73,2.40,roof,3)
-			_tower(p+Vector3(-1.98,0,-1.48),0.68,5.68,roof,false)
+			_tower(p+Vector3(-1.98,0,-1.48),0.68,5.68,roof_material(),false)
 		"palace":
 			_hip_roof(p,w*0.5+Vector2.ONE*0.38,h,2.70,roof,true)
 			_arcade(front+Vector3(0,0,0.52),w.x*0.72,3.58,roof,6)
-			_tower(_ground_at(at+Vector2(-6.52,-2.45)),1.69,11.2,roof,true)
-			_tower(_ground_at(at+Vector2(6.52,-2.45)),1.69,11.2,roof,true)
+			_tower(_ground_at(at+Vector2(-6.52,-2.45)),1.69,11.2,roof_material(),true)
+			_tower(_ground_at(at+Vector2(6.52,-2.45)),1.69,11.2,roof_material(),true)
 			_central_spire(p+Vector3(0,0,-2.66),h,roof)
 			for x in [-4.1,-2.1,0.0,2.1,4.1]:
 				_stained_window(front+Vector3(x,5.22,0.082))
@@ -383,7 +398,7 @@ func _upper_court() -> void:
 
 func _coastal_beacon() -> void:
 	var p := _ground_at(Vector2(151,-50))
-	_tower(p,1.20,5.20,Color("#8a5544"),false)
+	_tower(p,1.20,5.20,super._surface("roof",Color("#8a5544")),false)
 	var lantern := CylinderMesh.new()
 	lantern.radial_segments=10
 	lantern.top_radius=0.61
@@ -499,7 +514,7 @@ func _painted(tint: Color, slate := false) -> Material:
 
 func _spire(base: Vector3, wide: float, high: float) -> void:
 	var stone := _painted(PALE)
-	var slate := _painted(SLATE, true)
+	var slate := roof_material()
 	_shape("drum", base + Vector3.UP * high * 0.5, Vector3(wide, high, wide), stone)
 	for y in [high * 0.62, high]:
 		_shape("drum", base + Vector3.UP * y, Vector3(wide * 1.28, 0.4, wide * 1.28), _painted(TRIM))
@@ -523,7 +538,7 @@ func _tier(centre: Vector3, size: Vector3) -> void:
 	for i in bays + 1:
 		var x := centre.x - half.x + size.x * i / bays
 		_piece(Vector3(x, centre.y + half.y, front + 0.25), Vector3(0.45, size.y, 0.5), _painted(TRIM))
-		_shape("cone", Vector3(x, centre.y + size.y + 0.85, front + 0.25), Vector3(0.5, 1.4, 0.5), _painted(SLATE, true))
+		_shape("cone", Vector3(x, centre.y + size.y + 0.85, front + 0.25), Vector3(0.5, 1.4, 0.5), roof_material())
 	for i in bays:
 		var x := centre.x - half.x + size.x * (i + 0.5) / bays
 		var y := centre.y + size.y * 0.48
@@ -545,7 +560,7 @@ func _gable(base: Vector3, wide: float, deep: float) -> void:
 	for side in [-1.0, 1.0]:
 		var pitch := atan(rise / (wide * 0.5))
 		var run := sqrt(rise * rise + wide * wide * 0.25)
-		_piece(base + Vector3(side * wide * 0.25, rise * 0.5, 0), Vector3(run, 0.3, deep), _painted(SLATE, true), 0, 0, -side * pitch)
+		_piece(base + Vector3(side * wide * 0.25, rise * 0.5, 0), Vector3(run, 0.3, deep), roof_material(), 0, 0, -side * pitch)
 		_piece(base + Vector3(side * wide * 0.25, rise * 0.5, deep * 0.5), Vector3(run, 0.42, 0.3), _painted(TRIM), 0, 0, -side * pitch)
 	for i in 6:
 		var span := wide * (1.0 - (i + 0.5) / 6.0)
@@ -678,19 +693,21 @@ func _grand_plaza() -> void:
 			_awning(p + Vector3.UP * 1.9, 2.6, 1.8, Color("#b64b45") if i != 1 else BLUE_CLOTH)
 			_piece(p + Vector3.UP * 0.45, Vector3(2.2, 0.9, 0.8), _surface("wood", WOOD_COLOR))
 			_register(p + Vector3.UP * 0.45, Vector3(2.2, 0.9, 0.8))
-	# Trees and lamps along the avenue to the castle.
-	for z in [-152.0, -159.0, -173.0]:
-		for x in [130.0, 138.0]:
-			var p := _ground_at(Vector2(x, z))
-			_piece(p + Vector3.UP * 0.9, Vector3(0.35, 1.8, 0.35), _surface("wood", BINDING))
-			for i in 7:
-				var leaf := SphereMesh.new()
-				leaf.radius = 0.95
-				leaf.height = 1.7
-				leaf.radial_segments = 9
-				leaf.rings = 5
-				var spread := Vector3(sin(i * 2.4) * 0.65, 2.3 + (i % 3) * 0.55, cos(i * 2.4) * 0.65)
-				_mesh(leaf, p + spread, "", Color("#5d8f3a").lightened(0.04 * (i % 4)))
+	_avenue_trees()
+
+
+func _avenue_trees() -> void:
+	var rows := [-152.0, -159.0, -173.0]
+	var plants := PlantGeometry.new()
+	for row in rows.size():
+		for side in [-1.0, 1.0]:
+			var p := _ground_at(Vector2(134.0 + side * 4.0, rows[row]))
+			var tree := MeshInstance3D.new()
+			tree.mesh = plants.tree("oak", row)
+			tree.position = p
+			tree.rotation.y = row * 0.83 + side * 1.17
+			tree.scale = Vector3(1.07, 1.46, 1.07)
+			add_child(tree)
 			_register(p + Vector3.UP * 0.9, Vector3(0.6, 1.8, 0.6))
 
 
