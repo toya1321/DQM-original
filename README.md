@@ -77,6 +77,7 @@ Godot 4.7.2とPython 3を使用する。ソースZIPを展開して、Godotで `
 ## 素材
 
 - 樹皮は Poly Haven の [Bark Brown 02](https://polyhaven.com/a/bark_brown_02)（CC0）を加工。幹、枝、葉、低木、草の形はゲーム内で生成。
+- フィールドの崖と岩には Poly Haven の [Rock 3](https://polyhaven.com/a/rock_3)（CC0）を使用。ディテールマップに法線のXY、遮蔽、粗さを格納する。
 
 - フィールドの地表と建材はCC0の実写ベース素材を加工。ambientCGの [Grass 001](https://ambientcg.com/view?id=Grass001) と、Poly Havenの [Grass Path 2](https://polyhaven.com/a/grass_path_2)、[Forest Ground 01](https://polyhaven.com/a/forrest_ground_01)、[Rock Ground](https://polyhaven.com/a/rock_ground)、[Rocky Terrain](https://polyhaven.com/a/rocky_terrain)、[Weathered Planks](https://polyhaven.com/a/weathered_planks) を使用。
 

@@ -1,8 +1,11 @@
 extends Node3D
+
+const RoyalProps := preload("res://scripts/trail/royal_props.gd")
 # Residents, breakable pots and barrels for every town area.
 
 const Town := preload("res://scripts/trail/town_layout.gd")
 const City := preload("res://scripts/trail/capital_layout.gd")
+const Actor := preload("res://scripts/trail/actor.gd")
 const MODELS := {
 	"029": preload("res://assets/npc/n029.glb"),
 	"002": preload("res://assets/npc/n002.glb"), "003": preload("res://assets/npc/n003.glb"), "011": preload("res://assets/npc/n011.glb"),
@@ -12,8 +15,13 @@ const MODELS := {
 	"019": preload("res://assets/npc/n019.glb"), "020": preload("res://assets/npc/n020.glb"),
 	"025": preload("res://assets/npc/n025.glb"),
 }
-# model: [rest height in the file, height in game]
-const HEIGHTS := {"029": [16.78, 1.62], "002": [17.92, 1.8], "003": [17.28, 1.65], "011": [15.58, 1.65], "012": [18.56, 1.65], "013": [22.05, 1.75], "015": [17.73, 1.62], "016": [17.27, 1.52], "017": [18.0, 1.62], "018": [16.26, 1.5], "019": [25.37, 1.95], "020": [16.17, 1.55], "025": [12.43, 1.1]}
+# Head joint to ankle in each idle pose, relative to the traveler's standing rig.
+# Calibrate the body separately from tall helmets, hats and held weapons.
+const BODY_PROPORTIONS := {
+	"029": 0.99, "002": 1.08, "003": 1.02, "011": 1.00,
+	"012": 1.10, "013": 1.05, "015": 1.05, "016": 0.99,
+	"017": 1.03, "018": 0.97, "019": 1.22, "020": 0.97, "025": 0.59,
+}
 # area: [model, position, name, pages]. Village positions use the village plan.
 const PEOPLE := {
 	"serica": [
@@ -40,6 +48,7 @@ const PEOPLE := {
 	"royal_shop": [["020", Vector2(0.70, -2.27), "道具屋", []]],
 	"royal_tavern": [["015", Vector2(0.68, -2.27), "酒場の主人", []], ["013", Vector2(-2.2, 0.2), "女戦士", ["ここの　くんせいにくは　まものにも　人気なんだってさ。"]]],
 	"royal_archive": [["017", Vector2(-0.68, -2.15), "司書", []]],
+	"royal_arena": [["012", Vector2(2.3, -2.55), "訓練係", ["ここでは　王都の衛兵が　毎日　剣のけいこをする。奥に　練習用のかかしがあるぞ。"]]],
 	"royal_fusion": [["016", Vector2(1.9, -1.2), "祠の番人", ["配合は　いのちを　つなぐ　儀式です。"]]],
 	"church": [["016", Vector2(1.0, -1.7), "シスター", []]],
 	"elder": [["020", Vector2(0, -2.59), "村長", []]],
@@ -47,8 +56,8 @@ const PEOPLE := {
 	"weaver": [["018", Vector2(-0.60, -2.17), "織り手", []]],
 	"farmer": [["017", Vector2(1.86, -0.97), "農夫", []]],
 	"royal_keep": [
-		["012", Vector2(-2.2, -8.0), "近衛兵", ["大階段を上れば　2階の回廊。玉座の間は　3階だ。"], 0],
-		["012", Vector2(2.2, -8.0), "近衛兵", ["西は食堂、東は　われら兵士の詰所だ。"], 0],
+		["012", Vector2(-3.18, -7.6), "近衛兵", ["大階段を上れば　2階の回廊。玉座の間は　3階だ。"], 0],
+		["012", Vector2(3.18, -7.6), "近衛兵", ["西は食堂、東は　われら兵士の詰所だ。"], 0],
 		["018", Vector2(2.0, -1.0), "侍女", ["グランディア城へ　ようこそ。"], 0],
 		["016", Vector2(-18.0, -10.0), "料理長", ["今夜は　ごちそうだよ。つまみ食いは　だめだからね。"], 0],
 		["018", Vector2(-9.0, -4.0), "給仕の娘", ["王さまは　くんせいにくが　大好物なんです。"], 0],
@@ -124,7 +133,7 @@ func populate(area: String, level: Node3D, searched: Array) -> void:
 	elif area == City.ID:
 		places = [Vector2(127.4, -110.2), Vector2(140.4, -108.8), Vector2(131.8, -99.2), Vector2(122.3, -96.9), Vector2(147.6, -108.5)]
 	elif area == "royal_keep":
-		places = [Vector2(-21.0, 2.6), Vector2(21.0, 2.6), Vector2(-20.8, -18.8), Vector2(16.8, 0.4), Vector2(-9.0, -0.8), Vector2(12.8, -17.0), Vector2(-10.0, -0.3), Vector2(10.0, -15.0), Vector2(-6.0, -13.0)]
+		places = [Vector2(-8.3, 2.6), Vector2(21.0, 2.6), Vector2(-20.8, -18.8), Vector2(16.8, 0.4), Vector2(-9.0, -0.8), Vector2(12.8, -17.0), Vector2(-10.0, -0.3), Vector2(10.0, -15.0), Vector2(-6.0, -13.0)]
 	else:
 		places = [Vector2(-3.15, 2.55), Vector2(3.15, 2.65), Vector2(2.55, 2.9)]
 	for index in places.size():
@@ -270,7 +279,6 @@ func _person(site: String, entry: Array, at: Vector2) -> void:
 	node.position = _level.field_position(at)
 	add_child(node)
 	var model: Node3D = MODELS[entry[0]].instantiate()
-	model.scale = Vector3.ONE * HEIGHTS[entry[0]][1] / HEIGHTS[entry[0]][0]
 	node.add_child(model)
 	var players := model.find_children("*", "AnimationPlayer", true, false)
 	var extra := {}
@@ -279,42 +287,30 @@ func _person(site: String, entry: Array, at: Vector2) -> void:
 		var idle := player.get_animation_list()[0]
 		player.get_animation(idle).loop_mode = Animation.LOOP_LINEAR
 		player.play(idle)
+		player.advance(0.0)
 		var clips := player.get_animation_list()
 		var walk: String = clips[3] if clips.size() > 3 else idle
 		player.get_animation(walk).loop_mode = Animation.LOOP_LINEAR
 		extra = {"player": player, "idle": idle, "walk": walk}
+	_fit_resident(model, BODY_PROPORTIONS[entry[0]])
 	spots.append({"site": site, "at": at, "node": node, "name": entry[2], "pages": entry[3]})
 	spots.back().merge(extra)
+
+
+func _fit_resident(model: Node3D, proportion: float) -> void:
+	const TRAVELER_HEAD_TO_ANKLE := Actor.TRAVELER_HEIGHT * 0.74
+	var rig := model.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
+	rig.force_update_all_bone_transforms()
+	var head := rig.to_global(rig.get_bone_global_pose(rig.find_bone("Head")).origin)
+	var left := rig.to_global(rig.get_bone_global_pose(rig.find_bone("LFoot")).origin)
+	var right := rig.to_global(rig.get_bone_global_pose(rig.find_bone("RFoot")).origin)
+	var span := head.y - (left.y + right.y) * 0.5
+	model.scale *= TRAVELER_HEAD_TO_ANKLE * proportion / span
 
 
 func _vessel(site: String, at: Vector2, barrel: bool) -> void:
 	var node := Node3D.new()
 	node.position = _level.field_position(at)
 	add_child(node)
-	var clay := Color("#b9653c")
-	var timber := Color("#a8703f")
-	if barrel:
-		_part(node, 0.27, 0.32, 0.38, 0.19, timber)
-		_part(node, 0.32, 0.27, 0.38, 0.57, timber)
-		for y in [0.08, 0.38, 0.70]:
-			_part(node, 0.33 if y == 0.38 else 0.30, 0.33 if y == 0.38 else 0.30, 0.06, y, Color("#463b33"))
-	else:
-		_part(node, 0.27, 0.16, 0.30, 0.15, clay)
-		_part(node, 0.13, 0.27, 0.25, 0.42, clay)
-		_part(node, 0.18, 0.13, 0.10, 0.59, clay.darkened(0.25))
+	RoyalProps.place(node, "Barrel" if barrel else "Jar", Vector3.ZERO, Vector3.ONE, float(absi(hash(site)) % 12) * TAU / 12.0)
 	spots.append({"site": site, "at": at, "node": node})
-
-
-func _part(node: Node3D, top: float, bottom: float, high: float, y: float, tint: Color) -> void:
-	var shape := CylinderMesh.new()
-	shape.top_radius = top
-	shape.bottom_radius = bottom
-	shape.height = high
-	var paint := StandardMaterial3D.new()
-	paint.albedo_color = tint
-	paint.roughness = 0.9
-	var piece := MeshInstance3D.new()
-	piece.mesh = shape
-	piece.material_override = paint
-	piece.position.y = y
-	node.add_child(piece)

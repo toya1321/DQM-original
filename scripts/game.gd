@@ -17,6 +17,7 @@ const WindowStyle := preload("res://scripts/window_style.gd")
 const MonsterTraining := preload("res://scripts/monster_training.gd")
 const MonsterDetails := preload("res://scripts/monster_details.gd")
 const BestiaryView := preload("res://scripts/bestiary.gd")
+const FusionView := preload("res://scripts/fusion_view.gd")
 const SAVE_PATH := "user://expedition.json"
 const SAVE_VERSION := 6
 const CAMERA_PREFS := "user://camera.cfg"
@@ -37,8 +38,11 @@ const MUTED := WindowStyle.MUTED
 const AMBER := WindowStyle.ACCENT
 const NO_BATTLE_DRAG := -2
 const BATTLE_MOUSE_DRAG := -1
+const INN_MORNING := 6 * 60
+const INN_NIGHT := 20 * 60
+const FUSION_LEVEL := 10
 
-enum Page { FIELD, BATTLE, PARTY, BESTIARY, FUSION, CAMERA, STATS, TRAINING, MAP, BAG, RELEASE, INN, EXCHANGE, ARCHIVE }
+enum Page { FIELD, BATTLE, PARTY, BESTIARY, FUSION, CAMERA, STATS, TRAINING, MAP, BAG, RELEASE, EXCHANGE, ARCHIVE }
 enum Command { ATTACK, SKILL, GUARD, HOIMI, MERA, SLIME_STRIKE, DEIN, PIORA, DAZZLE, BEHOIMI, HYADO, ICE_SLASH, SNOWBALL, COOL_BREATH, RARIHO, HYADARUKO }
 enum BattleMenu { PARTY, ORDERS, ALLY_TARGET, FOE_TARGET, REVIEW, TACTICS, RETREAT, ITEM_LIST, ITEM_TARGET, ITEM_FOE, SWAP, SCOUT, SWAP_PICK, TACTIC_PICK, TECH_FREQUENCY, DETAILS, COMBATANT }
 enum Tactic { PHYSICAL, MAGIC, RECOVERY, WEAKEN, SUPPORT }
@@ -231,7 +235,7 @@ func _build_shell() -> void:
 	trail_view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var world_viewport := trail_view.get_child(0) as SubViewport
 	trail = Overworld.new()
-	trail.fusion_enabled = not catalog["recipes"].is_empty()
+	trail.fusion_enabled = not available_species.is_empty()
 	world_viewport.add_child(trail)
 	var stage_trim := WindowStyle.plate(Vector4.ZERO)
 	stage_trim.draw_center = false
@@ -307,11 +311,11 @@ func _objective() -> String:
 
 
 func _refresh_status() -> void:
-	var page_has_header := page not in [Page.FIELD, Page.BATTLE, Page.BESTIARY, Page.STATS]
+	var page_has_header := page not in [Page.FIELD, Page.BATTLE, Page.BESTIARY, Page.STATS, Page.FUSION]
 	header.get_parent().visible = page_has_header
 	status_line.visible = page_has_header
 	if is_instance_valid(guide_line):
-		guide_line.get_parent().visible = page not in [Page.FIELD, Page.BESTIARY, Page.STATS]
+		guide_line.get_parent().visible = page not in [Page.FIELD, Page.BESTIARY, Page.STATS, Page.FUSION]
 	var area_name: String = trail.region_label
 	if page == Page.FIELD:
 		field_hud.refresh(area_name, trail.clock_text())
@@ -553,7 +557,7 @@ func _on_marker(marker: Dictionary) -> void:
 func _use_site(site: String) -> void:
 	if page != Page.FIELD or changing_area or entering_battle:
 		return
-	if site == "leave_room" or site.begins_with("door:") or site.begins_with("gate:") or site.begins_with("go:"):
+	if site == Town.City.KEEP_ENTRY_SITE or site == "leave_room" or site.begins_with("door:") or site.begins_with("gate:") or site.begins_with("go:"):
 		_fade_to_area(site)
 		return
 	if talk_window != null and talk_window.visible:
@@ -595,7 +599,7 @@ func _use_site(site: String) -> void:
 
 
 		"weaver":
-			_talk("織り手", ["この敷物は静寂の森の草で染めたの。朝の光に当てると、色がすこし変わるでしょう。"])
+			_talk("織り手", ["そこの足踏み織り機で、この敷物を織ったの。糸は静寂の森の草で染めているのよ。"])
 		"farmer":
 			_talk("農夫", ["村の小川の水で育った作物だよ。草原へ出るなら、日が暮れる前に戻っておいで。"])
 
@@ -610,17 +614,18 @@ func _fade_to_area(site: String) -> void:
 	transition.modulate.a = 0.0
 	transition.show()
 	var gate := site.begins_with("gate:")
-	if gate:
+	var castle_door := site == Town.City.KEEP_ENTRY_SITE or (site == "leave_room" and trail.area_id == "royal_keep")
+	if gate or castle_door:
 		sound.cue("town_steps")
 	var fade := create_tween()
-	fade.tween_property(transition, "modulate:a", 1.0, 0.45 if gate else 0.14)
+	fade.tween_property(transition, "modulate:a", 1.0, 0.45 if gate or castle_door else 0.14)
 	await fade.finished
 	trail.travel_through(site)
-	if gate:
-		await get_tree().create_timer(0.7).timeout
+	if gate or castle_door:
+		await get_tree().create_timer(0.7 if gate else 0.32).timeout
 	_refresh_status()
 	fade = create_tween()
-	fade.tween_property(transition, "modulate:a", 0.0, 0.4 if gate else 0.16)
+	fade.tween_property(transition, "modulate:a", 0.0, 0.4 if gate or castle_door else 0.16)
 	await fade.finished
 	transition.hide()
 	changing_area = false
@@ -662,7 +667,13 @@ func _show_exploration_map() -> void:
 			row.add_child(_label(Town.title(facility), 18, WindowStyle.PAGE_INK))
 			notes.add_child(row)
 	else:
-		notes.add_child(_label("金色の線  出入り口", 17, WindowStyle.PAGE_MUTED))
+		var indoor := trail.map_room()
+		if indoor and indoor.castle and indoor.castle.floors.size() > 1:
+			var floor_title: String = indoor.castle.NAMES[indoor.storey] if trail.area_id == "royal_keep" else "%d階" % (indoor.storey + 1)
+			notes.add_child(_label(floor_title, 21, WindowStyle.PAGE_INK))
+			notes.add_child(_label("階段の矢印  上り・下り", 17, WindowStyle.PAGE_MUTED))
+		if not indoor or indoor.storey == 0:
+			notes.add_child(_label("金色の線  出入り口", 17, WindowStyle.PAGE_MUTED))
 	notes.add_child(_button("探索に戻る", func(): _show_field()))
 	guide_line.text = _objective()
 
@@ -837,21 +848,43 @@ func _show_royal_archive() -> void:
 
 
 func _show_inn() -> void:
-	var view := _new_panel(Page.INN, Town.title(trail.area_id))
-	view.add_child(_label("宿屋の主人「お泊まりですか？ 朝までゆっくり休んでいってください。」", 21, WindowStyle.PAGE_INK))
-	view.add_child(_label("仲間全員のHPとMPが回復します。宿泊は無料です。", 17, WindowStyle.PAGE_MUTED))
-	view.add_child(_button("朝まで泊まる", _stay_at_inn))
-	view.add_child(_button("やめる", func(): _show_field()))
-
-
-func _stay_at_inn() -> void:
-	if page != Page.INN or trail.area_id not in ["inn","royal_inn"]:
+	if page != Page.FIELD or trail.area_id not in ["inn", "royal_inn"]:
 		return
+	_prepare_talk()
+	var host := "月桂亭の女将" if trail.area_id == "royal_inn" else "宿屋の主人"
+	talk_window.open_choices(host, "いらっしゃい。朝までお泊まりですか？　夜までの休憩もできますよ。",
+		PackedStringArray(["朝まで寝る", "夜まで休む", "やめる"]),
+		[_stay_at_inn.bind(INN_MORNING), _stay_at_inn.bind(INN_NIGHT), _end_talk])
+
+
+func _stay_at_inn(minutes: int) -> void:
+	if page != Page.FIELD or changing_area or trail.area_id not in ["inn", "royal_inn"] or minutes not in [INN_MORNING, INN_NIGHT]:
+		return
+	changing_area = true
+	stack.move_child(transition, -1)
+	transition.material = null
+	var former_color := transition.color
+	transition.color = Color.BLACK
+	transition.modulate.a = 0.0
+	transition.show()
+	var fade := create_tween()
+	fade.tween_property(transition, "modulate:a", 1.0, 0.30)
+	await fade.finished
 	for id in team:
-		hp[id] = _max_hp(id)
-		mp[id] = _stat(id, "mp")
-	trail.set_field_minutes(6.0 * 60.0)
-	_show_field("朝まで休み、仲間のHPとMPが回復した。 " + _save_feedback())
+		if int(hp.get(id, 0)) > 0:
+			hp[id] = _max_hp(id)
+			mp[id] = _stat(id, "mp")
+	trail.set_field_minutes(minutes)
+	var result := _save_feedback()
+	fade = create_tween()
+	fade.tween_interval(0.24)
+	fade.tween_property(transition, "modulate:a", 0.0, 0.34)
+	await fade.finished
+	transition.hide()
+	transition.color = former_color
+	changing_area = false
+	var when := "朝" if minutes == INN_MORNING else "夜"
+	_show_field("%sまで休んだ。HPとMPが回復した。 %s" % [when, result])
 
 
 func _restore_supplies() -> void:
@@ -2246,12 +2279,17 @@ func _enemy_reply(note: String) -> void:
 	_complete_turn(lines)
 
 
-func _add_scouted(species: String, level := 0) -> String:
+func _next_member_id(species: String) -> String:
 	var id := species
 	var index := 1
 	while id in team:
 		index += 1
 		id = "%s#%d" % [species, index]
+	return id
+
+
+func _add_scouted(species: String, level := 0) -> String:
+	var id := _next_member_id(species)
 	_add_monster(id, MonsterTraining.wild_profile(species, individual_rng) if MonsterTraining.SPECIES.has(species) else {})
 	var capture_level := level if level > 0 else int(battle.get("level", 1))
 	xp[id] = (clampi(capture_level, 1, LEVEL_CAP) - 1) * XP_PER_LEVEL
@@ -2648,7 +2686,7 @@ func _release_member(id: String) -> void:
 	var before_team := team.duplicate()
 	var before_party := party.duplicate()
 	var had_seen := species in seen_species
-	var records := [hp, mp, xp, nicknames, training, member_tactics, technique_preferences]
+	var records := _member_records()
 	var member_data := {}
 	for i in records.size():
 		if records[i].has(id):
@@ -2701,35 +2739,137 @@ func _show_bestiary() -> void:
 	bestiary.configure(entries, bestiary_selected, _texture_of)
 
 
-func _show_fusion(message: String = "親にする2体を仲間にすると配合できる。配合後も親は仲間に残る。") -> void:
-	var view := _new_panel(Page.FUSION, "配合の工房")
-	for recipe in catalog["recipes"]:
-		var parents: Array = recipe["parents"]
+func _show_fusion() -> void:
+	var container := _new_panel(Page.FUSION, "")
+	panel.add_theme_stylebox_override("panel", FusionView.backdrop())
+	var roster: Array[Dictionary] = []
+	for id in _party_roster():
+		var row := _fusion_entry(id)
+		row["level"] = _level(id)
+		row["ready"] = _level(id) >= FUSION_LEVEL
+		row["slot"] = "出撃中" if id in party else "控え"
+		roster.append(row)
+	var view := FusionView.new()
+	view.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	container.add_child(view)
+	view.configure(roster, _fusion_children, _fusion_skills, _finish_fusion, _show_field, FUSION_LEVEL)
+
+
+func _fusion_entry(id: String) -> Dictionary:
+	var monster: Dictionary = monsters[_species_of(id)]
+	return {"id": id, "name": _name_of(id), "species": monster["name"], "texture": _texture_of(id)}
+
+
+func _valid_fusion_pair(first: String, second: String) -> bool:
+	return first != second and first in team and second in team and (
+		_species_of(first) in available_species and _species_of(second) in available_species
+		and _level(first) >= FUSION_LEVEL and _level(second) >= FUSION_LEVEL)
+
+
+func _fusion_children(first: String, second: String) -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	if not _valid_fusion_pair(first, second):
+		return result
+	var choice: Array[String] = []
+	var parents := [_species_of(first), _species_of(second)]
+	parents.sort()
+	for recipe: Dictionary in catalog["recipes"]:
+		var combination: Array = recipe["parents"].duplicate()
+		combination.sort()
 		var child: String = recipe["result"]
-		var row := _menu_row(view)
-		var artwork := _portrait(child, Vector2(57, 62))
-		row.add_child(artwork)
-		var ready: bool = parents[0] in team and parents[1] in team
-		var collected: bool = child in team
-		var text := "%s ＋ %s  →  %s" % [_name_of(parents[0]), _name_of(parents[1]), _name_of(child)]
-		var formula := _label(text, 17, WindowStyle.PAGE_INK if ready else WindowStyle.PAGE_MUTED)
-		formula.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		formula.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		row.add_child(formula)
-		var action := "仲間済み" if collected else ("配合する" if ready else "親が未加入")
-		var fuse := _button(action, _fuse.bind(child))
-		fuse.disabled = not ready or collected
-		row.add_child(fuse)
-	guide_line.text = message
+		if combination == parents and child in available_species and child not in choice:
+			choice.append(child)
+	# The current playable roster has two species. Ordinary combinations can
+	# produce either parent's species, and bespoke recipes are listed first.
+	for species: String in parents:
+		if species not in choice:
+			choice.append(species)
+	for species in choice.slice(0, 5):
+		result.append(_fusion_entry(species))
+		result.back()["name"] = _species_name(species)
+	return result
 
 
-func _fuse(child: String) -> void:
-	for recipe in catalog["recipes"]:
-		var parents: Array = recipe["parents"]
-		if recipe["result"] == child and child not in team and parents[0] in team and parents[1] in team:
-			_add_monster(child)
-			_show_fusion("%sが仲間になった。 %s" % [_name_of(child), _save_feedback()])
-			return
+func _fusion_skills(first: String, second: String, species: String) -> Array[Dictionary]:
+	var points := {}
+	var native: String = MonsterTraining.SPECIES.get(species, {}).get("tree", "")
+	if not native.is_empty():
+		points[native] = 0
+	for id in [first, second]:
+		var profile: Dictionary = training.get(id, {})
+		for tree in MonsterTraining.allowed_trees(profile):
+			points[tree] = int(points.get(tree, 0)) + int(profile["points"].get(tree, 0))
+	var options: Array[Dictionary] = []
+	for tree: String in points:
+		var skill: Dictionary = MonsterTraining.TREES[tree]
+		var previews := PackedStringArray()
+		for node: Dictionary in skill["nodes"]:
+			previews.append("%d SP　%s" % [node["sp"], _skill_node_name(node)])
+		options.append({"id": tree, "name": skill["name"], "points": mini(int(skill["nodes"].back()["sp"]), floori(float(points[tree]) * 0.50)),
+			"detail": previews})
+	return options
+
+
+func _finish_fusion(first: String, second: String, species: String, selected: Array[String]) -> String:
+	if page != Page.FUSION or not _valid_fusion_pair(first, second):
+		return "配合できる親を選び直してください。"
+	if not _fusion_children(first, second).any(func(entry: Dictionary) -> bool: return entry["id"] == species):
+		return "生まれる種族を選び直してください。"
+	var skill_options := _fusion_skills(first, second, species)
+	var spent := {}
+	var total := 0
+	for row: Dictionary in skill_options:
+		if row["id"] in selected:
+			spent[row["id"]] = row["points"]
+			total += int(row["points"])
+	if spent.is_empty() or spent.size() > 3 or selected.size() != spent.size():
+		return "受け継ぐスキルを1つ以上、3つまで選んでください。"
+
+	var child := _next_member_id(species)
+	var individual := {}
+	for stat in MonsterTraining.STATS:
+		var left := int(training.get(first, {}).get("individual", {}).get(stat, 0))
+		var right := int(training.get(second, {}).get("individual", {}).get(stat, 0))
+		individual[stat] = roundi((left + right) / 2.0)
+	var profile := MonsterTraining.restore_profile({"fusion_trees": selected, "points": spent, "inherited_sp": total,
+		"individual": individual}, child, 1)
+	var before_team := team.duplicate()
+	var before_party := party.duplicate()
+	var before_seen := seen_species.duplicate()
+	var records := _member_records()
+	var before_records := records.map(func(record: Dictionary) -> Dictionary: return record.duplicate())
+	var position := party.size()
+	for parent in [first, second]:
+		var slot := before_party.find(parent)
+		if slot >= 0:
+			position = mini(position, slot)
+		for record: Dictionary in records:
+			record.erase(parent)
+		team.erase(parent)
+		party.erase(parent)
+		var parent_species := _species_of(parent)
+		if parent_species not in seen_species:
+			seen_species.append(parent_species)
+	_add_monster(child, profile)
+	party.erase(child)
+	if position < before_party.size() or party.is_empty():
+		party.insert(mini(position, party.size()), child)
+	if species not in seen_species:
+		seen_species.append(species)
+	if _save_feedback() != "保存した。":
+		team.assign(before_team)
+		party.assign(before_party)
+		seen_species.assign(before_seen)
+		for index in records.size():
+			var record: Dictionary = records[index]
+			record.clear()
+			record.merge(before_records[index])
+		return "保存できませんでした。配合は確定していません。"
+	return ""
+
+
+func _member_records() -> Array[Dictionary]:
+	return [hp, mp, xp, nicknames, training, member_tactics, technique_preferences]
 
 
 func _new_panel(next_page: Page, title: String) -> VBoxContainer:
@@ -3052,6 +3192,11 @@ func _migrate_starter() -> void:
 
 
 func _talk(speaker: String, pages: Array) -> void:
+	_prepare_talk()
+	talk_window.open(speaker, pages)
+
+
+func _prepare_talk() -> void:
 	if talk_window == null:
 		talk_window = TalkWindow.new()
 		stack.add_child(talk_window)
@@ -3061,7 +3206,7 @@ func _talk(speaker: String, pages: Array) -> void:
 	trail_controls.reset()
 	trail.suspend()
 	trail_controls.hide()
-	talk_window.open(speaker, pages)
+	_inset_control(talk_window, _display_insets())
 
 
 func _end_talk() -> void:

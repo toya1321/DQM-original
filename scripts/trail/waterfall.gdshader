@@ -25,8 +25,9 @@ void fragment() {
 	float edge = min(fall.x, 1.0 - fall.x) + (streaks - 0.5) * 0.048;
 	float body = smoothstep(0.008, 0.116, edge);
 	float foam = smoothstep(0.69, 0.99, fall.y + (folds - 0.5) * 0.22);
-	float white = clamp(0.24 + streaks * 0.31 + fine * fine_fade * 0.17 + folds * 0.12 + foam * 0.55, 0.13, 0.99);
-	ALBEDO = mix(vec3(0.19, 0.52, 0.56), vec3(0.91, 0.98, 0.97), white);
+	float braid = smoothstep(0.44, 0.82, streaks) * 0.19;
+	float white = clamp(0.22 + streaks * 0.36 + fine * fine_fade * 0.20 + folds * 0.14 + braid + foam * 0.49, 0.13, 0.99);
+	ALBEDO = mix(vec3(0.10, 0.39, 0.51), vec3(0.90, 0.97, 0.99), white);
 	ALBEDO *= mix(vec3(0.32,0.41,0.58), vec3(1.0), daylight);
 	ALPHA = body * (0.76 + foam * 0.21);
 }

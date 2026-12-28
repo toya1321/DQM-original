@@ -285,11 +285,15 @@ static func natural_height(at: Vector2, original: float) -> float:
 		var bank := lerpf(RIVER_LEVEL - 1.48, maxf(ground, 2.95), channel)
 		ground = lerpf(ground, bank, river_strength * (1.0 - smoothstep(lip, lip + 1.0, river_gap)))
 	if at.x > FALL_X - 1.0:
-		var ridge := smoothstep(0.0, HEADWALL_RISE, at.x - headwall_front(at.y)) * headwall_weight(at)
+		var face := at.x - headwall_front(at.y)
+		var ridge := smoothstep(0.0, HEADWALL_RISE, face) * headwall_weight(at)
 		var gap := at.y - river_axis(FALL_X)
 		var strata := sin(gap * 0.52) * 0.56 + sin((at.x - FALL_X) * 0.37) * 0.39
 		var summit := FALL_TOP + lerpf(0.0, strata, smoothstep(2.4, 6.2, absf(gap)))
 		ground = lerpf(ground, summit, ridge)
+		var shoulders := smoothstep(2.8, 5.0, absf(gap)) * smoothstep(0.15, 0.75, face)
+		shoulders *= 1.0 - smoothstep(2.5, 3.02, face)
+		ground += _rock_relief(at) * shoulders * headwall_weight(at)
 		var spring := ((at - spring_center()) / SPRING_RADII).length()
 		ground -= 0.44 * (1.0 - smoothstep(0.66, 1.04, spring)) * ridge
 	if at.y < -124:
@@ -306,10 +310,16 @@ static func natural_height(at: Vector2, original: float) -> float:
 		var rim := rim_distance(at, definition[0])
 		if rim > -2.3:
 			ground = lerpf(ground, definition[1], smoothstep(RIM_TOE, RIM_TOP, rim))
+			var scarp := smoothstep(RIM_TOE, -0.50, rim) * (1.0 - smoothstep(0.53, RIM_TOP, rim))
+			ground += _rock_relief(at) * scarp
 	if at.x > 144.0 and at.y > -94.0:
 		var shore := smoothstep(-4.1, 3.0, at.x - coast_edge(at.y)) * coast_weight(at)
 		ground = lerpf(ground, COAST_WATER_LEVEL - 1.7, shore)
 	return City.approach_height(at,ground)
+
+
+static func _rock_relief(at: Vector2) -> float:
+	return sin(at.x * 1.96 + at.y * 1.49) * 0.74 + cos(at.x * 0.71 - at.y * 2.18) * 0.55
 
 
 static func ladder_lip(foot: Vector3, top: Vector3) -> Vector3:

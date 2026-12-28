@@ -4,6 +4,7 @@ render_mode unshaded, cull_disabled, depth_draw_never;
 uniform sampler2D scene_color : hint_screen_texture, repeat_disable, filter_linear;
 uniform sampler2D scene_depth : hint_depth_texture, repeat_disable, filter_nearest;
 uniform bool pond = false;
+uniform bool coast = false;
 uniform float daylight = 1.0;
 uniform float sky_warmth = 0.0;
 uniform vec3 sky_sun = vec3(-0.35,0.78,0.43);
@@ -74,15 +75,17 @@ void fragment() {
 	float caustic_depth = smoothstep(0.05, 0.29, depth) * (1.0 - smoothstep(1.5, 3.1, depth));
 	bed += vec3(0.20, 0.27, 0.20) * light_pattern * caustic_depth * detail * daylight;
 	bed *= vec3(0.88, 1.03, 0.98);
-	float absorption = 1.0 - exp(-depth * (pond ? 0.44 : 0.61));
-	vec3 tint = mix(vec3(0.24, 0.52, 0.43), vec3(0.040, 0.245, 0.274), smoothstep(0.15, 2.9, depth));
+	float absorption = 1.0 - exp(-depth * (pond ? 0.42 : 0.60));
+	vec3 shallows = coast ? vec3(0.16, 0.53, 0.62) : vec3(0.16, 0.42, 0.35);
+	vec3 deep = coast ? vec3(0.028, 0.24, 0.42) : vec3(0.028, 0.17, 0.22);
+	vec3 tint = mix(shallows, deep, smoothstep(0.15, 3.15, depth));
 	tint *= mix(vec3(0.34,0.42,0.63), vec3(1.0), daylight);
 	vec3 transmitted = mix(bed, tint, absorption);
 
 	// Sky color and low, white glints change with the viewing angle and ripples.
 	float fresnel = 0.055 + 0.76 * pow(1.0 - clamp(dot(surface_normal, world_view), 0.0, 1.0), 4.2);
 	vec3 bounce = reflect(-world_view, surface_normal);
-	vec3 sky = mix(vec3(0.62, 0.77, 0.75), vec3(0.23, 0.52, 0.70), smoothstep(0.0, 0.86, bounce.y));
+	vec3 sky = mix(vec3(0.45, 0.65, 0.80), vec3(0.10, 0.38, 0.67), smoothstep(0.0, 0.86, bounce.y));
 	float cloud = sin(bounce.x * 16.1 + bounce.z * 13.1 + sin(bounce.z * 21.0) * 0.72);
 	sky = mix(sky, vec3(0.83, 0.88, 0.82), smoothstep(0.67, 1.0, cloud) * 0.22);
 	sky = mix(sky * vec3(0.23,0.30,0.49), sky, daylight);
@@ -91,15 +94,20 @@ void fragment() {
 	float gloss = pow(max(0.0, dot(surface_normal, normalize(world_view + sunlight))), 105.0);
 	vec3 water = mix(transmitted, sky, fresnel) + gloss * vec3(0.58, 0.55, 0.42) * mix(0.17, 1.0, daylight);
 	float ripple_crest = sin(dot(pos, vec2(2.63, -2.18)) + time * 0.96);
-	float ripple_shine = sin(dot(pos, vec2(1.34, 4.72)) + time * 1.37 + ripple_crest);
-	float sparkles = smoothstep(0.83, 1.0, ripple_crest * ripple_shine) * (0.06 + fresnel * 0.21);
+	float ripple_shine = sin(dot(pos, vec2(1.34, 4.72)) + time * 1.37 + ripple_crest + sin(pos.x * 0.93 - pos.y * 0.72) * 2.27);
+	float sparkles = smoothstep(0.88, 1.0, ripple_crest * ripple_shine) * (0.04 + fresnel * 0.14);
 	water += vec3(0.65, 0.88, 0.94) * sparkles * detail * smoothstep(0.06, 0.47, depth) * mix(0.15, 1.0, daylight);
 
 	// Depth along the actual shore anchors the foam to stones and bends in the river.
 	float lacing = sin(pos.x * 2.9 + pos.y * 4.2 + time * 1.56 + sin(pos.y * 7.2) * 1.4);
 	float seam = 1.0 - smoothstep(0.015, 0.15, abs(depth - (0.065 + lacing * 0.016)));
 	float broken = smoothstep(0.06, 0.925, lacing);
-	float shore_foam = seam * broken * (pond ? 0.18 : 0.41);
+	float shore_foam = seam * broken * (pond ? 0.14 : 0.44);
+	if (coast) {
+		float runup = sin(pos.y * 0.72 + time * 1.52 + sin(pos.y * 0.29) * 0.84);
+		float wave_lace = 1.0 - smoothstep(0.032, 0.15, abs(depth - (0.18 + runup * 0.105)));
+		shore_foam = max(shore_foam, wave_lace * mix(0.15, 0.70, broken));
+	}
 	float churn = caustics(pos * 1.4, time * 1.28);
 	float foam = max(shore_foam, impact * (0.24 + 0.63 * churn));
 	ALBEDO = mix(water, vec3(0.83, 0.91, 0.85) * mix(vec3(0.30,0.38,0.53), vec3(1.0), daylight), clamp(foam, 0.0, 0.88));

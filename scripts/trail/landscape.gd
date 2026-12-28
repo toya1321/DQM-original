@@ -92,8 +92,8 @@ func _set_lighting(use_world_environment := true) -> void:
 	environment.ambient_light_energy = 0.53
 	environment.fog_enabled = true
 	environment.fog_light_color = Color("#9cbcb9") if _field_mode else Color("#bfcfae")
-	environment.fog_density = 0.0042 if _field_mode else 0.009
-	environment.fog_sky_affect = 0.38
+	environment.fog_density = 0.0021 if _field_mode else 0.009
+	environment.fog_sky_affect = 0.12 if _field_mode else 0.38
 	if use_world_environment:
 		var ambient := WorldEnvironment.new()
 		ambient.environment = environment
@@ -104,8 +104,12 @@ func _set_lighting(use_world_environment := true) -> void:
 	sun.light_color = Color("#ffe5ad")
 	sun.light_energy = 0.89
 	sun.shadow_enabled = true
-	sun.directional_shadow_max_distance = 84 if _field_mode else 50
+	sun.directional_shadow_max_distance = 90 if _field_mode else 50
 	if _field_mode:
+		sun.directional_shadow_split_1 = 0.10
+		sun.directional_shadow_split_2 = 0.24
+		sun.directional_shadow_split_3 = 0.49
+		sun.shadow_normal_bias = 0.95
 		sun.top_level = true
 	add_child(sun)
 
@@ -134,12 +138,13 @@ func set_field_hour(hour: float) -> void:
 	var light_direction := Vector3(sun_vector.x, height, sun_vector.z).normalized() if sun_vector.y > -0.10 else -sun_vector
 	var shade := _encounter_shade
 	_sun.look_at_from_position(Vector3.ZERO, -light_direction, Vector3.UP)
-	_sun.light_color = Color("#91a9eb").lerp(Color("#fff5d9").lerp(Color("#ffa367"), warm * 0.84), day)
-	_sun.light_energy = lerpf(0.16, 1.04, day) * lerpf(1.0, 0.22, shade)
-	_sky_environment.ambient_light_energy = lerpf(0.32, 0.57, day) * lerpf(1.0, 0.60, shade)
-	var ambient := Color("#8496cd").lerp(Color("#e6e0cc"), day).lerp(Color("#ebaf93"), warm * 0.42)
+	_sun.light_color = Color("#9bb5e7").lerp(Color("#fff4e3").lerp(Color("#ffac72"), warm * 0.78), day)
+	_sun.light_energy = lerpf(0.15, 0.76, day) * lerpf(1.0, 0.25, shade)
+	_sky_environment.ambient_light_energy = lerpf(0.30, 0.39, day) * lerpf(1.0, 0.63, shade)
+	var ambient := Color("#8298c9").lerp(Color("#becde5"), day).lerp(Color("#d6a797"), warm * 0.46)
 	_sky_environment.ambient_light_color = ambient
-	var air := Color("#475674").lerp(Color("#a0c2c0"), day).lerp(Color("#bc8f7b"), warm * 0.45)
+	var air := Color("#3c4b69").lerp(Color("#87abc8"), day).lerp(Color("#bf9e91"), warm * 0.41)
+	_sky_environment.fog_density = lerpf(0.0032, 0.0021, day)
 	_sky_environment.fog_light_color = air.lerp(Color("#354d6b"), shade * 0.72)
 	_sky_material.set_shader_parameter("sun_direction", sun_vector)
 	_sky_material.set_shader_parameter("daylight", day)
@@ -157,10 +162,19 @@ func set_field_hour(hour: float) -> void:
 func floor_height(at: Vector2) -> float:
 	if not _field_mode:
 		return natural_height(at)
+	var step := Layout.City.terrace_step(at)
+	if step >= 0:
+		return grandia_tread_height(step)
 	for x: float in Layout.BRIDGES:
 		if Layout.bridge_rect(x).has_point(at):
 			return maxf(ground_surface(at), bridge_floor(x, at.y))
 	return ground_surface(at)
+
+
+func grandia_tread_height(index: int) -> float:
+	var z := Layout.City.TERRACE_FOOT - Layout.City.TERRACE_TREAD * (index + 1)
+	# This hill is planar across the stair. Put the tread over the high edge.
+	return ground_surface(Vector2(Layout.City.TERRACE_X, z)) + 0.045
 
 
 func ground_surface(at: Vector2) -> float:

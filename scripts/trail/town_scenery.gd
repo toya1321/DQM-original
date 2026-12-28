@@ -1,5 +1,10 @@
 extends Node3D
 
+const WINDOW_PART := preload("res://scripts/trail/town_static_batches.gd").WINDOW_PART
+const RoyalProps := preload("res://scripts/trail/royal_props.gd")
+const Flowers := preload("res://scripts/trail/flower_geometry.gd")
+const VillagePlants := preload("res://scripts/trail/plant_geometry.gd")
+
 const Town := preload("res://scripts/trail/town_layout.gd")
 const PAINT := preload("res://scripts/trail/town_surface.gdshader")
 const GRASS := preload("res://assets/terrain/meadow_albedo.webp")
@@ -19,7 +24,6 @@ const BROOK := preload("res://scripts/trail/river.gdshader")
 
 var brook_surface: ShaderMaterial
 var ground_height: Callable
-var room_id := ""
 var _surface_cache: Dictionary = {}
 
 
@@ -33,11 +37,7 @@ func build_village(field_floor: Callable) -> void:
 	_greenery()
 	_village_gate()
 	for row in 3:
-		for column in 7:
-			var at := Vector2(-12.86 + column * 0.52, 5.72 + row * 0.55)
-			var p := _ground(at)
-			_tile(p, Vector3(0.53, 0.15, 0.56), "soil", Color("#8a6245"))
-			_crop(p + Vector3.UP * 0.07, (row + column) % 3)
+		_vegetable_row(Vector2(-12.86, 5.72 + row * 0.55), row)
 	for bench_at: Vector2 in [Vector2(-1.9, 5.3), Vector2(14.8, 5.9), Vector2(-1.45, -12.1)]:
 		_bench(_ground(bench_at), 1.6)
 
@@ -110,9 +110,9 @@ func _house(entry: Dictionary, id: String) -> void:
 			_veranda(front_at, 4.75, 1.42, 2.15, roof)
 			for x in [-1.46, 1.46]:
 				_shutters(front_at + Vector3(x, 1.45, 0.02), Color("#6c5951"))
-				_flower_box(front_at + Vector3(x, 0.90, 0.14), 1)
+				_flower_box(front_at + Vector3(x, 0.84, 0.19), 1)
 			_chimney(p + Vector3(1.74, height + 1.25, -0.78), 2.5)
-			_door_lamp(front_at + Vector3(-0.89, 1.61, 0.11))
+			_door_lamp(front_at + Vector3(-0.75, 1.92, 0.018))
 		"keeper":
 			_gable_roof(p, half, height, roof, 1.5)
 			_veranda(front_at + Vector3(0.50, 0, 0), 3.95, 1.34, 1.96, roof.darkened(0.12))
@@ -144,12 +144,9 @@ func _house(entry: Dictionary, id: String) -> void:
 			_chimney(p + Vector3(-1.94, height + 1.5, -1.30), 2.4)
 		"weaver":
 			_hip_roof(p, eaves, height, 1.7, roof, true)
-			_flower_box(front_at + Vector3(-1.32, 0.91, 0.14), 2)
+			_flower_box(front_at + Vector3(-1.32, 0.79, 0.19), 2)
 			for x in [-1.32, 1.27]:
 				_shutters(front_at + Vector3(x, 1.39, 0.02), Color("#5a6b6b"))
-			for index in 5:
-				_tile(front_at + Vector3(1.18 + index * 0.18, 1.02, 0.81), Vector3(0.145, 0.69, 0.04), "cloth", Color("#8e5d79").lerp(Color("#ba774e"), index * 0.22))
-			_tile(front_at + Vector3(1.50, 1.36, 0.80), Vector3(1.35, 0.085, 0.07), "wood", BINDING)
 		"farmer":
 			_gable_roof(p, half, height, roof, 1.45)
 			_chimney(p + Vector3(-1.33, height + 0.95, -1.10), 2.2)
@@ -170,10 +167,13 @@ func _house(entry: Dictionary, id: String) -> void:
 	if id == "church":
 		_facility_sign(front_at + Vector3(0, 2.39, 0.18), id)
 	elif Town.SERVICE_SIGNS.has(id):
-		var offset := -1.42 if id == "keeper" else -1.76
-		var attachment := front_at + Vector3(offset, 1.73, 1.56)
-		_tile(attachment + Vector3(0, 0.29, -0.13), Vector3(0.10, 0.34, 0.36), "wood", BINDING)
-		_facility_sign(attachment, id)
+		var post := _ground(at + Vector2(-half.x - 0.20, half.y + 0.74))
+		_solid(post + Vector3.UP * 0.16, Vector3(0.33, 0.32, 0.33), "stone", STONE_COLOR)
+		_solid(post + Vector3.UP * 0.92, Vector3(0.14, 1.55, 0.14), "wood", BINDING)
+		_tile(post + Vector3(0.22, 1.68, 0), Vector3(0.61, 0.11, 0.12), "wood", BINDING)
+		for x: float in [0.13, 0.34]:
+			_tile(post + Vector3(x, 1.55, 0.026), Vector3(0.036, 0.18, 0.039), "", Color("#494340"))
+		_facility_sign(post + Vector3(0.24, 1.24, 0.037), id)
 
 
 func _door(front: Vector3, id: String) -> void:
@@ -195,6 +195,10 @@ func _door(front: Vector3, id: String) -> void:
 	_tile(front + Vector3(0.34, 0.90, 0.20), Vector3(0.073, 0.082, 0.062), "", Color("#c99a58"))
 	_tile(front + Vector3(0, 0.023, 0.30), Vector3(frame + 0.27, 0.13, 0.66), "stone", STONE_COLOR)
 
+	# The jamb and arch project past the collision wall behind them.
+	_add_camera_box(AABB(front + Vector3(-0.86, 0, -0.03), Vector3(1.72, 2.17, 0.28)))
+	_add_camera_box(AABB(front + Vector3(-(frame + 0.27) * 0.5, -0.043, -0.03), Vector3(frame + 0.27, 0.135, 0.66)))
+
 
 func _facility_sign(at: Vector3, id: String) -> void:
 	var signboard := Sprite3D.new()
@@ -210,38 +214,51 @@ func _facility_sign(at: Vector3, id: String) -> void:
 func _shutters(p: Vector3, tint: Color) -> void:
 	_window(p, Color("#f0c47d"))
 	for side in [-1.0, 1.0]:
-		_tile(p + Vector3(side * 0.42, 0.0, 0.025), Vector3(0.19, 0.65, 0.12), "wood", tint)
+		_window_tile(p + Vector3(side * 0.42, 0.0, 0.025), Vector3(0.19, 0.65, 0.12), "wood", tint)
 		for band in [-0.19, 0.19]:
-			_tile(p + Vector3(side * 0.42, band, 0.09), Vector3(0.22, 0.046, 0.045), "wood", BINDING)
+			_window_tile(p + Vector3(side * 0.42, band, 0.09), Vector3(0.22, 0.046, 0.045), "wood", BINDING)
 
 
 func _side_window(p: Vector3, side: float, tint: Color) -> void:
-	_tile(p + Vector3(side * 0.038, 0, 0), Vector3(0.09, 0.63, 0.61), "wood", BINDING)
-	_tile(p + Vector3(side * 0.090, 0.01, 0), Vector3(0.028, 0.52, 0.48), "", Color("#615548"))
-	_tile(p + Vector3(side * 0.107, 0.01, 0), Vector3(0.047, 0.54, 0.06), "wood", BINDING)
-	_tile(p + Vector3(side * 0.107, 0.01, 0), Vector3(0.047, 0.052, 0.50), "wood", BINDING)
-	_tile(p + Vector3(side * 0.12, -0.33, 0), Vector3(0.19, 0.11, 0.74), "wood", tint)
+	_window_tile(p + Vector3(side * 0.038, 0, 0), Vector3(0.09, 0.63, 0.61), "wood", BINDING)
+	_window_tile(p + Vector3(side * 0.090, 0.01, 0), Vector3(0.028, 0.52, 0.48), "", Color("#615548"))
+	_window_tile(p + Vector3(side * 0.107, 0.01, 0), Vector3(0.047, 0.54, 0.06), "wood", BINDING)
+	_window_tile(p + Vector3(side * 0.107, 0.01, 0), Vector3(0.047, 0.052, 0.50), "wood", BINDING)
+	_window_tile(p + Vector3(side * 0.12, -0.33, 0), Vector3(0.19, 0.11, 0.74), "wood", tint)
 
 
 func _stained_window(p: Vector3) -> void:
-	_tile(p, Vector3(0.67, 1.20, 0.14), "stone", STONE_COLOR.darkened(0.32))
+	_window_tile(p, Vector3(0.67, 1.20, 0.14), "stone", STONE_COLOR.darkened(0.32))
 	for x in [-1, 0, 1]:
 		for y in 5:
 			var blue := Color("#6faaa9").lerp(Color("#dbb270"), float(posmod(x + y, 4)) * 0.24)
-			_tile(p + Vector3(x * 0.17, -0.38 + y * 0.19, 0.085), Vector3(0.15, 0.17, 0.035), "", blue)
+			_window_tile(p + Vector3(x * 0.17, -0.38 + y * 0.19, 0.085), Vector3(0.15, 0.17, 0.035), "", blue)
 
 
 func _flower_box(p: Vector3, variant: int) -> void:
-	_tile(p, Vector3(0.83, 0.19, 0.32), "wood", WOOD_COLOR)
+	RoyalProps.place(self, "WindowTrough", p).set_meta("settlement_batch", true)
+	for index in 3:
+		_place_plant(p + Vector3((index - 1) * 0.242, 0.141, 0.038 if index == 1 else -0.008),
+			posmod(variant + (1 if index == 1 else 0), 3), 0.68 + 0.08 * (index % 2), 1.25 * index)
+
+
+func _courtyard_planter(p: Vector3, variant: int, width := 1.0) -> void:
+	RoyalProps.place(self, "CourtyardPlanter", p, Vector3(width, 1.0, 1.0))
 	for index in 5:
-		var at := p + Vector3(-0.30 + index * 0.15, 0.12, 0.02)
-		_crop(at, variant)
-		var bloom := SphereMesh.new()
-		bloom.radius = 0.075
-		bloom.height = 0.10
-		bloom.radial_segments = 7
-		bloom.rings = 3
-		_mesh(bloom, at + Vector3(0, 0.20, 0.026), "", Color("#cf734c") if index % 2 == 0 else Color("#f5c692"))
+		var angle := index * TAU / 5.0
+		var offset := Vector3(cos(angle) * width, 0, sin(angle)) * 0.260
+		_place_plant(p + offset + Vector3.UP * 0.783, posmod(variant + index % 2, 3), 0.84 + 0.08 * (index % 3), angle)
+
+
+func _place_plant(p: Vector3, variety: int, size: float, yaw: float) -> void:
+	var node := MeshInstance3D.new()
+	node.mesh = Flowers.get_mesh(variety)
+	node.set_meta("settlement_batch", true)
+	node.position = p
+	node.rotation.y = yaw
+	node.scale = Vector3.ONE * size
+	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(node)
 
 
 func _chimney(p: Vector3, height: float) -> void:
@@ -257,7 +274,9 @@ func _veranda(front: Vector3, width: float, depth: float, height: float, tint: C
 		_solid(sill + Vector3(side * (width * 0.5 - 0.21), height * 0.5, depth * 0.39), Vector3(0.18, height, 0.18), "wood", BINDING)
 	var canopy := _tile(sill + Vector3(0, height + 0.04, -0.04), Vector3(width + 0.39, 0.15, depth + 0.37), "roof", tint)
 	canopy.rotation.x = 0.16
-	_tile(sill + Vector3(0, height - 0.14, depth * 0.48), Vector3(width + 0.24, 0.15, 0.16), "wood", BINDING)
+	_add_camera_box(canopy.transform * canopy.mesh.get_aabb())
+	var lintel := _tile(sill + Vector3(0, height - 0.14, depth * 0.48), Vector3(width + 0.24, 0.15, 0.16), "wood", BINDING)
+	_add_camera_box(lintel.transform * lintel.mesh.get_aabb())
 
 
 func _hip_roof(p: Vector3, half: Vector2, eave: float, rise: float, tint: Color, horizontal: bool) -> void:
@@ -327,271 +346,88 @@ func _fence_section(at: Vector2, end: Vector2) -> void:
 	footprints.append(Rect2(at.min(end) - Vector2.ONE * 0.10, (end - at).abs() + Vector2.ONE * 0.20))
 
 
+func _vegetable_row(start: Vector2, row: int) -> void:
+	var shape := SurfaceTool.new()
+	shape.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var offsets := [-0.267, -0.17, 0.0, 0.17, 0.267]
+	var height := [-0.053, 0.026, 0.083, 0.026, -0.053]
+	var previous := PackedVector3Array()
+	for sample in 20:
+		var x := lerpf(-0.31, 3.43, sample / 19.0)
+		var cap := smoothstep(-0.31, 0.0, x) * (1.0 - smoothstep(3.12, 3.43, x))
+		var ring := PackedVector3Array()
+		for edge in offsets.size():
+			var drift := sin(sample * 2.2 + edge * 1.18 + row) * 0.011
+			var p := _ground(start + Vector2(x, offsets[edge] * (0.55 + 0.45 * cap) + drift))
+			p.y += lerpf(-0.045, height[edge] + drift, cap)
+			ring.append(p)
+		if sample > 0:
+			for edge in offsets.size() - 1:
+				for vertex in [previous[edge], ring[edge], ring[edge + 1], previous[edge], ring[edge + 1], previous[edge + 1]]:
+					shape.add_vertex(vertex)
+		previous = ring
+	shape.generate_normals()
+	_mesh(shape.commit(), Vector3.ZERO, "soil", Color("#997150"))
+	for column in 7:
+		var p := _ground(start + Vector2(column * 0.52, sin(column * 2.46 + row) * 0.048))
+		_crop(p + Vector3.UP * 0.068, row)
+
+
 func _crop(at: Vector3, variant: int) -> void:
-	var dye: Color = [Color("#809755"), Color("#557842"), Color("#ad9752")][variant]
-	for leaf in [-1, 0, 1]:
-		var shape := _tile(at + Vector3(leaf * 0.055, 0.08, 0), Vector3(0.05, 0.19, 0.10), "", dye.lightened(0.05 * leaf))
-		shape.rotation.z = leaf * -0.40
+	_place_plant(at, 3 + variant, 0.91 + 0.14 * sin(at.x * 4.43 + at.z * 3.16), at.x * 0.81 + at.z)
 
 
 func _masonry_well(at: Vector2) -> void:
 	var p := _ground(at)
-	for index in 12:
-		var yaw := float(index) / 12.0 * TAU
-		var ring := Vector3(cos(yaw), 0, sin(yaw)) * 0.82
-		var piece := _tile(p + ring + Vector3.UP * 0.32, Vector3(0.34, 0.64, 0.48), "stone", STONE_COLOR)
-		piece.rotation.y = -yaw
-	_tile(p + Vector3.UP * 0.06, Vector3(1.22, 0.11, 1.18), "", Color("#3b534a"))
-	for side in [-1.0, 1.0]:
-		_tile(p + Vector3(side * 0.78, 0.89, 0), Vector3(0.16, 1.78, 0.18), "wood", WOOD_COLOR)
-	_tile(p + Vector3.UP * 1.76, Vector3(1.97, 0.14, 0.18), "wood", WOOD_COLOR)
+	RoyalProps.place(self, "VillageWell", p)
 	footprints.append(Rect2(at - Vector2.ONE * 1.04, Vector2.ONE * 2.08))
-
-
-func build_room(id: String) -> void:
-	room_id = id
-	var church := room_id in ["church", "royal_fusion", "royal_archive", "royal_keep", "royal_hall_w", "royal_hall_e", "upper_keep"]
-	_tile(Vector3(0, -0.14, 0), Vector3(7.58, 0.28, 7.78), "stone" if church else "wood", STONE_COLOR if church else WOOD_COLOR.lightened(0.32))
-	_tile(Vector3(0, 1.22, -3.8), Vector3(7.58, 2.45, 0.16), "plaster", PLASTER_COLOR)
-	_tile(Vector3(0, 0.10, -3.67), Vector3(7.3, 0.20, 0.08), "wood", BINDING)
-	_tile(Vector3(0, 2.36, -3.63), Vector3(7.6, 0.17, 0.18), "wood", BINDING)
-	for side in [-1.0, 1.0]:
-		var lateral: float = side * 3.67
-		_tile(Vector3(lateral, 1.04, -0.45), Vector3(0.18, 2.09, 6.56), "plaster", PLASTER_COLOR)
-		_tile(Vector3(lateral, 0.13, 0.04), Vector3(0.26, 0.27, 7.35), "wood", BINDING)
-		footprints.append(Rect2(Vector2(0.57 if side > 0.0 else -3.7, 3.44), Vector2(3.13, 0.40)))
-		_tile(Vector3(side * 2.14, 0.36, 3.75), Vector3(3.13, 0.72, 0.19), "plaster", PLASTER_COLOR)
-		_tile(Vector3(side * 0.59, 0.37, 3.77), Vector3(0.16, 0.74, 0.29), "wood", BINDING)
-		for x in [side * 1.93, side * 3.53]:
-			_tile(Vector3(x, 1.16, -3.62), Vector3(0.19, 2.31, 0.22), "wood", WOOD_COLOR)
-		_room_lamp(Vector3(side * 2.75, 1.55, -3.42))
-		_window(Vector3(side * 1.07, 1.62, -3.64), Color("#b6d9cd") if church else Color("#e7c181"))
-	for z in [-3.36, -2.76]:
-		_tile(Vector3(0, 2.29, z), Vector3(7.32, 0.19, 0.19), "wood", BINDING)
-	_tile(Vector3(0, 0.017, 3.49), Vector3(1.28, 0.033, 0.48), "stone", STONE_COLOR)
-	match room_id:
-		"church":
-			_rug(Vector2.ZERO, Vector2(1.38, 5.9), Color("#8f4f54"))
-			_solid(Vector3(0, 0.42, -2.58), Vector3(2.21, 0.84, 0.83), "stone", STONE_COLOR)
-			_tile(Vector3(0, 0.87, -2.58), Vector3(2.32, 0.12, 0.92), "stone", Color("#fff1d5"))
-			for side in [-1.0, 1.0]:
-				for row in [-0.44, 0.66, 1.75]:
-					_bench(Vector3(side * 2.02, 0, row), 1.74)
-				_room_lamp(Vector3(side * 0.83, 0.96, -2.58))
-			_tile(Vector3(0, 1.74, -3.63), Vector3(0.14, 1.07, 0.12), "", Color("#bc9056"))
-			_tile(Vector3(0, 1.94, -3.60), Vector3(0.59, 0.12, 0.13), "", Color("#bc9056"))
-		"inn", "royal_inn":
-			_rug(Vector2(0, 0.38), Vector2(1.60, 4.46), Color("#a36757"))
-			_solid(Vector3(1.12, 0.44, -1.54), Vector3(2.30, 0.88, 0.52), "wood", WOOD_COLOR)
-			_tile(Vector3(1.12, 0.91, -1.54), Vector3(2.43, 0.13, 0.66), "wood", BINDING)
-			_desk_book(Vector3(1.39, 1.0, -1.54), Color("#8b573a"))
-			_bed(Vector2(-2.68, -2.58), Color("#9b5f59"))
-			_bed(Vector2(-2.68, -0.68), Color("#8a6866"))
-			_bed(Vector2(2.66, -2.64), Color("#9b5f59"))
-			_shelf(-0.63, -3.21)
-			_table(Vector3(2.14, 0, 1.17), Vector2(1.07, 0.72))
-			_room_lamp(Vector3(1.95, 1.0, -1.53))
-		"keeper":
-			_rug(Vector2(0, 0.7), Vector2(2.05, 2.63), Color("#537663"))
-			_solid(Vector3(0.65, 0.48, -2.03), Vector3(3.30, 0.96, 0.55), "wood", WOOD_COLOR)
-			_tile(Vector3(0.65, 0.99, -2.03), Vector3(3.46, 0.12, 0.75), "wood", BINDING)
-			_desk_book(Vector3(0.90, 1.06, -1.98), Color("#58716e"))
-			_shelf(-2.65, -3.18)
-			_crate(Vector3(-2.88, 0.0, 0.40), 0.68)
-			_crate(Vector3(-2.73, 0.0, -0.31), 0.77)
-		"elder":
-			_rug(Vector2(0, 0.22), Vector2(3.63, 3.71), Color("#795359"))
-			_table(Vector3(0, 0, -1.94), Vector2(2.13, 0.87))
-			_bench(Vector3(0, 0, -2.67), 1.38)
-			_desk_book(Vector3(0.36, 0.77, -1.95), Color("#864947"))
-			_desk_book(Vector3(-0.43, 0.77, -2.06), Color("#62684c"))
-			_shelf(-2.65, -3.18)
-			_shelf(2.6, -3.18)
-		"weaver":
-			_rug(Vector2(0.25, 0.68), Vector2(2.32, 3.15), Color("#75638b"))
-			_table(Vector3(-1.58, 0, -1.88), Vector2(1.86, 1.0))
-			for i in 7:
-				var color := Color("#a8575c").lerp(Color("#eacb85"), float(i) / 10.0)
-				_tile(Vector3(-2.12 + 0.17 * i, 0.80, -1.94), Vector3(0.13, 0.13, 0.55), "cloth", color)
-			_bed(Vector2(2.70, -2.55), Color("#84749e"))
-			_shelf(0.2, -3.2)
-		"farmer":
-			_rug(Vector2(0.60, 0.76), Vector2(1.6, 2.7), Color("#987247"))
-			_table(Vector3(0.72, 0, -0.94), Vector2(1.66, 0.85))
-			_bed(Vector2(-2.62, -2.57), Color("#8a7852"))
-			_crate(Vector3(2.61, 0, -2.98), 0.82)
-			_crate(Vector3(2.61, 0, -2.05), 0.72)
-			var basket := CylinderMesh.new()
-			basket.height = 0.23
-			basket.top_radius = 0.28
-			basket.bottom_radius = 0.23
-			basket.radial_segments = 12
-			_mesh(basket, Vector3(0.72, 0.86, -0.94), "wood", WOOD_COLOR)
-			for index in 3:
-				var sphere := SphereMesh.new()
-				sphere.radius = 0.094
-				sphere.height = 0.188
-				_mesh(sphere, Vector3(0.57 + index * 0.143, 0.98, -0.94), "", Color("#dc864e"))
-		"royal_shop","royal_tavern":
-			var tavern := room_id == "royal_tavern"
-			var tint := Color("#83534b") if tavern else Color("#55725d")
-			_rug(Vector2(0,0.67),Vector2(2.36,4.35),tint)
-			_solid(Vector3(0.52,0.43,-1.76),Vector3(3.28,0.88,0.62),"wood",WOOD_COLOR)
-			_tile(Vector3(0.52,0.89,-1.76),Vector3(3.41,0.12,0.72),"wood",BINDING)
-			for x in [-2.44,1.98]:
-				_shelf(x,-3.13)
-			_desk_book(Vector3(0.46,0.97,-1.76),tint)
-			if tavern:
-				_table(Vector3(-2.21,0,1.18),Vector2(1.55,1.00))
-				_table(Vector3(2.30,0,1.18),Vector2(1.30,0.87))
-				_bench(Vector3(-2.21,0,2.01),1.50)
-			else:
-				_crate(Vector3(-2.53,0,0.62),0.83)
-				_crate(Vector3(2.57,0,0.69),0.65)
-			for i in 5:
-				var bottle := CylinderMesh.new()
-				bottle.radial_segments=8
-				bottle.top_radius=0.11
-				bottle.bottom_radius=0.14
-				bottle.height=0.25
-				_mesh(bottle,Vector3(-0.58+i*0.49,1.095,-1.91),"",tint.lightened(i*0.07))
-		"royal_fusion":
-			_rug(Vector2(0,0.47),Vector2(1.91,4.45),Color("#4e696c"))
-			_solid(Vector3(0,0.48,-2.57),Vector3(2.44,0.94,1.15),"stone",STONE_COLOR)
-			_tile(Vector3(0,0.98,-2.57),Vector3(2.61,0.15,1.23),"stone",Color("#d2c4a6"))
-			var relic := PrismMesh.new()
-			relic.size=Vector3(0.57,0.91,0.57)
-			var jewel := _mesh(relic,Vector3(0,1.48,-2.57),"",Color("#61af9d"))
-			jewel.rotation.y=0.42
-			for side in [-1.0,1.0]:
-				_room_lamp(Vector3(side*0.87,1.10,-2.57))
-				_stained_window(Vector3(side*1.91,1.54,-3.60))
-		"royal_archive":
-			_rug(Vector2(0,0.53),Vector2(1.75,4.65),Color("#6c535d"))
-			for x in [-2.47,0.0,2.47]:
-				_shelf(x,-3.20)
-			_table(Vector3(-0.93,0,-1.49),Vector2(1.89,0.81))
-			_desk_book(Vector3(-1.20,0.76,-1.48),Color("#586e7d"))
-			_desk_book(Vector3(-0.53,0.76,-1.53),Color("#98594c"))
-			_bench(Vector3(2.20,0,-0.19),1.45)
-			_bench(Vector3(2.31,0,1.45),1.50)
-	_interior_details()
-	_inward_front()
-
-
-
-func _rug(at: Vector2, size: Vector2, tint: Color) -> void:
-	_tile(Vector3(at.x, 0.013, at.y), Vector3(size.x, 0.025, size.y), "cloth", tint)
-	for side in [-1.0, 1.0]:
-		_tile(Vector3(at.x + side * (size.x * 0.5 - 0.10), 0.029, at.y), Vector3(0.058, 0.005, size.y - 0.17), "", Color("#dfb879"))
-		_tile(Vector3(at.x, 0.029, at.y + side * (size.y * 0.5 - 0.10)), Vector3(size.x - 0.17, 0.005, 0.058), "", Color("#dfb879"))
-	for x in range(-1, 2):
-		var weave := _tile(Vector3(at.x + x * size.x * 0.23, 0.034, at.y), Vector3(0.23, 0.005, 0.23), "", tint.lightened(0.25))
-		weave.rotation.y = PI * 0.25
+	_add_camera_box(AABB(p + Vector3(-1.02, 0, -1.02), Vector3(2.04, 0.75, 2.04)))
+	for x in [-0.85, 0.85]:
+		_add_camera_box(AABB(p + Vector3(x - 0.10, 0.75, -0.19), Vector3(0.20, 1.3, 0.24)))
 
 
 func _bench(p: Vector3, width: float) -> void:
-	var marks := [get_child_count(), footprints.size()]
-	_bench_full(p, width)
-	_shrink(marks, p, 0.76)
-
-
-func _bench_full(p: Vector3, width: float) -> void:
-	_solid(p + Vector3.UP * 0.31, Vector3(width, 0.12, 0.44), "wood", WOOD_COLOR)
-	for side in [-1.0, 1.0]:
-		_tile(p + Vector3(side * (width * 0.5 - 0.13), 0.17, 0.02), Vector3(0.14, 0.34, 0.32), "wood", BINDING)
-	_tile(p + Vector3(0, 0.57, 0.18), Vector3(width, 0.23, 0.09), "wood", WOOD_COLOR)
-
-
-func _table(p: Vector3, size: Vector2) -> void:
-	var marks := [get_child_count(), footprints.size()]
-	_table_full(p, size)
-	_shrink(marks, p, 0.76)
-
-
-func _table_full(p: Vector3, size: Vector2) -> void:
-	_solid(p + Vector3.UP * 0.71, Vector3(size.x, 0.14, size.y), "wood", WOOD_COLOR)
-	for x in [-1.0, 1.0]:
-		for z in [-1.0, 1.0]:
-			_tile(p + Vector3(x * (size.x * 0.5 - 0.09), 0.31, z * (size.y * 0.5 - 0.08)), Vector3(0.12, 0.64, 0.13), "wood", BINDING)
-
-
-func _desk_book(p: Vector3, cover: Color) -> void:
-	var book := _tile(p, Vector3(0.34, 0.07, 0.25), "cloth", cover)
-	book.rotation.y = -0.22
-	_tile(p + Vector3(0, 0.016, 0.12), Vector3(0.29, 0.035, 0.04), "", PLASTER_COLOR)
-
-
-func _shelf(x: float, z: float) -> void:
-	var marks := [get_child_count(), footprints.size()]
-	_shelf_full(x, z)
-	_shrink(marks, Vector3(x, 0, z), 0.76)
-
-
-func _shelf_full(x: float, z: float) -> void:
-	var p := Vector3(x, 0, z)
-	_solid(p + Vector3.UP * 0.82, Vector3(1.06, 1.64, 0.45), "wood", BINDING)
-	for row in 3:
-		_tile(p + Vector3(0, 0.39 + row * 0.45, 0.24), Vector3(1.14, 0.085, 0.21), "wood", WOOD_COLOR)
-		for column in range(1, 6):
-			var color := Color("#71536e").lerp(Color("#d4a066"), float((row * 3 + column) % 6) / 5.0)
-			_tile(p + Vector3(-0.49 + column * 0.15, 0.57 + row * 0.45, 0.27), Vector3(0.13, 0.27 + float(column % 3) * 0.036, 0.15), "cloth", color)
-
-
-func _bed(at: Vector2, tint: Color) -> void:
-	var marks := [get_child_count(), footprints.size()]
-	_bed_full(at, tint)
-	_shrink(marks, Vector3(at.x, 0, at.y), 0.76)
-
-
-func _bed_full(at: Vector2, tint: Color) -> void:
-	var p := Vector3(at.x, 0, at.y)
-	_solid(p + Vector3.UP * 0.27, Vector3(1.03, 0.54, 1.61), "wood", WOOD_COLOR)
-	_tile(p + Vector3.UP * 0.55, Vector3(1.03, 0.17, 1.62), "cloth", tint)
-	_tile(p + Vector3(0, 0.67, -0.51), Vector3(0.67, 0.13, 0.39), "cloth", PLASTER_COLOR)
-	_tile(p + Vector3(0, 0.54, -0.81), Vector3(1.10, 0.9, 0.13), "wood", BINDING)
-
-
-func _crate(p: Vector3, size: float) -> void:
-	_solid(p + Vector3.UP * size * 0.5, Vector3.ONE * size, "wood", WOOD_COLOR)
-	for side in [-1.0, 1.0]:
-		_tile(p + Vector3(side * (size * 0.5 - 0.068), size * 0.50, size * 0.5 + 0.015), Vector3(0.10, size * 0.9, 0.069), "wood", BINDING)
+	RoyalProps.place(self, "GardenBench", p, Vector3(width / 1.6, 1.0, 1.0))
+	footprints.append(Rect2(Vector2(p.x - width * 0.5, p.z - 0.23), Vector2(width, 0.50)))
+	_add_camera_box(AABB(p - Vector3(width * 0.5, 0, 0.23), Vector3(width, 0.82, 0.50)))
 
 
 func _window(p: Vector3, color: Color) -> void:
-	_tile(p + Vector3(0, -0.50, 0.08), Vector3(0.88, 0.10, 0.24), "stone", STONE_COLOR)
-	_tile(p + Vector3(0, 0.51, 0.05), Vector3(0.86, 0.13, 0.16), "wood", WOOD_COLOR)
+	_window_tile(p + Vector3(0, -0.50, 0.08), Vector3(0.88, 0.10, 0.24), "stone", STONE_COLOR)
+	_window_tile(p + Vector3(0, 0.51, 0.05), Vector3(0.86, 0.13, 0.16), "wood", WOOD_COLOR)
 	for side in [-1.0, 1.0]:
-		_tile(p + Vector3(side * 0.47, 0, 0.04), Vector3(0.22, 0.84, 0.07), "wood", Color("#5f8a72"))
+		_window_tile(p + Vector3(side * 0.47, 0, 0.04), Vector3(0.22, 0.84, 0.07), "wood", Color("#5f8a72"))
 		for y in [-0.24, 0.24]:
-			_tile(p + Vector3(side * 0.47, y, 0.085), Vector3(0.23, 0.07, 0.03), "wood", BINDING)
-	_tile(p, Vector3(0.70, 0.88, 0.12), "wood", BINDING)
-	_tile(p + Vector3(0, 0, 0.075), Vector3(0.56, 0.71, 0.032), "", color)
-	_tile(p + Vector3(0, 0.035, 0.105), Vector3(0.53, 0.046, 0.033), "wood", BINDING)
-	_tile(p + Vector3(0, 0, 0.105), Vector3(0.045, 0.70, 0.032), "wood", BINDING)
+			_window_tile(p + Vector3(side * 0.47, y, 0.085), Vector3(0.23, 0.07, 0.03), "wood", BINDING)
+	_window_tile(p, Vector3(0.70, 0.88, 0.12), "wood", BINDING)
+	_window_tile(p + Vector3(0, 0, 0.075), Vector3(0.56, 0.71, 0.032), "", color)
+	_window_tile(p + Vector3(0, 0.035, 0.105), Vector3(0.53, 0.046, 0.033), "wood", BINDING)
+	_window_tile(p + Vector3(0, 0, 0.105), Vector3(0.045, 0.70, 0.032), "wood", BINDING)
 
 
 func _door_lamp(p: Vector3) -> void:
-	_tile(p, Vector3(0.13, 0.20, 0.15), "", Color("#efbf6b"))
-	for side in [-1.0, 1.0]:
-		_tile(p + Vector3(0, side * 0.11, 0), Vector3(0.21, 0.052, 0.22), "wood", BINDING)
+	RoyalProps.place(self, "GateLantern", p + Vector3.UP * 0.19, Vector3.ONE * 0.69)
 
 
-func _room_lamp(p: Vector3) -> void:
-	_door_lamp(p)
-	var light := OmniLight3D.new()
-	light.position = p + Vector3(0, 0.12, 0.28)
-	light.light_color = Color("#ffc88a")
-	light.light_energy = 0.68
-	light.omni_range = 5.6
-	add_child(light)
+func _crate(p: Vector3, size: float) -> void:
+	RoyalProps.place(self, "CargoCrate", p, Vector3.ONE * size)
+	footprints.append(Rect2(Vector2(p.x, p.z) - Vector2.ONE * size * 0.52, Vector2.ONE * size * 1.04))
+	_add_camera_box(AABB(p - Vector3(size * 0.52, 0, size * 0.52), Vector3(size * 1.04, size, size * 1.04)))
 
 
 func _solid(at: Vector3, dimensions: Vector3, style: String, tint: Color) -> void:
 	_tile(at, dimensions, style, tint)
 	var plane_size := Vector2(dimensions.x, dimensions.z)
 	footprints.append(Rect2(Vector2(at.x, at.z) - plane_size * 0.5, plane_size))
-	camera_boxes.append(AABB(at - dimensions * 0.5, dimensions))
+	_add_camera_box(AABB(at - dimensions * 0.5, dimensions))
+
+
+func _add_camera_box(bounds: AABB) -> void:
+	camera_boxes.append(bounds)
+
+
+func _window_tile(at: Vector3, dimensions: Vector3, style: String, tint: Color) -> void:
+	_tile(at, dimensions, style, tint).set_meta(WINDOW_PART, true)
 
 
 func _tile(at: Vector3, dimensions: Vector3, style: String, tint: Color) -> MeshInstance3D:
@@ -636,45 +472,32 @@ func _timber_frame(p: Vector3, half: Vector2, height: float) -> void:
 func _greenery() -> void:
 	var random := RandomNumberGenerator.new()
 	random.seed = 8
+	var plants := VillagePlants.new()
 	for id: String in Town.BUILDINGS:
 		var lot: Dictionary = Town.BUILDINGS[id]
 		var half: Vector2 = lot["size"] * 0.5
-		for index in 26:
+		var groups := [[], [], [], []]
+		for index in 18:
 			var side := -1.0 if index % 2 == 0 else 1.0
-			var offset := Vector2(side * random.randf_range(1.0, half.x + 0.3), half.y + random.randf_range(0.15, 0.55))
+			var offset := Vector2(side * random.randf_range(1.02, half.x + 0.30), half.y + random.randf_range(0.25, 0.65))
 			if index % 3 == 0:
-				offset = Vector2(side * (half.x + random.randf_range(0.2, 0.55)), random.randf_range(-half.y, half.y))
-			_flower_clump(_ground(lot["at"] + offset), random)
-
-
-func _flower_clump(at: Vector3, random: RandomNumberGenerator) -> void:
-	var petals: Color = [Color("#fff3cf"), Color("#f2b63c"), Color("#e8706a"), Color("#a98ad8")][random.randi() % 4]
-	for index in 4:
-		var bush := SphereMesh.new()
-		bush.radius = random.randf_range(0.11, 0.19)
-		bush.height = bush.radius * 1.5
-		bush.radial_segments = 8
-		bush.rings = 4
-		var spot := at + Vector3(random.randf_range(-0.2, 0.2), 0.07, random.randf_range(-0.2, 0.2))
-		_mesh(bush, spot, "", Color("#4f8a32").lightened(random.randf() * 0.15))
-		var bloom := _tile(spot + Vector3(0, bush.radius * 0.78, 0), Vector3(0.09, 0.05, 0.09), "", petals)
-		bloom.rotation.y = random.randf() * TAU
-
-
-func _barrel(at: Vector3) -> void:
-	var body := CylinderMesh.new()
-	body.top_radius = 0.27
-	body.bottom_radius = 0.27
-	body.height = 0.72
-	body.radial_segments = 12
-	_mesh(body, at + Vector3.UP * 0.36, "wood", WOOD_COLOR.lightened(0.2))
-	for y in [0.16, 0.56]:
-		var band := CylinderMesh.new()
-		band.top_radius = 0.29
-		band.bottom_radius = 0.29
-		band.height = 0.07
-		band.radial_segments = 12
-		_mesh(band, at + Vector3.UP * y, "", BINDING)
+				offset = Vector2(side * (half.x + random.randf_range(0.30, 0.59)), random.randf_range(-half.y, half.y))
+			var p := _ground(lot["at"] + offset) - Vector3.UP * 0.022
+			var yaw := random.randf() * TAU
+			var size := random.randf_range(0.65, 1.13)
+			var group := 3 if index % 5 == 0 else posmod(index + id.length(), 3)
+			groups[group].append(Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3.ONE * size), p))
+		for variety in groups.size():
+			var batch := MultiMesh.new()
+			batch.transform_format = MultiMesh.TRANSFORM_3D
+			batch.mesh = plants.ground("shrub") if variety == 3 else plants.ground("flower", variety)
+			batch.instance_count = groups[variety].size()
+			for index in batch.instance_count:
+				batch.set_instance_transform(index, groups[variety][index])
+			var node := MultiMeshInstance3D.new()
+			node.multimesh = batch
+			node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			add_child(node)
 
 
 func _architecture(p: Vector3, half: Vector2, height: float, id: String, roof: Color) -> void:
@@ -702,130 +525,6 @@ func _dormer(at: Vector3, roof: Color) -> void:
 		slope.rotation.z = -side * 0.66
 
 
-func _cylinder(at: Vector3, top: float, bottom: float, high: float, style: String, tint: Color) -> MeshInstance3D:
-	var shape := CylinderMesh.new()
-	shape.top_radius = top
-	shape.bottom_radius = bottom
-	shape.height = high
-	shape.radial_segments = 16
-	return _mesh(shape, at, style, tint)
-
-
-func _pot(at: Vector3) -> void:
-	var belly := SphereMesh.new()
-	belly.radius = 0.24
-	belly.height = 0.44
-	_mesh(belly, at + Vector3.UP * 0.22, "plaster", Color("#b9653c"))
-	_cylinder(at + Vector3.UP * 0.47, 0.15, 0.11, 0.12, "plaster", Color("#b9653c"))
-	_cylinder(at + Vector3.UP * 0.54, 0.17, 0.17, 0.04, "", Color("#7d3f25"))
-	footprints.append(Rect2(Vector2(at.x, at.z) - Vector2.ONE * 0.22, Vector2.ONE * 0.44))
-
-
-func _room_barrel(at: Vector3) -> void:
-	_cylinder(at + Vector3.UP * 0.20, 0.31, 0.25, 0.40, "wood", WOOD_COLOR.lightened(0.2))
-	_cylinder(at + Vector3.UP * 0.60, 0.25, 0.31, 0.40, "wood", WOOD_COLOR.lightened(0.2))
-	for y in [0.08, 0.40, 0.73]:
-		_cylinder(at + Vector3.UP * y, 0.31 if y == 0.40 else 0.28, 0.31 if y == 0.40 else 0.28, 0.06, "", Color("#4a4038"))
-	footprints.append(Rect2(Vector2(at.x, at.z) - Vector2.ONE * 0.31, Vector2.ONE * 0.62))
-
-
-func _fireplace(at: Vector3) -> void:
-	# Stands against the east wall, opening toward the room.
-	for z in [-0.55, 0.55]:
-		_tile(at + Vector3(0, 0.55, z), Vector3(0.42, 1.10, 0.28), "stone", STONE_COLOR)
-	_tile(at + Vector3(-0.05, 1.18, 0), Vector3(0.55, 0.18, 1.55), "wood", BINDING)
-	_tile(at + Vector3(0.08, 1.75, 0), Vector3(0.30, 0.98, 1.02), "stone", STONE_COLOR.darkened(0.08))
-	_tile(at + Vector3(0.17, 0.55, 0), Vector3(0.05, 0.98, 0.84), "", Color("#271a16"))
-	for i in 5:
-		var flame := _cylinder(at + Vector3(-0.02, 0.27 + 0.04 * (i % 2), -0.26 + i * 0.13), 0.0, 0.09, 0.34, "", Color("#ffb13b"))
-		var glow := StandardMaterial3D.new()
-		glow.albedo_color = Color("#ffb13b")
-		glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		flame.material_override = glow
-	var light := OmniLight3D.new()
-	light.position = at + Vector3(-0.45, 0.55, 0)
-	light.light_color = Color("#ff9d4d")
-	light.light_energy = 0.9
-	light.omni_range = 4.0
-	add_child(light)
-	footprints.append(Rect2(Vector2(at.x - 0.3, at.z - 0.78), Vector2(0.55, 1.56)))
-
-
-func _interior_details() -> void:
-	var lot: Dictionary = Town.City.data(room_id)
-	var style: String = lot.get("style", "")
-	# Plank seams or flagstones, skirting and ceiling posts.
-	var stony := style in ["palace", "grandhall", "wing", "shrine", "archive"] or room_id == "church"
-	for i in range(-6, 7):
-		_tile(Vector3(i * 0.58, 0.003, 0), Vector3(0.018, 0.004, 7.5), "", Color("#6a4a34") if not stony else Color("#9d8b6c"))
-	if stony:
-		for i in range(-6, 7):
-			_tile(Vector3(0, 0.004, i * 0.58), Vector3(7.4, 0.004, 0.018), "", Color("#9d8b6c"))
-	for side in [-1.0, 1.0]:
-		for z in [-2.1, -0.3, 1.5]:
-			_tile(Vector3(side * 3.55, 1.05, z), Vector3(0.14, 2.10, 0.18), "wood", BINDING)
-	if style in ["house", "rowhouse"]:
-		_furnish_home(absi(hash(room_id)))
-	elif style == "wing":
-		_furnish_hall()
-	elif style == "palace":
-		_furnish_throne()
-	elif style == "grandhall":
-		_columns(Color("#9a3440"))
-	if style not in ["palace", "grandhall", "wing", "shrine"] and room_id != "church":
-		_fireplace(Vector3(3.36, 0, -0.75))
-
-
-func _furnish_home(variant: int) -> void:
-	var tint: Color = [Color("#9b5f59"), Color("#56759a"), Color("#6f8a54"), Color("#86698f")][variant % 4]
-	var flip := -1.0 if variant % 2 == 0 else 1.0
-	_rug(Vector2(0, 0.55), Vector2(2.1 + 0.3 * (variant % 3), 2.9), tint.darkened(0.15))
-	_bed(Vector2(-2.68, -2.58), tint)
-	if variant % 3 == 0:
-		_bed(Vector2(-2.68, -0.72), tint)
-	else:
-		_shelf(-2.75, -0.55)
-	_shelf(2.55, -3.18)
-	_table(Vector3(flip * 1.25, 0, -0.45), Vector2(1.35, 0.85))
-	_bench(Vector3(flip * 1.25, 0, 0.35), 1.15)
-	_cylinder(Vector3(flip * 1.25, 0.86, -0.45), 0.09, 0.12, 0.17, "plaster", Color("#d9d0b4"))
-	_cylinder(Vector3(flip * 1.6, 0.81, -0.4), 0.14, 0.11, 0.08, "wood", WOOD_COLOR)
-
-
-func _columns(cloth: Color) -> void:
-	_rug(Vector2(0, 0.35), Vector2(1.5, 6.2), cloth)
-	for side in [-1.0, 1.0]:
-		for z in [-1.6, 0.9]:
-			var base := Vector3(side * 2.15, 0, z)
-			_cylinder(base + Vector3.UP * 1.15, 0.20, 0.23, 2.30, "stone", STONE_COLOR.lightened(0.15))
-			for y in [0.10, 2.28]:
-				_tile(base + Vector3.UP * y, Vector3(0.62, 0.20, 0.62), "stone", STONE_COLOR)
-			footprints.append(Rect2(Vector2(base.x, base.z) - Vector2.ONE * 0.31, Vector2.ONE * 0.62))
-		_tile(Vector3(side * 1.95, 1.55, -3.55), Vector3(0.70, 1.45, 0.05), "cloth", cloth)
-		_tile(Vector3(side * 1.95, 1.70, -3.51), Vector3(0.30, 0.30, 0.03), "", Color("#e0b85a"))
-
-
-func _furnish_hall() -> void:
-	_columns(Color("#3f5f8c"))
-	_table(Vector3(0, 0, -2.3), Vector2(1.9, 0.9))
-	_desk_book(Vector3(0.3, 0.82, -2.3), Color("#864947"))
-	for side in [-1.0, 1.0]:
-		_shelf(side * 2.9, -3.18)
-		_room_lamp(Vector3(side * 3.35, 1.5, 0.0))
-
-
-func _furnish_throne() -> void:
-	_columns(Color("#9a3440"))
-	var gold := Color("#e0b85a")
-	_tile(Vector3(0, 0.07, -2.85), Vector3(2.5, 0.14, 1.5), "stone", STONE_COLOR)
-	_solid(Vector3(0, 0.52, -2.95), Vector3(0.82, 0.76, 0.70), "cloth", Color("#9a3440"))
-	_tile(Vector3(0, 1.40, -3.28), Vector3(0.95, 1.45, 0.14), "", gold)
-	_tile(Vector3(0, 1.35, -3.19), Vector3(0.66, 1.05, 0.04), "cloth", Color("#9a3440"))
-	for side in [-1.0, 1.0]:
-		_tile(Vector3(side * 0.48, 0.98, -2.9), Vector3(0.16, 0.14, 0.70), "", gold)
-		_room_lamp(Vector3(side * 1.25, 1.15, -3.2))
-
-
 # One landmark feature per building so each reads differently.
 func _character(p: Vector3, half: Vector2, height: float, id: String) -> void:
 	var front := p + Vector3(0, 0, half.y)
@@ -840,39 +539,45 @@ func _character(p: Vector3, half: Vector2, height: float, id: String) -> void:
 				_tile(front + Vector3(side * 1.05, 1.15, 0.55), Vector3(0.22, 2.30, 0.22), "stone", STONE_COLOR)
 			_tile(front + Vector3(0, 2.38, 0.40), Vector3(2.60, 0.18, 0.95), "roof", Color("#876e59"))
 		"weaver":
-			for i in 5:
-				var dye: Color = [Color("#b8485a"), Color("#e0a23c"), Color("#4f7fa8"), Color("#6f9a54"), Color("#8a619c")][i]
-				_tile(p + Vector3(half.x + 0.55, 1.15, -1.2 + i * 0.55), Vector3(0.05, 1.0, 0.42), "cloth", dye)
-			_tile(p + Vector3(half.x + 0.55, 1.70, -0.1), Vector3(0.08, 0.08, 3.0), "wood", BINDING)
+			var location := Vector2(p.x - half.x - 0.79, p.z - 0.52)
+			var rack := _ground(location)
+			for side: float in [-1.0, 1.0]:
+				var foot := _ground(location + Vector2(0, side * 0.84))
+				var length := rack.y + 1.30 - foot.y
+				_solid(foot + Vector3.UP * length * 0.5, Vector3(0.13, length, 0.14), "wood", WOOD_COLOR)
+				_tile(foot + Vector3.UP * 0.045, Vector3(0.32, 0.12, 0.30), "stone", STONE_COLOR)
+			_tile(rack + Vector3.UP * 1.30, Vector3(0.13, 0.094, 1.88), "wood", BINDING)
+			for i in 3:
+				var dye: Color = [Color("#bd8c6d"), Color("#5c7480"), Color("#b7996f")][i]
+				var fabric := rack + Vector3(0.015, 1.09, -0.55 + i * 0.54)
+				_tile(fabric, Vector3(0.09, 0.42, 0.41), "cloth", dye)
+				_tile(fabric - Vector3.UP * 0.156, Vector3(0.096, 0.037, 0.42), "cloth", dye.darkened(0.37))
 		"farmer":
 			for i in 3:
-				var bale := _cylinder(p + Vector3(half.x + 0.55, 0.33 + (0.52 if i == 2 else 0.0), -0.7 + (i if i < 2 else 0.5) * 0.72), 0.34, 0.34, 0.75, "wood", Color("#f0c75a"))
-				bale.rotation.z = PI * 0.5
-				for tie in [-0.2, 0.2]:
-					var band := _cylinder(bale.position + Vector3(tie, 0, 0), 0.352, 0.352, 0.05, "", Color("#8a5a2c"))
-					band.rotation.z = PI * 0.5
+				var base := _ground(Vector2(p.x + half.x + 0.57, p.z - 0.70 + mini(i, 1) * 0.84))
+				if i == 2:
+					base = _ground(Vector2(p.x + half.x + 0.57, p.z + 0.14)) + Vector3(0.02, 0.429, 0.01)
+				RoyalProps.place(self, "HarvestBale", base, Vector3.ONE, i * 0.51)
+				if i < 2:
+					footprints.append(Rect2(Vector2(base.x - 0.40, base.z - 0.35), Vector2(0.80, 0.70)))
+					_add_camera_box(AABB(base - Vector3(0.4, 0.0, 0.35), Vector3(0.80, 0.43, 0.70)))
 		"keeper":
-			for i in 8:
-				var ivy := _tile(p + Vector3(-half.x - 0.03, 0.4 + (i % 4) * 0.45, -1.4 + i * 0.36), Vector3(0.10, 0.55, 0.48), "", Color("#4f7f35").lightened(0.05 * (i % 3)))
-				ivy.rotation.x = i * 0.7
+			var trellis := p + Vector3(-half.x - 0.105, 0, -1.08)
+			for end: float in [-0.58, 0.55]:
+				_tile(trellis + Vector3(0, 0.82, end), Vector3(0.09, 1.64, 0.080), "wood", BINDING)
+			for y: float in [0.31, 0.69, 1.07, 1.46]:
+				_tile(trellis + Vector3(0, y, 0), Vector3(0.065, 0.054, 1.15), "wood", WOOD_COLOR)
+			var plants := VillagePlants.new()
+			for i in 5:
+				var leaves := MeshInstance3D.new()
+				leaves.mesh = plants.ground("shrub")
+				leaves.position = trellis + Vector3(-0.12, 0.015 + i * 0.248, -0.39 + i * 0.20)
+				leaves.rotation.y = i * 1.65
+				leaves.scale = Vector3(0.46, 0.80, 0.68)
+				add_child(leaves)
 		"church":
 			for side in [-1.0, 1.0]:
 				_tile(front + Vector3(side * 1.9, 0.9, 0.22), Vector3(0.45, 1.8, 0.55), "stone", STONE_COLOR)
-
-
-# Pulls one piece of furniture in toward its own centre, with its collision.
-func _shrink(marks: Array, center: Vector3, factor: float) -> void:
-	# Only indoor furniture was oversized.
-	if ground_height.is_valid():
-		return
-	for index in range(marks[0], get_child_count()):
-		var piece := get_child(index) as Node3D
-		piece.position = Vector3(center.x + (piece.position.x - center.x) * factor, piece.position.y, center.z + (piece.position.z - center.z) * factor)
-		piece.scale *= Vector3(factor, 1.0, factor)
-	for index in range(marks[1], footprints.size()):
-		var box: Rect2 = footprints[index]
-		var middle := Vector2(center.x, center.z) + (box.get_center() - Vector2(center.x, center.z)) * factor
-		footprints[index] = Rect2(middle - box.size * factor * 0.5, box.size * factor)
 
 
 func _village_gate() -> void:
@@ -890,14 +595,3 @@ func _village_gate() -> void:
 
 func ground_from(other: Node3D) -> void:
 	ground_height = other.ground_height
-
-
-
-# A front wall that only shows to a camera standing inside the room.
-func _inward_front() -> void:
-	for panel: Array in [[-2.19, 1.2, 3.1, 2.4], [2.19, 1.2, 3.1, 2.4], [0.0, 2.15, 1.3, 0.5]]:
-		var shape := QuadMesh.new()
-		shape.size = Vector2(panel[2], panel[3])
-		var wall := _mesh(shape, Vector3(panel[0], panel[1], 3.84), "plaster", PLASTER_COLOR)
-		wall.rotation.y = PI
-		wall.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

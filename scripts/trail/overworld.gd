@@ -106,7 +106,7 @@ func _ready() -> void:
 	level.camera.fov = 58.0
 	traveler = Actor.new()
 	add_child(traveler)
-	traveler.configure("traveler", 1.65)
+	traveler.configure("traveler", Actor.TRAVELER_HEIGHT)
 	_make_grid()
 	_hint_texture = _exclamation_texture()
 	_encounter_notice = Sprite3D.new()
@@ -334,7 +334,7 @@ func _update_followers(delta: float) -> void:
 
 func _update_place() -> void:
 	if Town.is_room(area_id):
-		var indoor := Town.site_at(area_id, flat_position)
+		var indoor := Town.site_at(area_id, flat_position) if map_room().storey == 0 else ""
 		var near := folk.nearest(flat_position)
 		# A resident behind a counter keeps the counter's service; others are spoken to.
 		_apply_place(indoor if not indoor.is_empty() else near, Town.title(area_id))
@@ -381,7 +381,9 @@ func _apply_place(site: String, label: String) -> void:
 
 
 func travel_through(site: String) -> void:
-	if site.begins_with("gate:"):
+	if site == City.KEEP_ENTRY_SITE and area_id == City.ID:
+		load_location("royal_keep", Town.ROOM_ARRIVAL)
+	elif site.begins_with("gate:"):
 		# Step a little past the gate so the party does not stand on the boundary.
 		var ahead := Vector2(_heading.x, _heading.z).normalized() * 1.2
 		set_location(flat_position + ahead)
@@ -391,9 +393,11 @@ func travel_through(site: String) -> void:
 				var inner: Dictionary = City.INTERIORS[area_id]
 				load_location(inner["parent"], inner["back"])
 			else:
-				load_location(City.ID, City.outside(area_id))
+				load_location(City.ID, City.outside(area_id), City.door_facing(area_id))
 		else:
-			load_location(Town.VILLAGE, Town.outside_door(area_id))
+			var exit_at := Town.outside_door(area_id)
+			var forward := Town.to_field(exit_at) - Town.to_field(Town.door(area_id))
+			load_location(Town.VILLAGE, exit_at, forward.normalized())
 	elif site.begins_with("go:") and site == nearby_site:
 		load_location(site.trim_prefix("go:"), Vector2(0, 2.48))
 	elif site.begins_with("door:") and area_id in [Town.VILLAGE, City.ID] and site == nearby_site:
@@ -411,10 +415,14 @@ func map_heading() -> Vector2:
 	return -heading if area_id == Town.VILLAGE else heading
 
 
+func map_room() -> TownArea:
+	return level as TownArea
+
+
 const OLD_CASTLE_ROOMS := ["royal_hall_w", "royal_hall_e", "upper_keep", "castle_gallery", "castle_guest", "castle_throne", "castle_royal", "castle_princess", "castle_top"]
 
 
-func load_location(area: String, at: Vector2) -> void:
+func load_location(area: String, at: Vector2, exit_facing := Vector2.ZERO) -> void:
 	if area in OLD_CASTLE_ROOMS:
 		area = "royal_keep"
 	var current_room := Town.is_room(area_id)
@@ -442,10 +450,13 @@ func load_location(area: String, at: Vector2) -> void:
 		level.camera.make_current()
 		level.set_field_hour(field_minutes / 60.0)
 		camera_yaw = 0.0 if room else _field_yaw
-		camera_pitch = deg_to_rad(12.0 if area_id == "royal_keep" else 20.0) if room else _field_pitch
-		_camera_distance = (4.8 if area_id == "royal_keep" else 3.9) if room else CAMERA_DISTANCE
+		camera_pitch = deg_to_rad(0.0 if area == "royal_keep" else 20.0) if room else _field_pitch
+		_camera_distance = (4.8 if area == "royal_keep" else 3.9) if room else CAMERA_DISTANCE
 		_heading = Vector3.FORWARD
 		_show_field_creatures(not room)
+	if not exit_facing.is_zero_approx():
+		_heading = Vector3(exit_facing.x, 0, exit_facing.y)
+		camera_yaw = atan2(-exit_facing.x, -exit_facing.y)
 	area_id = area
 	set_location(at)
 
@@ -581,7 +592,10 @@ func _physics_process(delta: float) -> void:
 	var room := Town.is_room(area_id)
 	var before := flat_position
 	_update_player(delta)
-	if room and flat_position.y > before.y and flat_position.y >= Town.ROOM_GATE.y - 0.12 and absf(flat_position.x) < 0.49 and _jump_age < 0.0:
+	if not room and area_id == City.ID and City.crosses_keep_entrance(before, flat_position):
+		interacted.emit(City.KEEP_ENTRY_SITE)
+		return
+	if room and map_room().storey == 0 and flat_position.y > before.y and flat_position.y >= Town.ROOM_GATE.y - 0.12 and absf(flat_position.x) < 0.49 and _jump_age < 0.0:
 		interacted.emit("leave_room")
 		return
 	if not room and _town_at(flat_position) != _shown_town:
@@ -671,7 +685,7 @@ func _advance_jump(delta: float) -> float:
 func _update_camera(weight: float) -> void:
 	var room := Town.is_room(area_id)
 	var target_yaw := camera_yaw
-	var target_pitch := clampf(camera_pitch, deg_to_rad(-30 if area_id == "royal_keep" else 6), deg_to_rad(42)) if room else camera_pitch
+	var target_pitch := clampf(camera_pitch, deg_to_rad(-30 if area_id == "royal_keep" else -16), deg_to_rad(42)) if room else camera_pitch
 	_view_yaw = lerp_angle(_view_yaw, target_yaw, weight)
 	_view_pitch = lerpf(_view_pitch, target_pitch, weight)
 	var ground := traveler.position if not _ladder.is_empty() else level.field_position(flat_position)
@@ -681,11 +695,14 @@ func _update_camera(weight: float) -> void:
 	var orbit := Vector3(0, sin(_view_pitch), cos(_view_pitch)).rotated(Vector3.UP, _view_yaw)
 	var camera_span := (4.8 if area_id == "royal_keep" else 3.9) if room else CAMERA_DISTANCE
 	var desired := pivot + orbit * camera_span
-	desired.y = maxf(desired.y, level.field_position(Layout.map_point(desired)).y + 0.54)
-	var range_to_eye := maxf(1.32, level.clear_camera_distance(pivot, desired))
+	var camera_floor := ground.y if room else level.field_position(Layout.map_point(desired)).y
+	desired.y = maxf(desired.y, camera_floor + 0.54)
+	var town_camera := room or area_id in [Town.VILLAGE, City.ID]
+	var range_to_eye := maxf(0.18 if town_camera else 1.32, level.clear_camera_distance(pivot, desired))
 	_camera_distance = minf(range_to_eye, lerpf(_camera_distance, range_to_eye, weight))
 	var eye := pivot + pivot.direction_to(desired) * _camera_distance
-	eye.y = maxf(eye.y, level.field_position(Layout.map_point(eye)).y + 0.42)
+	if not room:
+		eye.y = maxf(eye.y, level.field_position(Layout.map_point(eye)).y + 0.42)
 	level.camera.position = eye
 	var ahead := (0.95 if room else 1.85) * cos(_view_pitch) * clampf(_camera_distance / camera_span, 0.42, 1.0)
 	var upward := maxf(0.0, -sin(_view_pitch)) * 3.0
@@ -916,7 +933,7 @@ func _build_town_views() -> void:
 		if pair[0] == Town.VILLAGE:
 			proxy.build_village(detail)
 		else:
-			proxy.build_city(detail.terrain)
+			_outdoors.field.grandia_proxy = proxy.build_city(detail.terrain)
 		_town_views[pair[0]] = [detail, proxy]
 
 

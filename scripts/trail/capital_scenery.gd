@@ -1,16 +1,24 @@
 extends "res://scripts/trail/town_scenery.gd"
 
+const Fountain := preload("res://scripts/trail/grandia_fountain.gd")
+const StaticBatches := preload("res://scripts/trail/town_static_batches.gd")
+const CastleWindows := preload("res://scripts/trail/castle_windows.gd")
 const City := preload("res://scripts/trail/capital_layout.gd")
 const MASONRY := preload("res://scripts/trail/capital_masonry.gdshader")
 const PlantGeometry := preload("res://scripts/trail/plant_geometry.gd")
 const LIMESTONE := Color("#c0a37b")
 const BASE_STONE := Color("#9f8c6d")
 const IRON := Color("#4b4842")
-const STONEWARE := Color("#9f644f")
 const BLUE_CLOTH := Color("#48667d")
 const WINE_CLOTH := Color("#764c56")
 var terrain: Node3D
-var _batches: Dictionary = {}
+var proxy_only := false
+var _fountain: Fountain
+var _window_lights: Array[OmniLight3D] = []
+var _castle_windows := CastleWindows.new(true)
+var _static_batches := StaticBatches.new()
+var _unit_box := BoxMesh.new()
+var _lot_pose := Transform3D.IDENTITY
 
 
 func build(field: Node3D) -> void:
@@ -24,6 +32,15 @@ func build(field: Node3D) -> void:
 	_market()
 	_coastal_beacon()
 	_flush_blocks()
+
+
+
+func set_daylight(daylight: float) -> void:
+	_castle_windows.set_daylight(daylight)
+	if is_instance_valid(_fountain):
+		_fountain.set_daylight(daylight)
+	for light in _window_lights:
+		light.light_energy = (1.0 - daylight) * 0.41
 
 
 func _ground_at(at: Vector2) -> Vector3:
@@ -41,29 +58,14 @@ func _surface(style: String, tint: Color) -> Material:
 
 
 func _piece(p: Vector3, size: Vector3, material: Material, yaw := 0.0, pitch := 0.0, roll := 0.0) -> void:
-	var band := Vector2(floorf(p.x/16.0),floorf(p.z/16.0))
-	var key := [band, material.get_instance_id()]
-	if not _batches.has(key):
-		_batches[key] = [material, []]
-	var transform := Transform3D(Basis.from_euler(Vector3(pitch,yaw,roll)).scaled_local(size),p)
-	_batches[key][1].append(transform)
+	var transform := Transform3D(Basis.from_euler(Vector3(pitch, yaw, roll)).scaled_local(size), p)
+	var trim := size[size.max_axis_index()] <= 1.25 and size[size.min_axis_index()] <= 0.34
+	_static_batches.add(_unit_box, material, _lot_pose * transform, not proxy_only and not trim, trim and not proxy_only)
 
 
 func _flush_blocks() -> void:
-	for data: Array in _batches.values():
-		var unit := BoxMesh.new()
-		unit.size = Vector3.ONE
-		unit.material = data[0]
-		var batch := MultiMesh.new()
-		batch.transform_format = MultiMesh.TRANSFORM_3D
-		batch.mesh = unit
-		batch.instance_count = data[1].size()
-		for index in batch.instance_count:
-			batch.set_instance_transform(index,data[1][index])
-		var cluster := MultiMeshInstance3D.new()
-		cluster.multimesh = batch
-		add_child(cluster)
-	_batches.clear()
+	_static_batches.capture(self)
+	_static_batches.finish(self)
 
 
 func _masonry(tint: Color, spacing := Vector2(1.06,0.48)) -> Material:
@@ -80,10 +82,17 @@ func _masonry(tint: Color, spacing := Vector2(1.06,0.48)) -> Material:
 
 
 func _register(p: Vector3, size: Vector3) -> void:
-	var at := Vector2(p.x,p.z)
-	var ext := Vector2(size.x,size.z)
-	terrain.add_footprint(Rect2(at-ext*0.5,ext))
-	terrain.add_camera_box(AABB(p-size*0.5,size))
+	if proxy_only:
+		return
+	var local_box := AABB(p - size * 0.5, size)
+	var bounds := _lot_pose * local_box
+	terrain.add_footprint(Rect2(Vector2(bounds.position.x, bounds.position.z), Vector2(bounds.size.x, bounds.size.z)))
+	_add_camera_box(local_box)
+
+
+func _add_camera_box(bounds: AABB) -> void:
+	if not proxy_only:
+		terrain.add_camera_box(_lot_pose * bounds)
 
 
 func _wall(a: Vector2, b: Vector2, high := 3.65, depth := 0.84) -> void:
@@ -102,8 +111,9 @@ func _wall(a: Vector2, b: Vector2, high := 3.65, depth := 0.84) -> void:
 			_piece(p+Vector3.UP*(high+0.19),Vector3(span*0.55,0.48,depth+0.17),stone,angle)
 	var mid := _ground_at((a+b)*0.5)
 	var extent := Vector2(distance,depth) if angle==0.0 else Vector2(depth,distance)
-	terrain.add_footprint(Rect2(Vector2(mid.x,mid.z)-extent*0.5,extent))
-	terrain.add_camera_box(AABB(mid-Vector3(extent.x*0.5,0.4,extent.y*0.5),Vector3(extent.x,high+1.1,extent.y)))
+	if not proxy_only:
+		terrain.add_footprint(Rect2(Vector2(mid.x,mid.z)-extent*0.5,extent))
+		terrain.add_camera_box(AABB(mid-Vector3(extent.x*0.5,0.4,extent.y*0.5),Vector3(extent.x,high+1.1,extent.y)))
 
 
 func _fortifications() -> void:
@@ -198,7 +208,7 @@ func _tower(p: Vector3, radius: float, high: float, roof: Material, banner: bool
 	roof_piece.position = p + Vector3.UP * (high + cap.height * 0.29)
 	add_child(roof_piece)
 	for side in [-1.0,1.0]:
-		_piece(p+Vector3(radius*0.93*side,high*0.61,0),Vector3(0.07,0.78,0.14),_surface("",IRON))
+		_window_tile(p + Vector3(radius * 0.93 * side, high * 0.61, 0), Vector3(0.07, 0.78, 0.14), "", IRON)
 	if banner:
 		var flag := p+Vector3(-radius*0.96,high*0.66,0)
 		_piece(flag,Vector3(0.045,1.27,0.65),_surface("cloth",BLUE_CLOTH))
@@ -211,6 +221,9 @@ func _building(id: String, data: Dictionary) -> void:
 	var roof: Color = data["roof"]
 	var kind: String = data["style"]
 	var p := _ground_at(at)
+	var rotation_basis := Basis(Vector3.UP, City.door_yaw(id))
+	_lot_pose = Transform3D(rotation_basis, p - rotation_basis * p)
+	var first_detail := get_child_count()
 	var civic := kind in ["archive","shrine","palace","wing","yard"]
 	var walls := _masonry(LIMESTONE,Vector2(0.87,0.44)) if civic else _surface("plaster",[Color("#f2e3bd"),Color("#e8b79a"),Color("#cfdbc4"),Color("#c9d6e2"),Color("#f0d28a"),Color("#f4efe4")][absi(hash(id))%6])
 	_piece(p+Vector3.UP*(h*0.5-0.18),Vector3(w.x,h+0.36,w.y),walls)
@@ -278,7 +291,7 @@ func _building(id: String, data: Dictionary) -> void:
 			_stained_window(window+Vector3.UP*0.28)
 		else:
 			_shutters(window,roof.darkened(0.28))
-			_flower_box(window-Vector3.UP*0.56,1+int(at.x)%2)
+			_flower_box(window + Vector3(0, -0.65, 0.13), 1 + int(at.x) % 2)
 		if h>2.80:
 			_shutters(window+Vector3.UP*1.01,roof.darkened(0.20))
 		for z in [-w.y*0.29,w.y*0.23]:
@@ -290,6 +303,12 @@ func _building(id: String, data: Dictionary) -> void:
 		_variation(id,p,front,w,h,roof)
 	if City.ICONS.has(id):
 		_sign(front+Vector3(-w.x*0.31,1.58,1.08 if kind in ["inn","tavern","shop"] else 0.19),City.ICONS[id])
+
+	# Tile and roof helpers create direct children; turn them with the instanced façade.
+	for index in range(first_detail, get_child_count()):
+		var detail := get_child(index) as Node3D
+		detail.transform = _lot_pose * detail.transform
+	_lot_pose = Transform3D.IDENTITY
 
 
 func _central_spire(p: Vector3, hall_height: float, roof: Color) -> void:
@@ -336,9 +355,11 @@ func _arcade(p: Vector3, width: float, height: float, roof_tint: Color, feet: in
 		_register(position_on_floor+Vector3.UP*height*0.5,Vector3(0.31,height,0.34))
 	_piece(p+Vector3(0,height,0.20),Vector3(width+0.50,0.19,1.47),_masonry(LIMESTONE))
 	_piece(p+Vector3(0,height+0.12,0.16),Vector3(width+0.68,0.15,1.60),_surface("roof",roof_tint),0,0.19)
+	_add_camera_box(AABB(p + Vector3(-(width + 0.68) * 0.5, height - 0.12, -0.66), Vector3(width + 0.68, 0.49, 1.63)))
 
 
 func _awning(p: Vector3, width: float, depth: float, cloth: Color) -> void:
+	_add_camera_box(AABB(p + Vector3(-width * 0.5, -0.32, -depth * 0.5), Vector3(width, 0.40 + depth * 0.13, depth + 0.025)))
 	for stripe in 9:
 		var tone := cloth if stripe%2==0 else cloth.lerp(Color("#e3c593"),0.64)
 		var x := (stripe-4)*width/9.0
@@ -349,25 +370,30 @@ func _awning(p: Vector3, width: float, depth: float, cloth: Color) -> void:
 
 
 func _market() -> void:
-	for at: Vector2 in [Vector2(128.4,-102.4),Vector2(138.8,-98.7),Vector2(130.1,-110.25)]:
+	var stalls := [Vector2(128.4, -102.4), Vector2(139.37, -98.7), Vector2(130.1, -110.25)]
+	for index in stalls.size():
+		_market_stall(_ground_at(stalls[index]), Color("#87564d") if index == 0 else BLUE_CLOTH, index)
+	for at: Vector2 in [Vector2(135.75, -106.0), Vector2(122.65, -122.5), Vector2(145.3, -116.0)]:
 		var p := _ground_at(at)
-		_awning(p+Vector3.UP*1.75,2.39,1.68,Color("#87564d") if at.x<130 else BLUE_CLOTH)
-		_piece(p+Vector3.UP*0.43,Vector3(2.08,0.73,0.73),_surface("wood",WOOD_COLOR))
-		_register(p+Vector3.UP*0.39,Vector3(2.09,0.77,0.75))
-		for i in 4:
-			var pot := CylinderMesh.new()
-			pot.radial_segments=10
-			pot.top_radius=0.13
-			pot.bottom_radius=0.16
-			pot.height=0.23
-			_mesh(pot,p+Vector3(-0.74+i*0.48,0.89,0.03),"",STONEWARE.lightened(0.04*i))
-	for at: Vector2 in [Vector2(135.75,-106.0),Vector2(122.65,-122.5),Vector2(145.3,-116.0)]:
-		var p := _ground_at(at)
-		_piece(p+Vector3.UP*0.27,Vector3(1.46,0.66,1.46),_masonry(BASE_STONE))
-		_piece(p+Vector3.UP*0.63,Vector3(1.59,0.17,1.59),_masonry(LIMESTONE))
-		_piece(p+Vector3.UP*0.87,Vector3(0.58,0.44,0.58),_masonry(BASE_STONE))
-		_register(p+Vector3.UP*0.34,Vector3(1.57,0.73,1.57))
-		_flower_box(p+Vector3.UP*1.03,1)
+		_courtyard_planter(p, 1)
+		_register(p + Vector3.UP * 0.43, Vector3(1.26, 0.86, 1.26))
+
+
+func _market_stall(p: Vector3, cloth: Color, stock: int) -> void:
+	_awning(p + Vector3.UP * 1.75, 2.39, 1.68, cloth)
+	RoyalProps.place(self, "DiningTable", p, Vector3(1.32, 1.31, 0.79))
+	_register(p + Vector3.UP * 0.405, Vector3(2.10, 0.81, 0.82))
+	if stock == 0:
+		for item in 4:
+			RoyalProps.place(self, "Jar", p + Vector3(-0.73 + item * 0.48, 0.807, 0.03),
+				Vector3.ONE * (0.37 + 0.03 * item), item * 1.75)
+	else:
+		for item in 3:
+			var model: String = ["AppleBasket", "PearBasket", "HerbBasket"][(stock + item) % 3]
+			RoyalProps.place(self, model, p + Vector3(-0.60 + item * 0.60, 0.807, 0.03), Vector3.ONE, item * 1.13)
+		var cargo := _ground_at(Vector2(p.x + 1.34, p.z - 0.23))
+		RoyalProps.place(self, "CargoCrate", cargo, Vector3.ONE * 0.41, 0.13)
+		_register(cargo + Vector3.UP * 0.20, Vector3(0.46, 0.41, 0.46))
 
 
 func _esplanade() -> void:
@@ -384,10 +410,8 @@ func _esplanade() -> void:
 func _upper_court() -> void:
 	for at: Vector2 in [Vector2(118.6,-146.1),Vector2(126.4,-147.05),Vector2(134.1,-147.2),Vector2(143.9,-145.1)]:
 		var p := _ground_at(at)
-		_piece(p+Vector3.UP*0.31,Vector3(1.52,0.62,0.92),_masonry(BASE_STONE))
-		_piece(p+Vector3.UP*0.59,Vector3(1.65,0.17,1.05),_masonry(LIMESTONE))
-		_register(p+Vector3.UP*0.31,Vector3(1.56,0.67,0.96))
-		_flower_box(p+Vector3.UP*0.76,1 if at.x<130 else 2)
+		_courtyard_planter(p, 1 if at.x < 130 else 2, 1.20)
+		_register(p + Vector3.UP * 0.43, Vector3(1.51, 0.86, 1.26))
 	for at: Vector2 in [Vector2(128.3,-130.4),Vector2(133.55,-130.4),Vector2(117.1,-135.1),Vector2(144.9,-148.0)]:
 		var p := _ground_at(at)
 		_piece(p+Vector3.UP*0.25,Vector3(0.48,0.52,0.50),_masonry(BASE_STONE))
@@ -423,6 +447,8 @@ func _variation(id: String, p: Vector3, front: Vector3, w: Vector2, h: float, ro
 		# Balcony with a railing.
 		var y := minf(h-0.55,2.45)
 		_piece(front+Vector3(0,y,0.36),Vector3(w.x*0.82,0.12,0.72),wood)
+		_add_camera_box(AABB(front + Vector3(-w.x * 0.41, y - 0.07, 0), Vector3(w.x * 0.82, 0.14, 0.72)))
+		_add_camera_box(AABB(front + Vector3(-w.x * 0.41, y + 0.04, 0.65), Vector3(w.x * 0.82, 0.51, 0.10)))
 		_piece(front+Vector3(0,y+0.50,0.70),Vector3(w.x*0.82,0.08,0.08),wood)
 		for i in 9:
 			_piece(front+Vector3((i-4)*w.x*0.10,y+0.27,0.70),Vector3(0.06,0.45,0.06),wood)
@@ -512,7 +538,17 @@ func _painted(tint: Color, slate := false) -> Material:
 	return _surface_cache[key]
 
 
-func _spire(base: Vector3, wide: float, high: float) -> void:
+func _spire(base: Vector3, wide: float, high: float, grounded := false) -> void:
+	if grounded and not proxy_only:
+		# Overlapping narrow strips track the curved stone footprint.
+		var radius := wide * 0.5
+		var stride := wide / 9.0
+		for index in 9:
+			var x := -radius + (index + 0.5) * stride
+			var edge := maxf(0.0, absf(x) - stride * 0.5)
+			var depth := sqrt(radius * radius - edge * edge) * 2.0
+			terrain.add_footprint(Rect2(base.x + x - stride * 0.5, base.z - depth * 0.5, stride, depth))
+		terrain.add_camera_box(AABB(base - Vector3(radius, 0, radius), Vector3(wide, high, wide)))
 	var stone := _painted(PALE)
 	var slate := roof_material()
 	_shape("drum", base + Vector3.UP * high * 0.5, Vector3(wide, high, wide), stone)
@@ -521,37 +557,59 @@ func _spire(base: Vector3, wide: float, high: float) -> void:
 	for i in 4:
 		var turn := PI * 0.5 * i
 		var out := Vector3(sin(turn), 0, cos(turn))
-		_piece(base + out * wide * 0.49 + Vector3.UP * high * 0.81, Vector3(wide * 0.2, wide * 0.55, 0.14), _glow(), turn)
+		var sill := base + out * wide * 0.505 + Vector3.UP * (high * 0.73 - wide * 0.16)
+		_castle_windows.add_opening(sill, Vector2(wide * 0.24, wide * 0.67), turn, wide * 0.22)
 		_shape("cone", base + Vector3(sin(turn + 0.8), 0, cos(turn + 0.8)) * wide * 0.58 + Vector3.UP * (high + wide * 0.45), Vector3(wide * 0.24, wide * 0.9, wide * 0.24), slate)
 	_shape("cone", base + Vector3.UP * (high + wide * 1.15), Vector3(wide * 1.3, wide * 2.3, wide * 1.3), slate)
 	_shape("drum", base + Vector3.UP * (high + wide * 2.55), Vector3(0.12, wide * 0.7, 0.12), _surface("", Color("#d9b45e")))
 
 
 # One storey block: cornices, buttresses, lit windows, parapet and corner turrets.
-func _tier(centre: Vector3, size: Vector3) -> void:
+func _tier(centre: Vector3, size: Vector3, entrance := false) -> void:
 	var half := size * 0.5
-	_piece(centre + Vector3.UP * half.y, size, _painted(PALE))
-	for y in [0.3, size.y]:
-		_piece(centre + Vector3.UP * y, Vector3(size.x + 0.6, 0.45, size.z + 0.6), _painted(TRIM))
+	if entrance:
+		var span := RoyalProps.RADIUS + 0.58
+		var wall := _painted(PALE)
+		var trim := _painted(TRIM)
+		var front_z := centre.z + half.z
+		for side in [-1.0, 1.0]:
+			var middle: float = centre.x + side * (half.x + span) * 0.5
+			_piece(Vector3(middle, centre.y + half.y, centre.z), Vector3(half.x - span, size.y, size.z), wall)
+			_piece(Vector3(middle + side * 0.15, centre.y + 0.3, front_z), Vector3(half.x - span + 0.30, 0.45, 0.59), trim)
+		var recess := 5.9
+		var backing := size.z - recess
+		_piece(centre + Vector3(0, half.y, -half.z + backing * 0.5), Vector3(span * 2.0, size.y, backing), _painted(TRIM.darkened(0.51)))
+		_piece(centre + Vector3(0, 0.038, half.z - recess * 0.5), Vector3(span * 2.0, 0.08, recess + 0.32), _painted(Color("#a6a099"), true))
+		_piece(centre + Vector3(0, size.y - 0.15, half.z - recess * 0.5), Vector3(span * 2.0, 0.28, recess), wall)
+		RoyalProps.wall_over_arch(self, Vector3(centre.x, centre.y, front_z - 0.37), size.y, 0.78, wall)
+		_piece(centre + Vector3.UP * size.y, Vector3(size.x + 0.6, 0.45, size.z + 0.6), trim)
+	else:
+		_piece(centre + Vector3.UP * half.y, size, _painted(PALE))
+		for y in [0.3, size.y]:
+			_piece(centre + Vector3.UP * y, Vector3(size.x + 0.6, 0.45, size.z + 0.6), _painted(TRIM))
 	var front := centre.z + half.z
 	var bays := maxi(2, int(size.x / 2.4))
 	for i in bays + 1:
 		var x := centre.x - half.x + size.x * i / bays
-		_piece(Vector3(x, centre.y + half.y, front + 0.25), Vector3(0.45, size.y, 0.5), _painted(TRIM))
+		if entrance and absf(x - centre.x) < 3.72:
+			continue
+		var buttress := Vector3(x, centre.y + half.y, front + 0.25)
+		_piece(buttress, Vector3(0.45, size.y, 0.5), _painted(TRIM))
+		if entrance or centre.y < _ground_at(Vector2(centre.x, front)).y + 0.6:
+			_register(buttress, Vector3(0.45, size.y, 0.5))
 		_shape("cone", Vector3(x, centre.y + size.y + 0.85, front + 0.25), Vector3(0.5, 1.4, 0.5), roof_material())
 	for i in bays:
 		var x := centre.x - half.x + size.x * (i + 0.5) / bays
-		var y := centre.y + size.y * 0.48
-		_piece(Vector3(x, y, front + 0.04), Vector3(0.62, size.y * 0.42, 0.08), _glow())
-		_piece(Vector3(x, y + size.y * 0.21, front + 0.04), Vector3(0.44, 0.44, 0.08), _glow(), 0, 0, PI * 0.25)
-		_piece(Vector3(x, y, front + 0.1), Vector3(0.08, size.y * 0.42, 0.05), _painted(TRIM))
+		if entrance and absf(x - centre.x) < 3.72:
+			continue
+		_castle_windows.add_opening(Vector3(x, centre.y + size.y * 0.245, front + 0.008), Vector2(0.86, size.y * 0.49), 0.0, 0.87)
 		_piece(Vector3(x, centre.y + size.y + 0.5, front), Vector3(0.6, 0.65, 0.4), _painted(PALE))
 	for side in [-1.0, 1.0]:
 		var rows := maxi(1, int(size.z / 2.6))
 		for i in rows:
 			var z := centre.z - half.z + size.z * (i + 0.5) / rows
-			_piece(Vector3(centre.x + side * (half.x + 0.04), centre.y + size.y * 0.5, z), Vector3(0.08, size.y * 0.4, 0.6), _glow())
-		_spire(Vector3(centre.x + side * half.x, centre.y, front), 1.3, size.y + 1.2)
+			_castle_windows.add_opening(Vector3(centre.x + side * (half.x + 0.012), centre.y + size.y * 0.287, z), Vector2(0.78, size.y * 0.47), side * PI * 0.5, 0.87)
+		_spire(Vector3(centre.x + side * half.x, centre.y, front), 1.3, size.y + 1.2, entrance or centre.y < _ground_at(Vector2(centre.x, front)).y + 0.6)
 
 
 # A steep slate roof facing the front, with a lit gable window.
@@ -565,7 +623,7 @@ func _gable(base: Vector3, wide: float, deep: float) -> void:
 	for i in 6:
 		var span := wide * (1.0 - (i + 0.5) / 6.0)
 		_piece(base + Vector3(0, rise * (i + 0.5) / 6.0 - 0.15, deep * 0.5 - 0.25), Vector3(span * 0.9, rise / 6.0, 0.2), _painted(PALE))
-	_piece(base + Vector3(0, rise * 0.32, deep * 0.5 - 0.1), Vector3(wide * 0.14, rise * 0.34, 0.1), _glow())
+	_castle_windows.add_opening(base + Vector3(0, rise * 0.19, deep * 0.5 - 0.12), Vector2(wide * 0.16, rise * 0.40), 0.0, 0.88)
 	_spire(base + Vector3(0, rise - 0.4, deep * 0.5 - 0.3), 0.6, 1.2)
 
 
@@ -574,25 +632,29 @@ func _castle() -> void:
 	var at: Vector2 = lot["at"]
 	var p := _ground_at(at)
 	# Great hall behind the door.
-	_tier(p + Vector3(0, 0, 0), Vector3(17, 8, 9))
-	_register(p + Vector3.UP * 4.0, Vector3(17, 8, 9))
+	_tier(p, Vector3(17, 8, 9), true)
+	var arch_span := RoyalProps.RADIUS + 0.58
+	for side in [-1.0, 1.0]:
+		_register(p + Vector3(side * (8.5 + arch_span) * 0.5, 4, 0), Vector3(8.5 - arch_span, 8, 9))
+	_register(p + Vector3(0, 4, -2.95), Vector3(arch_span * 2.0, 8, 3.1))
 	# Tiers climbing away from the town: [height, depth offset, width, storey, depth].
 	for t: Array in [[8.0, -2.5, 25.0, 7.0, 9.0], [15.0, -5.0, 19.0, 7.0, 8.0], [22.0, -7.0, 13.0, 7.0, 7.0], [29.0, -8.0, 8.0, 7.0, 6.0]]:
 		_tier(p + Vector3(0, t[0], t[1]), Vector3(t[2], t[3], t[4]))
-	_tier(p + Vector3(0, 0, -6.0), Vector3(30, 9, 10))
+	_tier(p + Vector3(0, 0, -6.7), Vector3(30, 9, 10))
+	_register(p + Vector3(0, 4.5, -6.7), Vector3(30.0, 9.0, 10.0))
 	for side in [-1.0, 1.0]:
 		# Wings, stepped like the centre.
 		var wing := p + Vector3(side * 17.0, 0, -1.0)
 		_tier(wing, Vector3(14, 7, 8))
-		_register(wing + Vector3.UP * 3.5, Vector3(17, 7, 8))
+		_register(wing + Vector3.UP * 3.5, Vector3(14, 7, 8))
 		_tier(wing + Vector3(side * 1.0, 7, -2.5), Vector3(10, 6, 7))
 		_tier(wing + Vector3(side * 2.0, 13, -4.5), Vector3(6, 5, 5))
 		_gable(wing + Vector3(-side * 3.0, 7.2, 1.0), 5.5, 6.0)
 		_gable(wing + Vector3(side * 4.0, 7.2, 1.0), 4.0, 6.0)
 		_gable(p + Vector3(side * 9.0, 15.2, -1.5), 4.6, 5.0)
 		# Great towers and lesser spires at many heights.
-		_spire(wing + Vector3(side * 8.5, 0, 3.0), 4.2, 22.0)
-		_spire(wing + Vector3(side * 4.0, 0, -8.0), 3.6, 30.0)
+		_spire(wing + Vector3(side * 8.5, 0, 3.0), 4.2, 22.0, true)
+		_spire(wing + Vector3(side * 4.0, 0, -8.0), 3.6, 30.0, true)
 		_spire(p + Vector3(side * 9.0, 8, -8.0), 3.0, 30.0)
 		_spire(p + Vector3(side * 5.5, 22, -7.0), 2.0, 13.0)
 		_spire(p + Vector3(side * 13.0, 8, 0.5), 1.8, 11.0)
@@ -602,10 +664,20 @@ func _castle() -> void:
 		for i in 5:
 			_piece(p + Vector3(side * (4.3 + i * 1.1), 28.7, -7.5), Vector3(0.25, 0.9, 0.25), _painted(PALE))
 		# Entrance porch.
-		_spire(p + Vector3(side * 5.0, 0, 5.1), 2.0, 10.0)
+		_spire(p + Vector3(side * 5.0, 0, 5.1), 2.0, 10.0, true)
 	_gable(p + Vector3(0, 8.3, 1.5), 7.0, 7.0)
 	_spire(p + Vector3(0, 36, -8.5), 4.4, 9.0)
-	_portal(p + Vector3(0, 0, 4.55))
+	_portal(p + Vector3(0, 0, City.KEEP_DOOR_PLANE))
+	_castle_windows.finish(self)
+	if not proxy_only:
+		for side in [-1.0, 1.0]:
+			var transmitted := OmniLight3D.new()
+			transmitted.position = p + Vector3(side * 7.28, 3.15, 4.95)
+			transmitted.light_color = Color("#ecb27e")
+			transmitted.light_energy = 0.0
+			transmitted.omni_range = 3.3
+			add_child(transmitted)
+			_window_lights.append(transmitted)
 	_flush_shapes()
 	_terrace()
 	_waterfalls()
@@ -613,25 +685,17 @@ func _castle() -> void:
 
 # Great arched doorway: seven metres of open oak doors.
 func _portal(at: Vector3) -> void:
-	var dark := _surface("", Color("#140f16"))
-	var wood := _surface("wood", BINDING)
-	var gold := _surface("", Color("#d9ad55"))
-	_piece(at + Vector3(0, 2.5, 0.06), Vector3(5.6, 5.0, 0.12), dark)
-	for i in 6:
-		var wide := 5.6 * cos(asin((i + 0.5) / 6.4))
-		_piece(at + Vector3(0, 5.0 + i * 0.42 + 0.2, 0.06), Vector3(wide, 0.43, 0.12), dark)
+	RoyalProps.gate(self, at, _painted(PALE), _painted(TRIM))
 	for side in [-1.0, 1.0]:
-		_piece(at + Vector3(side * 3.15, 2.5, 0.45), Vector3(0.7, 5.0, 0.9), _painted(TRIM))
-		var leaf := at + Vector3(side * 2.45, 2.45, 1.05)
-		_piece(leaf, Vector3(0.22, 4.9, 1.9), wood, side * 0.35)
-		for y in [-1.6, 0.0, 1.6]:
-			_piece(leaf + Vector3(-side * 0.14, y, 0), Vector3(0.08, 0.2, 1.9), gold, side * 0.35)
-		_door_lamp(at + Vector3(side * 3.15, 3.4, 1.0))
-	for i in 15:
-		var angle := PI * i / 14.0
-		_piece(at + Vector3(cos(angle) * 3.15, 5.0 + sin(angle) * 2.8, 0.45), Vector3(0.8, 0.75, 0.9), _painted(PALE), 0, 0, angle - PI * 0.5)
-	_piece(at + Vector3(0, 8.1, 0.6), Vector3(1.0, 1.0, 0.4), gold, 0, 0, PI * 0.25)
-
+		var leaf := RoyalProps.gate_leaf_centre(at, side, false, 1.0)
+		if not proxy_only:
+			var yaw := RoyalProps.gate_turn(side, false)
+			var size := Vector3(2.8, 6.60, 0.31)
+			terrain.add_solid_box(leaf, size, yaw)
+			var extents := Vector3(absf(cos(yaw)) * size.x + absf(sin(yaw)) * size.z, size.y, absf(sin(yaw)) * size.x + absf(cos(yaw)) * size.z)
+			terrain.add_camera_box(AABB(leaf - extents * 0.5, extents))
+		_register(at + Vector3(side * (RoyalProps.RADIUS + 0.31), 2.35, 0), Vector3(0.61, 4.7, 0.96))
+		RoyalProps.lantern(self, at + Vector3(side * 3.21, 3.47, 0.50))
 
 func _waterfalls() -> void:
 	var water := _surface("", Color("#3f8fb4"))
@@ -645,7 +709,8 @@ func _waterfalls() -> void:
 		for side in [-3.1, 3.1]:
 			_piece(Vector3(x + side, y + 0.3, -182.4), Vector3(0.4, 0.6, 3.6), _painted(PALE))
 		_piece(Vector3(x, y + 0.3, -180.6), Vector3(6.6, 0.6, 0.4), _painted(PALE))
-		terrain.add_footprint(Rect2(x - 3.3, -184.4, 6.6, 4.0))
+		if not proxy_only:
+			terrain.add_footprint(Rect2(x - 3.3, -184.4, 6.6, 4.0))
 
 
 func _terrace() -> void:
@@ -657,58 +722,77 @@ func _terrace() -> void:
 		var base := Vector3(centre.x, _ground_at(Vector2(centre.x, -176.0)).y, centre.y)
 		_piece(base + Vector3.UP * 2.3, Vector3(wide, 4.6, 1.2), _painted(PALE))
 		_piece(base + Vector3.UP * 4.8, Vector3(wide, 0.35, 1.5), _painted(PALE))
-		terrain.add_footprint(Rect2(span[0], -191.0, wide, 12.0))
+		if not proxy_only:
+			terrain.add_footprint(Rect2(span[0], -191.0, wide, 12.0))
 		for i in int(wide / 3.2):
 			_piece(base + Vector3(-wide * 0.5 + 1.6 + i * 3.2, 1.7, 0.66), Vector3(1.5, 2.6, 0.16), _surface("", Color("#4b3a38")))
-	# Steps laid over the slope the party walks up.
-	for i in 30:
-		var z := -179.0 - i * 0.37
-		var here := _ground_at(Vector2(134, z - 0.18))
-		_piece(Vector3(134, here.y - 0.12, z - 0.18), Vector3(15.4, 0.3, 0.4), _painted(PALE))
-	for side in [-8.0, 8.0]:
-		for z in [-179.0, -184.5, -190.0]:
-			var post := _ground_at(Vector2(134 + side, z))
-			_piece(post + Vector3.UP * 0.8, Vector3(0.7, 1.8, 0.7), _painted(PALE))
-			_door_lamp(post + Vector3(0, 2.0, 0))
+	_terrace_steps()
+	if proxy_only:
+		return
+	for side in [-1.0, 1.0]:
+		for z in [-178.95, -184.5, -190.08]:
+			var post := _ground_at(Vector2(134 + side * 8.18, z))
+			RoyalProps.place(self, "TerraceLantern", post - Vector3.UP * 0.040)
+			_register(post + Vector3.UP * 0.69, Vector3(0.80, 1.44, 0.80))
+
+
+func _terrace_steps() -> void:
+	var builder := SurfaceTool.new()
+	builder.begin(Mesh.PRIMITIVE_TRIANGLES)
+	builder.set_material(_painted(PALE.lightened(0.12)))
+	var previous: float = terrain.ground_surface(Vector2(City.TERRACE_X, City.TERRACE_FOOT))
+	var left := City.TERRACE_X - City.TERRACE_HALF
+	var right := City.TERRACE_X + City.TERRACE_HALF
+	for index in City.TERRACE_COUNT:
+		var front := City.TERRACE_FOOT - City.TERRACE_TREAD * index
+		var back := front - City.TERRACE_TREAD
+		var top: float = terrain.grandia_tread_height(index)
+		_arch_quad(builder, Vector3(left, top, front), Vector3(right, top, front), Vector3(right, top, back), Vector3(left, top, back), Vector3.UP)
+		_arch_quad(builder, Vector3(left, previous, front), Vector3(right, previous, front), Vector3(right, top, front), Vector3(left, top, front), Vector3.BACK)
+		previous = top
+	var stairs := MeshInstance3D.new()
+	stairs.name = "TerraceStoneSteps"
+	stairs.mesh = builder.commit()
+	add_child(stairs)
 
 
 func _grand_plaza() -> void:
-	var centre := _ground_at(Vector2(134, -139))
-	# Fountain: two stone basins, water and a centre column.
-	for tier: Array in [[3.6, 0.55, LIMESTONE], [1.7, 1.45, SANDSTONE]]:
-		for i in 20:
-			var angle := TAU * i / 20.0
-			_piece(centre + Vector3(cos(angle) * tier[0], tier[1] * 0.5, sin(angle) * tier[0]), Vector3(0.45, tier[1], tier[0] * 0.33), _masonry(tier[2]), -angle)
-		var water := CylinderMesh.new()
-		water.top_radius = tier[0]
-		water.bottom_radius = tier[0]
-		water.height = 0.08
-		_mesh(water, centre + Vector3.UP * (tier[1] - 0.18), "", Color("#6fb6c8"))
-	_block(Vector2(134, -139), 1.5, Vector3(0.6, 3.0, 0.6), LIMESTONE)
-	terrain.add_footprint(Rect2(130.3, -142.7, 7.4, 7.4))
+	var centre := _ground_at(City.FOUNTAIN)
+	_fountain = Fountain.new()
+	_fountain.name = "GrandiaFountain"
+	_fountain.position = centre
+	add_child(_fountain)
+	_fountain.build()
+	const RADIUS := City.FOUNTAIN_RADIUS
+	const STRIPS := 16
+	for index in STRIPS:
+		var x := ((index + 0.5) / STRIPS * 2.0 - 1.0) * RADIUS
+		var half_step := RADIUS / STRIPS
+		var edge := maxf(0.0, absf(x) - half_step)
+		var depth := sqrt(RADIUS * RADIUS - edge * edge)
+		terrain.add_footprint(Rect2(centre.x + x - half_step, centre.z - depth, half_step * 2.0, depth * 2.0))
 	for side in [-1.0, 1.0]:
 		for i in 3:
 			var at := Vector2(134 + side * 9.5, -133.0 - i * 5.5)
-			var p := _ground_at(at)
-			_awning(p + Vector3.UP * 1.9, 2.6, 1.8, Color("#b64b45") if i != 1 else BLUE_CLOTH)
-			_piece(p + Vector3.UP * 0.45, Vector3(2.2, 0.9, 0.8), _surface("wood", WOOD_COLOR))
-			_register(p + Vector3.UP * 0.45, Vector3(2.2, 0.9, 0.8))
+			var cloth := BLUE_CLOTH if i == 1 else Color("#a65f51")
+			_market_stall(_ground_at(at), cloth, posmod(i + (1 if side > 0.0 else 0), 3))
 	_avenue_trees()
 
 
 func _avenue_trees() -> void:
-	var rows := [-152.0, -159.0, -173.0]
 	var plants := PlantGeometry.new()
-	for row in rows.size():
-		for side in [-1.0, 1.0]:
-			var p := _ground_at(Vector2(134.0 + side * 4.0, rows[row]))
-			var tree := MeshInstance3D.new()
-			tree.mesh = plants.tree("oak", row)
-			tree.position = p
-			tree.rotation.y = row * 0.83 + side * 1.17
-			tree.scale = Vector3(1.07, 1.46, 1.07)
-			add_child(tree)
-			_register(p + Vector3.UP * 0.9, Vector3(0.6, 1.8, 0.6))
+	for index in City.AVENUE_TREES.size():
+		var p := _ground_at(City.AVENUE_TREES[index])
+		@warning_ignore("integer_division")
+		var row := index / 2
+		var side := -1.0 if index % 2 == 0 else 1.0
+		var tree := MeshInstance3D.new()
+		tree.mesh = plants.tree("oak", row)
+		tree.position = p
+		tree.rotation.y = row * 0.83 + side * 1.17
+		tree.scale = Vector3(1.07, 1.46, 1.07)
+		add_child(tree)
+		_register(p + Vector3.UP * 0.9, Vector3(0.6, 1.8, 0.6))
 
 
 # Every storey above the ground floor gets its own cornice, windows and balconies.
@@ -720,12 +804,14 @@ func _upper_storeys(id: String, p: Vector3, front: Vector3, w: Vector2, h: float
 		_piece(p+Vector3.UP*y,Vector3(w.x+0.34,0.18,w.y+0.34),trim)
 		for x in [-w.x*0.31,0.0,w.x*0.31]:
 			_shutters(front+Vector3(x,y+1.15,0.07),roof.darkened(0.22))
-			_piece(p+Vector3(x,y+1.15,-w.y*0.5-0.04),Vector3(0.6,0.95,0.07),_surface("wood",BINDING))
+			_window_tile(p + Vector3(x, y + 1.15, -w.y * 0.5 - 0.04), Vector3(0.6, 0.95, 0.07), "wood", BINDING)
 		for side in [-1.0,1.0]:
 			for z in [-w.y*0.25,w.y*0.25]:
 				_side_window(p+Vector3(side*w.x*0.5,y+1.1,z),side,roof)
 		if (absi(hash(id))+row)%3==0:
 			_piece(front+Vector3(0,y+0.14,0.42),Vector3(w.x*0.8,0.14,0.8),trim)
+			_add_camera_box(AABB(front + Vector3(-w.x * 0.4, y + 0.07, 0.02), Vector3(w.x * 0.8, 0.14, 0.8)))
+			_add_camera_box(AABB(front + Vector3(-w.x * 0.4, y + 0.17, 0.73), Vector3(w.x * 0.8, 0.56, 0.10)))
 			_piece(front+Vector3(0,y+0.68,0.78),Vector3(w.x*0.8,0.09,0.09),trim)
 			for i in 9:
 				_piece(front+Vector3((i-4)*w.x*0.097,y+0.42,0.78),Vector3(0.06,0.5,0.06),trim)

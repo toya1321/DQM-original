@@ -18,11 +18,11 @@ void fragment() {
 	float midrib = (1.0 - smoothstep(0.018, 0.061, center)) * (1.0 - smoothstep(0.025, 0.13, fine));
 	float veins = sin((UV.y - center * 0.31) * 51.0);
 	float lateral = smoothstep(0.39, 0.94, veins) * (1.0 - smoothstep(0.025, 0.082, fine));
-	float base = mix(0.76, 1.11, smoothstep(0.03, 0.85, UV.y));
+	float base = mix(0.70 - 0.18 * blade, 1.11, smoothstep(0.02, 0.86, UV.y));
 	base += midrib * 0.17 + lateral * (0.062 - blade * 0.035);
 	ALBEDO = COLOR.rgb * base;
 	// A little light comes through the thin leaves, even when they face away from the sun.
-	EMISSION = ALBEDO * mix(0.08, 0.045, blade);
+	EMISSION = ALBEDO * mix(0.048, 0.024 + 0.022 * UV.y, blade);
 	ROUGHNESS = 0.84 - midrib * 0.12;
 	SPECULAR = 0.22;
 }

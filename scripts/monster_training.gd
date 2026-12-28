@@ -135,6 +135,9 @@ static func allowed_trees(profile: Dictionary) -> Array[String]:
 	var trees: Array[String] = []
 	if profile.is_empty():
 		return trees
+	if profile.has("fusion_trees"):
+		trees.assign(profile["fusion_trees"])
+		return trees
 	trees.append(SPECIES[profile["species"]]["tree"])
 	var secondary: String = profile["secondary"]
 	if not secondary.is_empty():
@@ -152,7 +155,7 @@ static func earned_sp(level: int) -> int:
 
 
 static func unspent_sp(profile: Dictionary, level: int) -> int:
-	var available := earned_sp(level) + int(profile.get("starter_sp", 0))
+	var available := earned_sp(level) + int(profile.get("starter_sp", 0)) + int(profile.get("inherited_sp", 0))
 	for amount in profile["points"].values():
 		available -= int(amount)
 	return available
@@ -175,9 +178,23 @@ static func restore_profile(value: Variant, id: String, level: int) -> Dictionar
 	var starting := 10 if species == "slime" and value.get("starter_sp") == 10 else 0
 	var result := {"species": species, "personality": personality, "secondary": secondary,
 		"starter_sp": starting, "points": {}, "individual": _restore_individual(value.get("individual"))}
+	var inherited: Variant = value.get("fusion_trees")
+	if inherited is Array:
+		var chosen: Array[String] = []
+		for tree in inherited:
+			if tree is String and TREES.has(tree) and tree not in chosen and chosen.size() < 3:
+				chosen.append(tree)
+		if not chosen.is_empty():
+			result["fusion_trees"] = chosen
+			var maximum := 0
+			for tree in chosen:
+				maximum += int(TREES[tree]["nodes"].back()["sp"])
+			var saved_bonus: Variant = value.get("inherited_sp", 0)
+			if saved_bonus is int or saved_bonus is float:
+				result["inherited_sp"] = clampi(int(saved_bonus), 0, maximum)
 	var saved: Variant = value.get("points")
 	if saved is Dictionary:
-		var remaining := earned_sp(level) + starting
+		var remaining := unspent_sp(result, level)
 		for tree in allowed_trees(result):
 			var raw: Variant = saved.get(tree)
 			if raw is int or raw is float:

@@ -1,6 +1,7 @@
 extends Node3D
 
 const HeroMotion := preload("res://scripts/trail/hero_motion.gd")
+const TRAVELER_HEIGHT := 1.65
 
 const MODELS := {
 	"slime": preload("res://assets/slime_local/m000_00_animated.glb"),

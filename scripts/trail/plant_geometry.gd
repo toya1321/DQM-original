@@ -4,6 +4,7 @@ const BARK := preload("res://scripts/trail/tree_bark.gdshader")
 const SPRAYS := preload("res://scripts/trail/canopy_spray.gdshader")
 const LEAF_ART := preload("res://assets/terrain/leaf_spray.webp")
 const NEEDLE_ART := preload("res://assets/terrain/pine_spray.webp")
+const FLOWERS := preload("res://scripts/trail/flower_geometry.gd")
 const LEAVES := preload("res://scripts/trail/foliage.gdshader")
 const BARK_COLOR := preload("res://assets/terrain/bark_albedo.webp")
 const BARK_DETAIL := preload("res://assets/terrain/bark_detail.webp")
@@ -26,7 +27,9 @@ func tree(kind: String, variant: int) -> ArrayMesh:
 	return _meshes[key]
 
 
-func ground(kind: String) -> ArrayMesh:
+func ground(kind: String, variety := 0, detailed := true) -> ArrayMesh:
+	if kind == "flower":
+		return FLOWERS.get_mesh(variety, detailed)
 	if not _meshes.has(kind):
 		_meshes[kind] = _make_ground(kind)
 	return _meshes[kind]
@@ -217,22 +220,6 @@ func _make_ground(kind: String) -> ArrayMesh:
 	var plant := SurfaceTool.new()
 	plant.begin(Mesh.PRIMITIVE_TRIANGLES)
 	plant.set_material(_foliage(kind != "shrub"))
-	if kind == "flower":
-		for index in 4:
-			var angle := index * 2.39996
-			var direction := Vector3(cos(angle), 0, sin(angle))
-			var stem := direction * (0.04 + index * 0.023)
-			var height := 0.21 + rng.randf_range(0.04, 0.16)
-			var tilt := (Vector3.UP + direction * 0.28).normalized()
-			_leaf(plant, stem, tilt, height, 0.021, 0, SAGE, 1.0)
-			_leaf(plant, stem + tilt * height * 0.42, direction + Vector3.UP * 0.45, 0.127, 0.042, 0.14, SAGE, 0.6)
-			var head := stem + tilt * height
-			var dye: Color = [Color("#ffe2a2"), Color("#e7ad98"), Color("#efeee0"), Color("#c9acf1")][index]
-			for petal in 5:
-				var radial := direction.rotated(Vector3.UP, petal * TAU / 5.0)
-				_leaf(plant, head, radial + Vector3.UP * 0.26, 0.080, 0.046, 0.09, dye, 1.0)
-			_leaf(plant, head + Vector3.UP * 0.025 - direction * 0.02, direction, 0.052, 0.044, 0, Color("#dca14e"), 1.0)
-		return plant.commit()
 	if kind == "shrub":
 		var stems := SurfaceTool.new()
 		stems.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -253,18 +240,19 @@ func _make_ground(kind: String) -> ArrayMesh:
 		var shrub := stems.commit()
 		plant.commit(shrub)
 		return shrub
-	for index in (9 if kind == "reed" else 7):
+	var reed := kind == "reed"
+	for index in (9 if reed else 12):
 		var angle := index * 2.39996
 		var direction := Vector3(cos(angle), 0, sin(angle))
-		var height := rng.randf_range(0.29, 0.59) if kind == "reed" else rng.randf_range(0.13, 0.29)
-		var dye := SAGE.lerp(OCHRE, rng.randf_range(0.12, 0.53))
-		_grass_blade(plant, direction, height, dye, rng)
+		var height := rng.randf_range(0.29, 0.59) if reed else rng.randf_range(0.16, 0.36)
+		var dye := SAGE.lerp(OCHRE, rng.randf_range(0.12, 0.53)) if reed else Color("#456e32").lerp(Color("#9dbb62"), rng.randf_range(0.12, 0.90))
+		_grass_blade(plant, direction, height, dye, 0.14 if reed else 0.34, rng)
 	return plant.commit()
 
 
-func _grass_blade(tool: SurfaceTool, direction: Vector3, height: float, color: Color, rng: RandomNumberGenerator) -> void:
+func _grass_blade(tool: SurfaceTool, direction: Vector3, height: float, color: Color, spread: float, rng: RandomNumberGenerator) -> void:
 	var side := direction.cross(Vector3.UP)
-	var start := direction * rng.randf_range(0.016, 0.14)
+	var start := direction * rng.randf_range(0.016, spread)
 	var blade_width := rng.randf_range(0.013, 0.027)
 	var mid := start + direction * height * 0.18 + Vector3.UP * height * 0.56
 	var end := start + direction * height * 0.70 + Vector3.UP * height * 0.90

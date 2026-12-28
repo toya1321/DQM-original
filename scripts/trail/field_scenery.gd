@@ -1,5 +1,7 @@
 extends Node3D
 
+const RoyalProps := preload("res://scripts/trail/royal_props.gd")
+
 const CapitalScenery := preload("res://scripts/trail/capital_scenery.gd")
 const TownScenery := preload("res://scripts/trail/town_scenery.gd")
 const ItemCatalog := preload("res://scripts/item_catalog.gd")
@@ -37,6 +39,8 @@ var _plant_buckets: Dictionary = {}
 var _plant_geometry := PlantGeometry.new()
 var _pickup_icons: Array[Sprite3D] = []
 var _clock := 0.0
+var _grandia: CapitalScenery
+var grandia_proxy: CapitalScenery
 var _river_surface: ShaderMaterial
 var _coast_surface: ShaderMaterial
 var _spring_surface: ShaderMaterial
@@ -66,6 +70,7 @@ func build(parent: Node3D) -> void:
 	_plant_districts()
 	_plant_outer_districts()
 	_plant_understory()
+	_fill_open_grass()
 	_flush_props()
 	_flush_plants()
 
@@ -106,9 +111,14 @@ func _make_ground() -> void:
 			var origin := Vector2(x, z)
 			var tool := SurfaceTool.new()
 			tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+			var lowest := INF
+			var highest := -INF
 			for row in 17:
 				for col in 17:
 					var p := origin + Vector2(col, row)
+					var height: float = terrain.terrain_vertex(Vector2i(p))
+					lowest = minf(lowest, height)
+					highest = maxf(highest, height)
 					var normal := Vector3(
 						terrain.natural_height(p - Vector2.RIGHT * 0.21) - terrain.natural_height(p + Vector2.RIGHT * 0.21),
 						0.42,
@@ -116,11 +126,14 @@ func _make_ground() -> void:
 					).normalized()
 					tool.set_normal(normal)
 					tool.set_color(_ground_weights(p))
+					var shore := Layout.coast_weight(p) * smoothstep(-7.2, -2.0, p.x - Layout.coast_edge(p.y))
+					var quarry := smoothstep(75.0, 92.0, p.x) * (1.0 - smoothstep(13.0, 29.0, absf(p.y + 36.0)))
+					tool.set_uv(Vector2(shore, quarry))
 					var tile_mix := 0.0
 					if Layout.VILLAGE_BOUNDS.grow(2.4).has_point(p):
 						tile_mix = Layout.Town.paving(Layout.Town.from_field(p))
 					tool.set_uv2(Vector2(tile_mix, Layout.City.pavement(p)))
-					tool.add_vertex(Vector3(p.x, terrain.terrain_vertex(Vector2i(p)), p.y))
+					tool.add_vertex(Vector3(p.x, height, p.y))
 			for row in 16:
 				for col in 16:
 					var corner := row * 17 + col
@@ -129,7 +142,9 @@ func _make_ground() -> void:
 			var tile := MeshInstance3D.new()
 			tile.mesh = tool.commit()
 			tile.material_override = material
-			tile.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			# Only tall ground sections need to cast shadows across the valley.
+			if highest - lowest < 4.1:
+				tile.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			add_child(tile)
 
 
@@ -295,6 +310,10 @@ func _make_spring(height: float) -> void:
 
 
 func set_water_light(day: float, warm: float, sun_direction: Vector3) -> void:
+	if is_instance_valid(_grandia):
+		_grandia.set_daylight(day)
+	if is_instance_valid(grandia_proxy):
+		grandia_proxy.set_daylight(day)
 	if not _river_surface:
 		return
 	for surface: ShaderMaterial in [_river_surface, _spring_surface, _coast_surface, _village_brook]:
@@ -530,10 +549,10 @@ func _abbey_and_east_road() -> void:
 
 
 func _build_grandia() -> void:
-	var city := CapitalScenery.new()
-	city.name = "Grandia"
-	add_child(city)
-	city.build(terrain)
+	_grandia = CapitalScenery.new()
+	_grandia.name = "Grandia"
+	add_child(_grandia)
+	_grandia.build(terrain)
 	var breeds := RandomNumberGenerator.new()
 	breeds.seed = 85163
 	var copses := [Vector2(75,-117),Vector2(93,-133),Vector2(98,-121),
@@ -551,7 +570,7 @@ func _build_grandia() -> void:
 			var collision := height*0.17
 			terrain.add_footprint(Rect2(at-Vector2.ONE*collision,Vector2.ONE*collision*2.0))
 			terrain.add_camera_box(AABB(p-Vector3(collision,0.10,collision),Vector3(collision*2,height*1.6,collision*2)))
-	for at: Vector2 in [Vector2(116.1,-120),Vector2(147.8,-122.5),Vector2(136,-126),Vector2(121.25,-95.9),Vector2(144.7,-133),Vector2(124.1,-146.5),Vector2(136,-146.9)]:
+	for at: Vector2 in [Vector2(116.1,-120),Vector2(147.9,-124.85),Vector2(136,-126),Vector2(121.25,-95.9),Vector2(144.7,-133),Vector2(124.1,-146.5),Vector2(136,-146.9)]:
 		if not terrain.can_walk(at,0.32):
 			continue
 		var p: Vector3 = terrain.locate(at)
@@ -576,6 +595,7 @@ func _make_coast() -> void:
 	var tide := _shape(Vector3(196, Layout.COAST_WATER_LEVEL, 15), coast, Color.WHITE, self)
 	_coast_surface = ShaderMaterial.new()
 	_coast_surface.shader = WATER
+	_coast_surface.set_shader_parameter("coast", true)
 	_coast_surface.set_shader_parameter("falls_center", Vector2(-500, -500))
 	tide.material_override = _coast_surface
 	tide.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -589,6 +609,11 @@ func _make_coast() -> void:
 		terrain.add_footprint(Rect2(at - Vector2(0.24, 0.40), Vector2(0.48, 0.80)))
 	for at: Vector2 in [Vector2(130, -83), Vector2(139, -72), Vector2(149, -78), Vector2(146, -51), Vector2(145, -40)]:
 		_bank_rock(at, Vector3(1.64, 0.96, 1.31), at.y, 2, true)
+	var rock_shore := [-72.4, -73.5, -77.1, -79.0, -84.1, -85.4, -88.2]
+	for index in rock_shore.size():
+		var z: float = rock_shore[index]
+		var at := Vector2(Layout.coast_edge(z) + 0.78 + sin(index * 1.57) * 0.68, z)
+		_bank_rock(at, Vector3(2.1 + index % 3 * 0.64, 2.0 + sin(index * 2.12) * 0.95, 2.6), index * 0.71, index % 4, false)
 
 
 func _location_label(at: Vector3, caption: String, height: float) -> void:
@@ -816,16 +841,20 @@ func _strata_mesh(variant: int) -> ArrayMesh:
 	random.seed = 30583 + variant * 31
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-	const SIDES := 8
-	var heights := [-0.34, -0.08, 0.38, 0.77]
-	var radii := [0.34, 0.51, 0.49, 0.27]
+	const SIDES := 12
+	var heights := [-0.34, -0.10, 0.07, 0.28, 0.42, 0.63, 0.77]
+	var radii := [0.35, 0.50, 0.46, 0.53, 0.45, 0.37, 0.24]
+	var face_widths := PackedFloat32Array()
+	for index in SIDES:
+		face_widths.append(random.randf_range(0.85, 1.12))
 	for row in heights.size():
 		for index in SIDES:
-			var angle := index * TAU / SIDES + random.randf_range(-0.14, 0.16)
-			var rim: float = radii[row] * random.randf_range(0.81, 1.19)
+			var angle := index * TAU / SIDES + 0.095 * sin(index * 2.17 + variant)
+			var rim: float = radii[row] * face_widths[index] * random.randf_range(0.91, 1.08)
 			var x := cos(angle) * rim + (heights[row] as float) * 0.10
 			var z := sin(angle) * rim - (heights[row] as float) * 0.16
-			tool.add_vertex(Vector3(x, heights[row] + random.randf_range(-0.08, 0.11), z))
+			var bedding := sin(index * 0.83 + variant) * 0.055
+			tool.add_vertex(Vector3(x, heights[row] + bedding + random.randf_range(-0.04, 0.038), z))
 	var cap := heights.size() * SIDES
 	tool.add_vertex(Vector3(0.02, 0.82, -0.11))
 	for row in range(heights.size() - 1):
@@ -929,21 +958,12 @@ func _make_loot() -> void:
 
 
 func _make_chest(holder: Node3D) -> void:
-	_box(Vector3(0, 0.21, 0), Vector3(1.04, 0.42, 0.66), Color("#844c33"), holder)
-	_box(Vector3(0, 0.065, 0), Vector3(1.10, 0.12, 0.70), TIMBER.darkened(0.23), holder)
-	_box(Vector3(0, 0.435, 0), Vector3(0.92, 0.026, 0.55), Color("#382824"), holder)
+	RoyalProps.place(holder, "ChestBody", Vector3.ZERO)
 	var lid := Node3D.new()
 	lid.name = "Lid"
-	lid.position = Vector3(0, 0.43, -0.31)
+	lid.position = Vector3(0, 0.40, -0.32)
 	holder.add_child(lid)
-	_box(Vector3(0, 0.115, 0.31), Vector3(1.10, 0.23, 0.68), Color("#b86b4a"), lid)
-	_box(Vector3(0, 0.25, 0.31), Vector3(0.99, 0.085, 0.55), TIMBER, lid)
-	for x in [-0.39, 0.39]:
-		_box(Vector3(x, 0.23, 0), Vector3(0.11, 0.46, 0.705), GOLD.darkened(0.2), holder)
-		_box(Vector3(x, 0.13, 0.31), Vector3(0.115, 0.28, 0.715), GOLD, lid)
-	_box(Vector3(0, 0.13, 0.67), Vector3(0.20, 0.22, 0.06), GOLD, lid)
-	_box(Vector3(0, 0.13, 0.711), Vector3(0.065, 0.08, 0.023), Color("#583824"), lid)
-
+	RoyalProps.place(lid, "ChestLid", Vector3.ZERO)
 
 func _plant_districts() -> void:
 	for district: Rect2 in [Rect2(-66, -63, 45, 75), Rect2(25, -62, 46, 70), Rect2(-66, -114, 137, 54), Rect2(-25, -65, 51, 40)]:
@@ -1048,6 +1068,26 @@ func _plant_understory() -> void:
 			_plant_bed(at, planter)
 
 
+func _fill_open_grass() -> void:
+	var scatter := RandomNumberGenerator.new()
+	scatter.seed = 8134
+	for district: Array in [
+		[Rect2(-22, -29, 46, 47), 2700],
+		[Rect2(8, 24, 45, 24), 1200],
+		[Rect2(37, -69, 23, 15), 980],
+	]:
+		var area: Rect2 = district[0]
+		for index in int(district[1]):
+			var at := area.position + Vector2(scatter.randf(), scatter.randf()) * area.size
+			var patch := sin(at.x * 1.43 + at.y * 0.67) * cos(at.y * 1.07 - at.x * 0.32)
+			if scatter.randf() > 0.65 + patch * 0.28 or not terrain.can_decorate(at, 1.38):
+				continue
+			var scale_factor := scatter.randf_range(0.58, 1.26) + patch * 0.14
+			var pose := Transform3D(Basis(Vector3.UP, scatter.randf() * TAU).scaled(Vector3.ONE * scale_factor), terrain.locate(at))
+			var tint := Color.WHITE.lerp(Color("#9cc368"), scatter.randf_range(0.05, 0.46))
+			_queue_plant("flower" if index % 23 == 0 else "grass", 0, pose, tint)
+
+
 func _plant_bed(at: Vector2, planter: RandomNumberGenerator) -> void:
 	if not terrain.can_decorate(at, 1.72):
 		return
@@ -1080,7 +1120,12 @@ func queue_tree(conifer: bool, at: Vector3, factor: Vector3, yaw: float, tint: C
 func _queue_plant(kind: String, variant: int, pose: Transform3D, tint: Color) -> void:
 	var trees := kind in ["oak", "pine"]
 	var chunk := 24.0 if trees else 10.0
-	var key := [kind, variant, floori(pose.origin.x / chunk), floori(pose.origin.z / chunk)]
+	var x := floori(pose.origin.x / chunk)
+	var z := floori(pose.origin.z / chunk)
+	if kind == "flower":
+		variant = posmod(x * 19 + z * 47, 3)
+		tint = Color.WHITE.lerp(tint, 0.16)
+	var key := [kind, variant, x, z]
 	if not _plant_buckets.has(key):
 		_plant_buckets[key] = {"kind": kind, "variant": variant, "trees": trees, "poses": [], "colors": []}
 	_plant_buckets[key]["poses"].append(pose)
@@ -1089,28 +1134,46 @@ func _queue_plant(kind: String, variant: int, pose: Transform3D, tint: Color) ->
 
 func _flush_plants() -> void:
 	for entry: Dictionary in _plant_buckets.values():
-		var instances := MultiMesh.new()
-		instances.transform_format = MultiMesh.TRANSFORM_3D
-		instances.use_colors = true
-		var kind: String = entry["kind"]
-		var tall: bool = entry["trees"]
-		instances.mesh = _plant_geometry.tree(kind, entry["variant"]) if tall else _plant_geometry.ground(kind)
-		var transforms: Array = entry["poses"]
-		var colors: Array = entry["colors"]
-		instances.instance_count = transforms.size()
-		for index in transforms.size():
-			instances.set_instance_transform(index, transforms[index])
-			instances.set_instance_color(index, colors[index])
-		var batch := MultiMeshInstance3D.new()
-		batch.name = "Plants_%s" % kind
-		batch.multimesh = instances
-		batch.extra_cull_margin = 0.4
-		if not tall:
-			batch.visibility_range_end = 94.0 if kind == "shrub" else 68.0
-			batch.visibility_range_end_margin = 7.0
-			batch.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		add_child(batch, true)
+		if entry["kind"] == "flower":
+			_add_plant_batch(entry, true, 0.0, 24.0, 0.0)
+			_add_plant_batch(entry, false, 24.0, 68.0, 0.0)
+		else:
+			var reach := 0.0 if entry["trees"] else (94.0 if entry["kind"] == "shrub" else 68.0)
+			_add_plant_batch(entry, true, 0.0, reach, 0.0 if entry["trees"] else 7.0)
 	_plant_buckets.clear()
+
+
+func _add_plant_batch(entry: Dictionary, detailed: bool, near: float, far: float, margin: float) -> void:
+	var instances := MultiMesh.new()
+	instances.transform_format = MultiMesh.TRANSFORM_3D
+	instances.use_colors = true
+	var kind: String = entry["kind"]
+	var tall: bool = entry["trees"]
+	var variety: int = entry["variant"]
+	instances.mesh = _plant_geometry.tree(kind, variety) if tall else _plant_geometry.ground(kind, variety, detailed)
+	var transforms: Array = entry["poses"]
+	var colors: Array = entry["colors"]
+	var center := Vector3.ZERO
+	for pose: Transform3D in transforms:
+		center += pose.origin
+	center /= transforms.size()
+	instances.instance_count = transforms.size()
+	for index in transforms.size():
+		var pose: Transform3D = transforms[index]
+		pose.origin -= center
+		instances.set_instance_transform(index, pose)
+		instances.set_instance_color(index, colors[index])
+	var batch := MultiMeshInstance3D.new()
+	batch.name = "Plants_%s" % kind
+	batch.multimesh = instances
+	batch.position = center
+	batch.extra_cull_margin = 0.4
+	batch.visibility_range_begin = near
+	batch.visibility_range_end = far
+	batch.visibility_range_end_margin = margin
+	if not tall:
+		batch.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(batch, true)
 
 
 func _prop(reference: PackedScene, at: Vector3, factor: Vector3, yaw: float, foliage: Color, shade: int) -> void:
@@ -1176,6 +1239,7 @@ func surface_material(finish: String, tint: Color) -> ShaderMaterial:
 		material.set_shader_parameter("detail_map", MATERIAL_TEXTURES[finish][1])
 		material.set_shader_parameter("repeats", 0.53 if finish == "timber" else 0.69)
 		material.set_shader_parameter("tint", Color.WHITE.lerp(tint, 0.24))
+		material.set_shader_parameter("layered_rock", finish == "cliff")
 		_prop_materials[key] = material
 	return _prop_materials[key]
 

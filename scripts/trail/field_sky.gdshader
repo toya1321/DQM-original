@@ -32,11 +32,11 @@ void sky() {
 	float altitude = max(direction.y, 0.0);
 	float day = clamp(daylight, 0.0, 1.0);
 	float sun_angle = max(dot(direction, sun_direction), 0.0);
-	float low = pow(1.0 - altitude, 3.15);
+	float low = pow(1.0 - altitude, 6.0);
 	float glow = pow(sun_angle, 5.5);
 
-	vec3 top = mix(vec3(0.030,0.050,0.115), vec3(0.18,0.48,0.77), day);
-	vec3 horizon = mix(vec3(0.13,0.18,0.30), vec3(0.66,0.82,0.90), day);
+	vec3 top = mix(vec3(0.024,0.044,0.105), vec3(0.038,0.34,0.80), day);
+	vec3 horizon = mix(vec3(0.11,0.16,0.28), vec3(0.43,0.68,0.89), day);
 	vec3 color = mix(top, horizon, low);
 	color = mix(color, vec3(0.91,0.44,0.22), twilight * low * (0.30 + glow * 0.62));
 	color = mix(color, horizon * 0.68, (1.0 - smoothstep(-0.47, -0.02, direction.y)));
@@ -50,12 +50,12 @@ void sky() {
 		* (1.0 - day) * (1.0 - twilight * 0.75) * smoothstep(0.02, 0.24, altitude);
 
 	if (direction.y > 0.015) {
-		vec2 cloud_uv = direction.xz / (altitude + 0.31) * 2.15;
+		vec2 cloud_uv = direction.xz / (altitude + 0.31) * 2.55;
 		cloud_uv += vec2(TIME * 0.016, TIME * 0.009);
 		float density = clouds(cloud_uv);
-		float cover = smoothstep(0.44, 0.67, density) * smoothstep(0.024, 0.13, altitude);
+		float cover = smoothstep(0.54, 0.71, density) * smoothstep(0.024, 0.13, altitude);
 		float sun_edge = clamp(density * 1.3 - clouds(cloud_uv + sun_direction.xz * 0.24), 0.0, 1.0);
-		vec3 bottom = mix(vec3(0.12,0.15,0.24), vec3(0.69,0.75,0.81), day);
+		vec3 bottom = mix(vec3(0.12,0.15,0.24), vec3(0.65,0.73,0.83), day);
 		vec3 silver = mix(vec3(0.29,0.35,0.46), vec3(0.97,0.98,0.94), day);
 		bottom = mix(bottom, vec3(0.76,0.41,0.32), twilight * 0.64);
 		silver = mix(silver, vec3(1.0,0.77,0.48), twilight * 0.76);
