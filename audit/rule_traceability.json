@@ -4010,15 +4010,15 @@
         "C80-01",
         "C78-11"
       ],
-      "classification": "仕様不一致",
-      "review": "STATIC_REVIEW_ONLY",
+      "classification": "部分実装",
+      "review": "SPEED_IMPLEMENTED_SYNTHETIC_TESTED_TACTICS_PENDING",
       "evidence": [
         {
           "path": "scripts/game.gd",
           "line": 1340
         }
       ],
-      "finding": "作戦5・速度1/2。旧作戦の対応は未決"
+      "finding": "1/2/3倍速の切替・保存復元を実装し人工統合試験済み。作戦は旧5種を維持、旧作戦対応は未決。実機未確認。"
     },
     {
       "id": "D84-05",

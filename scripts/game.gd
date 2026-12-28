@@ -26,6 +26,8 @@ const MAX_NAME_LENGTH := 12
 const PARTY_LIMIT := 4
 const ITEM_LIMIT := 99
 const MEALS_PER_FOE := 3
+## C78-11 / D84-04: preserve existing 1x/2x and add approved 3x.
+const BATTLE_SPEEDS := [1, 2, 3]
 const MEAT_RANK_SCALE := {"G": 1.0, "F": 0.8, "E": 0.4, "D": 0.4, "C": 0.3, "B": 0.2}
 const LEVEL_CAP := MonsterTraining.MAX_LEVEL
 const XP_PER_LEVEL := 18
@@ -1338,8 +1340,27 @@ func _cycle_technique(key: String) -> void:
 
 
 func _toggle_battle_speed() -> void:
-	battle_speed = 2 if battle_speed == 1 else 1
+	if page != Page.BATTLE or resolving or battle_done:
+		return
+	var index := BATTLE_SPEEDS.find(battle_speed)
+	if index == -1:
+		push_warning("Battle speed is unregistered; selection unchanged.")
+		return
+	battle_speed = BATTLE_SPEEDS[(index + 1) % BATTLE_SPEEDS.size()]
 	_show_battle_menu(BattleMenu.PARTY)
+
+
+func _restore_battle_speed(value: Variant) -> bool:
+	# JSON numbers can be floats. Accept only exact approved values, never clamp.
+	if not (value is int or value is float):
+		return false
+	if not is_finite(float(value)) or float(value) < 1.0 or float(value) > 3.0:
+		return false
+	var speed := int(value)
+	if float(value) != float(speed) or speed not in BATTLE_SPEEDS:
+		return false
+	battle_speed = speed
+	return true
 
 
 func _toggle_battle_auto() -> void:
@@ -3087,9 +3108,8 @@ func _load_save() -> void:
 				if COMMAND_TECHNIQUE.values().has(key) and (value is int or value is float):
 					rules[key] = clampi(int(value), 0, 2)
 			technique_preferences[id] = rules
-	var saved_speed: Variant = data.get("battle_speed", 1)
-	if saved_speed is int or saved_speed is float:
-		battle_speed = clampi(int(saved_speed), 1, 2)
+	if data.has("battle_speed") and not _restore_battle_speed(data["battle_speed"]):
+		push_warning("Saved battle speed is unregistered; current setting preserved.")
 	_load_inventory(data, version)
 	seen_species.clear()
 	var saved_seen: Variant = data.get("seen_species")
