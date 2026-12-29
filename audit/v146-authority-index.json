@@ -1,0 +1,1778 @@
+{
+  "version": "1.46",
+  "kind": "DECISION_LOOKUP_ONLY",
+  "total": 196,
+  "rosterApprovalSeparate": 1438,
+  "sourceHashes": {
+    "ROUND_85_APPROVED_RULE_REGISTER.json": "b80608237998ca92af98e797183f47c40b59a02c4849c29f5af3bc060ce23c0a",
+    "ROUND_96_APPROVED_PRODUCTION_REGISTER.json": "73eeaf5fe2b252c467f0f0a0878fb8005074603d98b21c5a2261add46087731d",
+    "ROUND_107_APPROVED_DESIGN_REGISTER.json": "f01ba288e86e8fe26ef2a4118b97d83e824e2e8a61ec4b515eab60d10b74c649"
+  },
+  "rows": [
+    {
+      "id": "C74-01",
+      "title": "通常攻撃",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C74-02",
+      "title": "呪文曲線",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C74-03",
+      "title": "回復曲線",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C74-04",
+      "title": "物理会心",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C74-05",
+      "title": "呪文会心",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C74-06",
+      "title": "命中",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C74-07",
+      "title": "回避",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C74-08",
+      "title": "行動順序",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C74-09",
+      "title": "丸め",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C74-10",
+      "title": "威力上限",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C74-53",
+      "title": "テンション",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C74-54",
+      "title": "連携",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C74-55",
+      "title": "相殺",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C74-65",
+      "title": "逃走",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C75-01",
+      "title": "属性耐性倍率",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C75-02",
+      "title": "異常耐性成功率",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C75-03",
+      "title": "眠り自然回復",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C75-04",
+      "title": "マヒ自然回復",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C75-05",
+      "title": "混乱行動抽選",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C75-06",
+      "title": "毒4段階減少率",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C75-07",
+      "title": "呪いMP減少量",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C75-08",
+      "title": "即死率",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C75-09",
+      "title": "ブレイク重複",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C75-10",
+      "title": "ハック成功率・順序",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C75-11",
+      "title": "能力変化全段階倍率",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C75-12",
+      "title": "小型回避",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C75-13",
+      "title": "メガHP依存威力",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C75-14",
+      "title": "ギガ能力・威力",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C75-15",
+      "title": "超ギガ能力・威力",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C75-16",
+      "title": "メタル複合",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C75-17",
+      "title": "AI能力上限表",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C75-18",
+      "title": "AI回数抽選",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C75-19",
+      "title": "自動HP回復",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C75-20",
+      "title": "自動MP回復",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C75-21",
+      "title": "ギャンブル確率倍率",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C75-22",
+      "title": "軽減重複順",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C75-23",
+      "title": "反射例外持続",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C75-24",
+      "title": "カウンター率",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C75-25",
+      "title": "ボディ異常率",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C75-26",
+      "title": "くじけぬ心率",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C75-27",
+      "title": "てんし率",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C75-28",
+      "title": "最後のあがき乱数上限",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C75-29",
+      "title": "ザオラル率",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C75-30",
+      "title": "ザオリクHP",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C75-31",
+      "title": "特攻率",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C76-01",
+      "title": "基本式",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C76-02",
+      "title": "種族係数",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C76-03",
+      "title": "残HP補正",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C76-04",
+      "title": "肉別補正",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C76-05",
+      "title": "テンション補正",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C76-06",
+      "title": "同種所持補正",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C76-07",
+      "title": "AI回数補正",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C76-08",
+      "title": "特性各段階・極大",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C76-09",
+      "title": "失敗怒り率",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C76-10",
+      "title": "親能力継承",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C76-11",
+      "title": "成長率継承",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C76-12",
+      "title": "位階候補式",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C76-13",
+      "title": "SP継承・丸め",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C76-14",
+      "title": "証生成条件",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C76-15",
+      "title": "種継承・超過処理",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C76-16",
+      "title": "改上限倍率",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C76-17",
+      "title": "Lv101–120経験値",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C76-18",
+      "title": "Lv101–120SP",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C76-19",
+      "title": "経験値枠数対匹数",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C76-20",
+      "title": "経験値倍率重複",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C76-21",
+      "title": "合体HPMP",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C76-22",
+      "title": "合体4能力",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C76-23",
+      "title": "解除HPMP分配",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C76-24",
+      "title": "合体耐性",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C76-25",
+      "title": "ライドインパクト",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C76-26",
+      "title": "合体特性倍率",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C77-01",
+      "title": "取得・ID・適格性",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C77-02",
+      "title": "品質Q・履歴snapshot",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C77-03",
+      "title": "地図Lv・内部rank・階数",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C77-04",
+      "title": "独立乱数・生成版",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C77-05",
+      "title": "室・通路・安全・配置",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C77-06",
+      "title": "出現・スカウト条件",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C77-07",
+      "title": "神地図・特殊階",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C77-08",
+      "title": "青箱rank・内容",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C77-09",
+      "title": "run状態・探索",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C77-10",
+      "title": "ボス固有加入",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C77-11",
+      "title": "戦闘・クリア・次地図",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C77-12",
+      "title": "所持・保留・削除",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C77-13",
+      "title": "保存・版・検証",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C78-01",
+      "title": "道具効果・価格・利用",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C78-02",
+      "title": "G/EXP/drop・地図・大会経済",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C78-03",
+      "title": "通貨・所持・メダル",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C78-04",
+      "title": "店舗/サービス/街仕様",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C78-05",
+      "title": "装備・刻印",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C78-06",
+      "title": "錬金・価格不増証明",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C78-07",
+      "title": "保留報酬",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C78-08",
+      "title": "共通マスター型・承認gate",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C78-09",
+      "title": "技/スキル/特性/効果型",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C78-10",
+      "title": "画面遷移と公開条件",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C78-11",
+      "title": "入力・設定",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C78-12",
+      "title": "G/E時計・乱数",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C78-13",
+      "title": "共通取引",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C78-14",
+      "title": "セーブ設計・容量",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C78-15",
+      "title": "移行/復元",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C78-16",
+      "title": "受入ゲート",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C80-01",
+      "title": "作戦と使用特技設定",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C80-02",
+      "title": "命令・追加token・再評価",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C80-03",
+      "title": "評価用可視情報・予測",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C80-04",
+      "title": "作戦ごとの重み・特徴量",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C80-05",
+      "title": "作戦filter・同点・fallback",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C80-06",
+      "title": "敵汎用AI・phase table",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C80-07",
+      "title": "編成・手動交代",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C80-08",
+      "title": "交換token守恒",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C80-09",
+      "title": "全滅時自動交替",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C80-10",
+      "title": "強制編成交換とロック",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C80-11",
+      "title": "自然加入率",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C80-12",
+      "title": "自然加入の対象・報酬・保留",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C80-13",
+      "title": "終戦状態と治療scope",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C80-14",
+      "title": "終戦順・取引・安全復帰",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C81-01",
+      "title": "身体・占有幅",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C81-02",
+      "title": "恒久サイズの変更経路",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C81-03",
+      "title": "配置と上限",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C81-04",
+      "title": "配合stageと解放",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C81-05",
+      "title": "特性の由来と固定",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C81-06",
+      "title": "特性cost・排他",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C81-07",
+      "title": "技能・種・証プレビュー",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C81-08",
+      "title": "性格取得と変更",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C81-09",
+      "title": "性格の基礎cap配分",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C81-10",
+      "title": "性格成長・作戦",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C81-11",
+      "title": "ペイント独立取引",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C81-12",
+      "title": "共通プレビュー・原子的保存",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C82-01",
+      "title": "接触tickと優先順位",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C82-02",
+      "title": "先制分類と抽選",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C82-03",
+      "title": "エンカウント予約・結果",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C82-04",
+      "title": "格下とアイテム競合",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C82-05",
+      "title": "能力解放確定経路",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C82-06",
+      "title": "通行述語と入口",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C82-07",
+      "title": "モード・船・転送",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C82-08",
+      "title": "能力喪失復帰・安全点",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C82-09",
+      "title": "ファストトラベル・到達性",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C82-10",
+      "title": "G/E時刻とscope",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C82-11",
+      "title": "再生・宿・世代",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C82-12",
+      "title": "営業時間とNPC予約",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C82-13",
+      "title": "世界差分",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C82-14",
+      "title": "探索率・公開",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C82-15",
+      "title": "保存・復元・検収",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C83-01",
+      "title": "版・型・必須値・出典",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C83-02",
+      "title": "所属・個体・出生履歴",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C83-03",
+      "title": "戦闘権威・イベント",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C83-04",
+      "title": "報酬・世界・地図・原子保存",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C83-05",
+      "title": "静的参照と実行順",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C83-06",
+      "title": "既存コード・保存移行",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C83-07",
+      "title": "後工程入力規格・検収",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "C83-08",
+      "title": "承認台帳・未解決管理",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "candidate_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "D84-01",
+      "title": "日長",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "decision_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "D84-02",
+      "title": "地図時計",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "decision_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "D84-03",
+      "title": "個体差・性格",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "decision_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "D84-04",
+      "title": "作戦・倍速",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "decision_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "D84-05",
+      "title": "肉・加入",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "decision_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "D84-06",
+      "title": "編成・所持上限",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "decision_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "D84-07",
+      "title": "落下品取得",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "decision_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "D84-08",
+      "title": "セーブ・予約",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "decision_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "D84-09",
+      "title": "残存敵再戦",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "decision_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "D84-10",
+      "title": "任意機能・未登録",
+      "authorityFile": "ROUND_85_APPROVED_RULE_REGISTER.json",
+      "lookup": "decision_rows",
+      "approvalRef": "APP-20261228-R84-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "P95-01",
+      "title": "個別データ制作とレビュー単位",
+      "authorityFile": "ROUND_96_APPROVED_PRODUCTION_REGISTER.json",
+      "lookup": "approved_records",
+      "approvalRef": "APP-20261229-P95-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "P95-02",
+      "title": "独自の戦闘役割8タイプ",
+      "authorityFile": "ROUND_96_APPROVED_PRODUCTION_REGISTER.json",
+      "lookup": "approved_records",
+      "approvalRef": "APP-20261229-P95-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "P95-03",
+      "title": "世界規模・地域・移動ルート",
+      "authorityFile": "ROUND_96_APPROVED_PRODUCTION_REGISTER.json",
+      "lookup": "approved_records",
+      "approvalRef": "APP-20261229-P95-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "P95-04",
+      "title": "地方別28拠点・建物用途予算",
+      "authorityFile": "ROUND_96_APPROVED_PRODUCTION_REGISTER.json",
+      "lookup": "approved_records",
+      "approvalRef": "APP-20261229-P95-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "P95-05",
+      "title": "ダンジョン42計画枠・任意依頼120構想",
+      "authorityFile": "ROUND_96_APPROVED_PRODUCTION_REGISTER.json",
+      "lookup": "approved_records",
+      "approvalRef": "APP-20261229-P95-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "P98-01",
+      "title": "ランク別基礎能力上限",
+      "authorityFile": "ROUND_107_APPROVED_DESIGN_REGISTER.json",
+      "lookup": "approvedRecords",
+      "approvalRef": "APP-20261229-R106-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "P98-02",
+      "title": "ランク別基礎初期値",
+      "authorityFile": "ROUND_107_APPROVED_DESIGN_REGISTER.json",
+      "lookup": "approvedRecords",
+      "approvalRef": "APP-20261229-R106-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "P99-01",
+      "title": "成長・経験値の標準4テンプレート",
+      "authorityFile": "ROUND_107_APPROVED_DESIGN_REGISTER.json",
+      "lookup": "approvedRecords",
+      "approvalRef": "APP-20261229-R106-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "P99-02",
+      "title": "基礎能力到達率の比較用共通案",
+      "authorityFile": "ROUND_107_APPROVED_DESIGN_REGISTER.json",
+      "lookup": "approvedRecords",
+      "approvalRef": "APP-20261229-R106-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "P100-01",
+      "title": "共通属性の分類候補",
+      "authorityFile": "ROUND_107_APPROVED_DESIGN_REGISTER.json",
+      "lookup": "approvedRecords",
+      "approvalRef": "APP-20261229-R106-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "P100-02",
+      "title": "通常種の耐性配分テンプレート",
+      "authorityFile": "ROUND_107_APPROVED_DESIGN_REGISTER.json",
+      "lookup": "approvedRecords",
+      "approvalRef": "APP-20261229-R106-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "P100-03",
+      "title": "種固有特性の標準解放枠",
+      "authorityFile": "ROUND_107_APPROVED_DESIGN_REGISTER.json",
+      "lookup": "approvedRecords",
+      "approvalRef": "APP-20261229-R106-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "P100-04",
+      "title": "新規野生・自然加入時の初期技能構成",
+      "authorityFile": "ROUND_107_APPROVED_DESIGN_REGISTER.json",
+      "lookup": "approvedRecords",
+      "approvalRef": "APP-20261229-R106-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "P100-05",
+      "title": "汎用スキルツリー作成テンプレート",
+      "authorityFile": "ROUND_107_APPROVED_DESIGN_REGISTER.json",
+      "lookup": "approvedRecords",
+      "approvalRef": "APP-20261229-R106-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "P101-01",
+      "title": "R92の主入手経路制作予算案を採用",
+      "authorityFile": "ROUND_107_APPROVED_DESIGN_REGISTER.json",
+      "lookup": "approvedRecords",
+      "approvalRef": "APP-20261229-R106-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "P101-02",
+      "title": "承認済み地方陸地面積比例・最大剰余法で野生主経路制作枠を8地方に配分",
+      "authorityFile": "ROUND_107_APPROVED_DESIGN_REGISTER.json",
+      "lookup": "approvedRecords",
+      "approvalRef": "APP-20261229-R106-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "P101-03",
+      "title": "地方ごとの野生主体枠を普遍60・準希少30・希少10の制作分類比率で配分。実出現率・加入率ではない",
+      "authorityFile": "ROUND_107_APPROVED_DESIGN_REGISTER.json",
+      "lookup": "approvedRecords",
+      "approvalRef": "APP-20261229-R106-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "P101-04",
+      "title": "配合主体枠の最短反復取得深度1〜5に制作目標を配分。rankやbreedTierとは別",
+      "authorityFile": "ROUND_107_APPROVED_DESIGN_REGISTER.json",
+      "lookup": "approvedRecords",
+      "approvalRef": "APP-20261229-R106-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "P102-01",
+      "title": "独自の大陸配置ラフと24島の所属・陸地面積・8地方基準点",
+      "authorityFile": "ROUND_107_APPROVED_DESIGN_REGISTER.json",
+      "lookup": "approvedRecords",
+      "approvalRef": "APP-20261229-R106-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "P102-02",
+      "title": "既承認の街道7・海路3の長さ目標・経路制作/地形基準",
+      "authorityFile": "ROUND_107_APPROVED_DESIGN_REGISTER.json",
+      "lookup": "approvedRecords",
+      "approvalRef": "APP-20261229-R106-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "P102-03",
+      "title": "地上ランドマーク112計画枠（既存任意洞窟24入口を含む）と海面12探索点候補",
+      "authorityFile": "ROUND_107_APPROVED_DESIGN_REGISTER.json",
+      "lookup": "approvedRecords",
+      "approvalRef": "APP-20261229-R106-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "P102-04",
+      "title": "旧R69の野外ソース制作目安を本土・島へ割り分ける候補",
+      "authorityFile": "ROUND_107_APPROVED_DESIGN_REGISTER.json",
+      "lookup": "approvedRecords",
+      "approvalRef": "APP-20261229-R106-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "P103-01",
+      "title": "28拠点の街路・地区・地域様式と旧面積候補の具体化",
+      "authorityFile": "ROUND_107_APPROVED_DESIGN_REGISTER.json",
+      "lookup": "approvedRecords",
+      "approvalRef": "APP-20261229-R106-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "P103-02",
+      "title": "732棟の用途と入室/退出・室内構成の計画枠",
+      "authorityFile": "ROUND_107_APPROVED_DESIGN_REGISTER.json",
+      "lookup": "approvedRecords",
+      "approvalRef": "APP-20261229-R106-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "P103-03",
+      "title": "2城の階層・部屋・回廊と独自の用途配置",
+      "authorityFile": "ROUND_107_APPROVED_DESIGN_REGISTER.json",
+      "lookup": "approvedRecords",
+      "approvalRef": "APP-20261229-R106-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "P103-04",
+      "title": "1469住民枠の居住・勤務・担当・営業時間を覆う交代表",
+      "authorityFile": "ROUND_107_APPROVED_DESIGN_REGISTER.json",
+      "lookup": "approvedRecords",
+      "approvalRef": "APP-20261229-R106-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "P103-05",
+      "title": "街の固定572源・内数メダル99の本土街内部/屋外計画枠",
+      "authorityFile": "ROUND_107_APPROVED_DESIGN_REGISTER.json",
+      "lookup": "approvedRecords",
+      "approvalRef": "APP-20261229-R106-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "P104-01",
+      "title": "42固定ダンジョンの独自概念構造・区域・初見時間目標",
+      "authorityFile": "ROUND_107_APPROVED_DESIGN_REGISTER.json",
+      "lookup": "approvedRecords",
+      "approvalRef": "APP-20261229-R106-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "P104-02",
+      "title": "局所仕掛けと安全帰還・隠し枝の制作基準",
+      "authorityFile": "ROUND_107_APPROVED_DESIGN_REGISTER.json",
+      "lookup": "approvedRecords",
+      "approvalRef": "APP-20261229-R106-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "P104-03",
+      "title": "主目標13束と11手掛かりの進行・終章/クリア後の再訪",
+      "authorityFile": "ROUND_107_APPROVED_DESIGN_REGISTER.json",
+      "lookup": "approvedRecords",
+      "approvalRef": "APP-20261229-R106-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "P104-04",
+      "title": "固定探索源402制作枠・メダル66内数の候補配分（追加層の屋外は別）",
+      "authorityFile": "ROUND_107_APPROVED_DESIGN_REGISTER.json",
+      "lookup": "approvedRecords",
+      "approvalRef": "APP-20261229-R106-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "P104-05",
+      "title": "120任意依頼の個別目的・担当役割・発見・報告・候補報酬",
+      "authorityFile": "ROUND_107_APPROVED_DESIGN_REGISTER.json",
+      "lookup": "approvedRecords",
+      "approvalRef": "APP-20261229-R106-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "P105-01",
+      "title": "9クリア後地点群・専用5/既存別区画4・8標準後の裏試練",
+      "authorityFile": "ROUND_107_APPROVED_DESIGN_REGISTER.json",
+      "lookup": "approvedRecords",
+      "approvalRef": "APP-20261229-R106-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "P105-02",
+      "title": "各固定戦の選択3難度と27独立戦術・旧報酬内数45/9",
+      "authorityFile": "ROUND_107_APPROVED_DESIGN_REGISTER.json",
+      "lookup": "approvedRecords",
+      "approvalRef": "APP-20261229-R106-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "P105-03",
+      "title": "大会36枠と88試合の具体戦術、系統部門保留、既存闘技場への紐付",
+      "authorityFile": "ROUND_107_APPROVED_DESIGN_REGISTER.json",
+      "lookup": "approvedRecords",
+      "approvalRef": "APP-20261229-R106-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "P105-04",
+      "title": "勝ち抜き100戦の計画表、101以降固定上限、記録・報酬・中断の分離",
+      "authorityFile": "ROUND_107_APPROVED_DESIGN_REGISTER.json",
+      "lookup": "approvedRecords",
+      "approvalRef": "APP-20261229-R106-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    },
+    {
+      "id": "P105-05",
+      "title": "地上8育成狩場の再利用・収集10軸・追加任意依頼12との導線",
+      "authorityFile": "ROUND_107_APPROVED_DESIGN_REGISTER.json",
+      "lookup": "approvedRecords",
+      "approvalRef": "APP-20261229-R106-ALL",
+      "decision": "USER_APPROVED",
+      "productionEnabled": false
+    }
+  ],
+  "productionEnabled": false
+}

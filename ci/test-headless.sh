@@ -9,7 +9,7 @@ export XDG_CONFIG_HOME="$test_root/config"
 export XDG_DATA_HOME="$test_root/data"
 export XDG_CACHE_HOME="$test_root/cache"
 godot_bin=${GODOT_BIN:-godot}
-for suite in test_party_formation test_battle_speed; do
+for suite in test_party_formation test_battle_speed test_master_envelope; do
     log="$test_root/$suite.log"
     if ! "$godot_bin" --headless --audio-driver Dummy --path "$project_dir" \
         --script "tests/synthetic/$suite.gd" > "$log" 2>&1; then
