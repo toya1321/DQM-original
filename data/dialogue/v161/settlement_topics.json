@@ -1,0 +1,3029 @@
+{
+  "language": "ja",
+  "settlements": [
+    {
+      "hubRef": "PLAN-R01-SETTLEMENT-1",
+      "displayName": "樵の里リンド",
+      "regionSlot": 1,
+      "topics": [
+        {
+          "topicId": "PLAN-R01-SETTLEMENT-1/speech/daily_life-1",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "斧の柄に傷が三つある。最初は兄の印、あとの二つは俺が薪を割りそこねた跡だ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R01-SETTLEMENT-1/speech/daily_life-2",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "屋根の枝を払ったら、雨の音が変わっちまった。家族は前のほうがよかったってさ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R01-SETTLEMENT-1/speech/local_rumor-1",
+          "kind": "LOCAL_RUMOR",
+          "pages": [
+            "葉の上で石が転がる音はよく通る。林の奥で聞こえたら、道の高いほうを探さず一度立ち止まれ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R01-SETTLEMENT-1/speech/morning_ambient-1",
+          "kind": "MORNING_AMBIENT",
+          "pages": [
+            "朝の木はまだ露を抱えてる。薪なら、昨日のうちに積んだ束のほうがよく燃えるよ。"
+          ],
+          "when": "MORNING_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R01-SETTLEMENT-1/speech/night_ambient-1",
+          "kind": "NIGHT_AMBIENT",
+          "pages": [
+            "仕事の帰りに枝を拾う癖でね。暗くなる前に家へ戻ると、今日の束が短くて済むんだ。"
+          ],
+          "when": "NIGHT_OR_LATE_NIGHT_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R01-SETTLEMENT-1/speech/after_finale-1",
+          "kind": "AFTER_FINALE",
+          "pages": [
+            "新しい木道を見たら、隣の子が「これなら影を踏まずに帰れる」って。前は根っこを飛び越えてたもんな。"
+          ],
+          "when": "WORLD_RESTORED"
+        },
+        {
+          "topicId": "PLAN-R01-SETTLEMENT-1/speech/main_hint-1",
+          "kind": "MAIN_HINT",
+          "pages": [
+            "森の古聖堂なら、水を入れる側と抜く側の刻みを先に見比べるといい。帰り道を開いてから先へ進むんだ。"
+          ],
+          "route": {
+            "targetType": "STORY_TRIAL",
+            "planRef": "PLAN-TRIAL-01",
+            "clueRef": "LAND-1",
+            "encounterRef": "encounter:story:selica:sluice-sentinel",
+            "resolvedFlag": "story:v150:resolved:plan-trial-01",
+            "conditions": [
+              "INTRO_COMPLETE",
+              "TARGET_REGION_REACHABLE",
+              "STORY_TRIAL_UNRESOLVED"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R01-SETTLEMENT-1/PLAN103-N005"
+        },
+        {
+          "topicId": "PLAN-R01-SETTLEMENT-1/speech/quest_rumor-1",
+          "kind": "QUEST_RUMOR",
+          "pages": [
+            "落石で林道を止めている。危ないところへ行かなくていいから、回り道を見てくれる人を作業担当が探してたよ。"
+          ],
+          "route": {
+            "targetType": "OPTIONAL_QUEST",
+            "planRef": "PLAN-SUB-01-08",
+            "questId": "quest:plan-sub-01-08",
+            "conditions": [
+              "QUEST_AVAILABLE",
+              "QUEST_NOT_ACCEPTED",
+              "QUEST_NOT_COMPLETED"
+            ],
+            "inheritsQuestAcceptCondition": [
+              "INTRO_COMPLETE",
+              "REGION_REACHABLE"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R01-SETTLEMENT-1/PLAN103-N003"
+        },
+        {
+          "topicId": "PLAN-R01-SETTLEMENT-1/speech/daily_life-3",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "小屋から見える切り株を数えて仕事の話を聞いてたら、向こうの家の椅子まで全部誰が作ったか知ってたよ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R01-SETTLEMENT-1/speech/daily_life-4",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "林業を教わった人には、いまでも薪を一束余分に届ける。頼まれたわけじゃないけど、いざというとき頼れるだろ。"
+          ]
+        }
+      ]
+    },
+    {
+      "hubRef": "PLAN-R01-VILLAGE-1",
+      "displayName": "辺境の村セリカ",
+      "regionSlot": 1,
+      "topics": [
+        {
+          "topicId": "PLAN-R01-VILLAGE-1/speech/daily_life-1",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "向こうの子がスライムと競走して、負けた言い訳を三つ用意してる。まだ二回しか走ってないのにな。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R01-VILLAGE-1/speech/daily_life-2",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "織り手さんに糸を借りたら、返す色がわからなくなった。染める前はどれも同じ色に見えるよ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R01-VILLAGE-1/speech/local_rumor-1",
+          "kind": "LOCAL_RUMOR",
+          "pages": [
+            "森で石をこする音がしたんだ。風車が休んでる日だったから、余計によく聞こえたよ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R01-VILLAGE-1/speech/morning_ambient-1",
+          "kind": "MORNING_AMBIENT",
+          "pages": [
+            "宿から出てくる旅人は、たいてい橋より先に風車を見る。羽根が回ってると道が覚えやすいんだろうね。"
+          ],
+          "when": "MORNING_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R01-VILLAGE-1/speech/night_ambient-1",
+          "kind": "NIGHT_AMBIENT",
+          "pages": [
+            "橋までの道なら灯りがあるよ。その先へ行くなら、帰るときに見える目印をひとつ覚えておきな。"
+          ],
+          "when": "NIGHT_OR_LATE_NIGHT_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R01-VILLAGE-1/speech/after_finale-1",
+          "kind": "AFTER_FINALE",
+          "pages": [
+            "水車が戻ってから弟が寝坊しなくなった。今度は僕が寝坊するとね、戸口で水車の真似をするんだ。"
+          ],
+          "when": "WORLD_RESTORED"
+        },
+        {
+          "topicId": "PLAN-R01-VILLAGE-1/speech/main_hint-1",
+          "kind": "MAIN_HINT",
+          "pages": [
+            "古聖堂へ行くなら小川の橋を渡って西の森へ。帰りは小川を見失わなければ村の橋まで戻れるよ。"
+          ],
+          "route": {
+            "targetType": "STORY_TRIAL",
+            "planRef": "PLAN-TRIAL-01",
+            "clueRef": "LAND-1",
+            "encounterRef": "encounter:story:selica:sluice-sentinel",
+            "resolvedFlag": "story:v150:resolved:plan-trial-01",
+            "conditions": [
+              "INTRO_COMPLETE",
+              "TARGET_REGION_REACHABLE",
+              "STORY_TRIAL_UNRESOLVED"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R01-VILLAGE-1/PLAN103-N014"
+        },
+        {
+          "topicId": "PLAN-R01-VILLAGE-1/speech/quest_rumor-1",
+          "kind": "QUEST_RUMOR",
+          "pages": [
+            "森に入った子がまだ戻っていないって。足跡を見た人は、森の案内担当に知らせてあげて。"
+          ],
+          "route": {
+            "targetType": "OPTIONAL_QUEST",
+            "planRef": "PLAN-SUB-01-09",
+            "questId": "quest:plan-sub-01-09",
+            "conditions": [
+              "QUEST_AVAILABLE",
+              "QUEST_NOT_ACCEPTED",
+              "QUEST_NOT_COMPLETED"
+            ],
+            "inheritsQuestAcceptCondition": [
+              "INTRO_COMPLETE",
+              "REGION_REACHABLE"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R01-VILLAGE-1/PLAN103-N011"
+        },
+        {
+          "topicId": "PLAN-R01-VILLAGE-1/speech/daily_life-3",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "村長に頼んで空いてた畑を借りた。なにを植えたか聞かれるたび、わたしも芽が出るまで秘密だって答えてる。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R01-VILLAGE-1/speech/daily_life-4",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "小川を飛び越える練習をしてたら、姉に橋を渡る練習をしなさいって叱られた。どっちも向こう岸へ行けるのにね。"
+          ]
+        }
+      ]
+    },
+    {
+      "hubRef": "PLAN-R01-VILLAGE-2",
+      "displayName": "丘麦の村フィルナ",
+      "regionSlot": 1,
+      "topics": [
+        {
+          "topicId": "PLAN-R01-VILLAGE-2/speech/daily_life-1",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "粉をふるう手伝いをしたら、くしゃみで自分ばかり真っ白になった。弟はもう粉が挽けたと思ったみたい。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R01-VILLAGE-2/speech/daily_life-2",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "畑の端で採れた小さな穂を束にしてる。分けるほどはないけど、台所に飾るくらいにはなるのよ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R01-VILLAGE-2/speech/local_rumor-1",
+          "kind": "LOCAL_RUMOR",
+          "pages": [
+            "風車の風がやんでも、中から音がした日がある。音を聞いた人と、羽根を見た人の話を両方聞いてみたいね。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R01-VILLAGE-2/speech/morning_ambient-1",
+          "kind": "MORNING_AMBIENT",
+          "pages": [
+            "麦の穂を手に取るならまだ露があるうちがいい。乾くと、同じ束でもずいぶん軽くなるよ。"
+          ],
+          "when": "MORNING_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R01-VILLAGE-2/speech/night_ambient-1",
+          "kind": "NIGHT_AMBIENT",
+          "pages": [
+            "灯りがついたら畑の目印は見えなくなるけど、帰る家の煙突の影だけは残るんだ。"
+          ],
+          "when": "NIGHT_OR_LATE_NIGHT_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R01-VILLAGE-2/speech/after_finale-1",
+          "kind": "AFTER_FINALE",
+          "pages": [
+            "羽根が回り始めたら粉の注文が一度に来た。今日はパンを焼く人のほうが早起きしなきゃ。"
+          ],
+          "when": "WORLD_RESTORED"
+        },
+        {
+          "topicId": "PLAN-R01-VILLAGE-2/speech/main_hint-1",
+          "kind": "MAIN_HINT",
+          "pages": [
+            "村の外まで妙な水の流れを追うなら、セリカの小川と古聖堂の記録を調べてごらん。ここでは水車の音しか追えないからね。"
+          ],
+          "route": {
+            "targetType": "STORY_TRIAL",
+            "planRef": "PLAN-TRIAL-01",
+            "clueRef": "LAND-1",
+            "encounterRef": "encounter:story:selica:sluice-sentinel",
+            "resolvedFlag": "story:v150:resolved:plan-trial-01",
+            "conditions": [
+              "INTRO_COMPLETE",
+              "TARGET_REGION_REACHABLE",
+              "STORY_TRIAL_UNRESOLVED"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R01-VILLAGE-2/PLAN103-N014"
+        },
+        {
+          "topicId": "PLAN-R01-VILLAGE-2/speech/quest_rumor-1",
+          "kind": "QUEST_RUMOR",
+          "pages": [
+            "風車の管理担当が人を探してる。音と風向きの記録を取りたいんだって。"
+          ],
+          "route": {
+            "targetType": "OPTIONAL_QUEST",
+            "planRef": "PLAN-SUB-01-02",
+            "questId": "quest:plan-sub-01-02",
+            "conditions": [
+              "QUEST_AVAILABLE",
+              "QUEST_NOT_ACCEPTED",
+              "QUEST_NOT_COMPLETED"
+            ],
+            "inheritsQuestAcceptCondition": [
+              "INTRO_COMPLETE",
+              "REGION_REACHABLE"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R01-VILLAGE-2/PLAN103-N011"
+        },
+        {
+          "topicId": "PLAN-R01-VILLAGE-2/speech/daily_life-3",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "粉だらけの服を叩くのは玄関の前にしてね。うちの床をたたくと、昨日拭いたのに雪が降ったみたいになるの。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R01-VILLAGE-2/speech/daily_life-4",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "見習いがお昼を忘れたとき、板の上の残り粉で一口だけ焼いてやる。出来た順に食べるから、熱いのが大変だ。"
+          ]
+        }
+      ]
+    },
+    {
+      "hubRef": "PLAN-R02-VILLAGE-1",
+      "displayName": "堤の村レーヴァ",
+      "regionSlot": 2,
+      "topics": [
+        {
+          "topicId": "PLAN-R02-VILLAGE-1/speech/daily_life-1",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "堤の下で話すと声が返ってくる。赤ん坊がそれを聞いて、知らない子に返事をしてるみたいに笑ったよ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R02-VILLAGE-1/speech/daily_life-2",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "水番の夫は、戸を開ける順を台所でも決める。雨が入りそうになると、わたしの方が先に閉めるけどね。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R02-VILLAGE-1/speech/local_rumor-1",
+          "kind": "LOCAL_RUMOR",
+          "pages": [
+            "音がするのに水が来ない朝は、先に上流側の札を見に行くよ。畑のほうから見てもわからないから。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R02-VILLAGE-1/speech/morning_ambient-1",
+          "kind": "MORNING_AMBIENT",
+          "pages": [
+            "堤の上は気持ちがいいけど、籠を持っている人には先に行ってもらってね。降りる道が細いんだ。"
+          ],
+          "when": "MORNING_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R02-VILLAGE-1/speech/night_ambient-1",
+          "kind": "NIGHT_AMBIENT",
+          "pages": [
+            "前は戸を閉める時刻に水路が鳴った。今は虫の音のほうがよく聞こえるよ。"
+          ],
+          "when": "NIGHT_OR_LATE_NIGHT_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R02-VILLAGE-1/speech/after_finale-1",
+          "kind": "AFTER_FINALE",
+          "pages": [
+            "川の水が戻って、畑の泥から明るい色が抜けた。植え直す前に、まず水が来てくれたことを喜んでるよ。"
+          ],
+          "when": "WORLD_RESTORED"
+        },
+        {
+          "topicId": "PLAN-R02-VILLAGE-1/speech/main_hint-1",
+          "kind": "MAIN_HINT",
+          "pages": [
+            "上と下で水の動きが合わないなら、グランディアの地下水門を調べるんだ。水を追って堤を下りるより、点検路を尋ねたほうがいい。"
+          ],
+          "route": {
+            "targetType": "STORY_TRIAL",
+            "planRef": "PLAN-TRIAL-02",
+            "clueRef": "LAND-2",
+            "encounterRef": "encounter:story:plan-trial-02",
+            "resolvedFlag": "story:v150:resolved:plan-trial-02",
+            "conditions": [
+              "INTRO_COMPLETE",
+              "TARGET_REGION_REACHABLE",
+              "STORY_TRIAL_UNRESOLVED"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R02-VILLAGE-1/PLAN103-N014"
+        },
+        {
+          "topicId": "PLAN-R02-VILLAGE-1/speech/quest_rumor-1",
+          "kind": "QUEST_RUMOR",
+          "pages": [
+            "用水路の管理担当が、点検口から詰まりを見てくれる人を探していたよ。"
+          ],
+          "route": {
+            "targetType": "OPTIONAL_QUEST",
+            "planRef": "PLAN-SUB-02-02",
+            "questId": "quest:plan-sub-02-02",
+            "conditions": [
+              "QUEST_AVAILABLE",
+              "QUEST_NOT_ACCEPTED",
+              "QUEST_NOT_COMPLETED"
+            ],
+            "inheritsQuestAcceptCondition": [
+              "INTRO_COMPLETE",
+              "REGION_REACHABLE"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R02-VILLAGE-1/PLAN103-N011"
+        },
+        {
+          "topicId": "PLAN-R02-VILLAGE-1/speech/daily_life-3",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "長靴を並べて置いていたら、若い子に古い方を貸してと言われたよ。新品だと畑の泥が染みたとき目立つからだってさ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R02-VILLAGE-1/speech/daily_life-4",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "水位標のそばに咲いている花は摘まないよ。あの花が水に映った日を、亡くなった祖父の誕生日の代わりに覚えてるんだ。"
+          ]
+        }
+      ]
+    },
+    {
+      "hubRef": "PLAN-R02-LOCAL_TOWN-1",
+      "displayName": "渡しの町ベルク",
+      "regionSlot": 2,
+      "topics": [
+        {
+          "topicId": "PLAN-R02-LOCAL_TOWN-1/speech/daily_life-1",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "渡し賃を用意したつもりで、握っていたのは家の鍵だった。降りたあとじゃなく、乗る前に気づいてよかった。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R02-LOCAL_TOWN-1/speech/daily_life-2",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "向こう岸に嫁いだ妹が、雨でも着ける布包みを縫ってくれた。中身が空っぽでも舟に持っていきたくなるよ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R02-LOCAL_TOWN-1/speech/local_rumor-1",
+          "kind": "LOCAL_RUMOR",
+          "pages": [
+            "橋脚は舟の上から見たところと、陸側の窓から見たところで傷の見え方が違うんだ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R02-LOCAL_TOWN-1/speech/morning_ambient-1",
+          "kind": "MORNING_AMBIENT",
+          "pages": [
+            "向こう岸のパン屋が開くころに第一便が着く。袋を持ってる人を見れば、便の出るのがわかる。"
+          ],
+          "when": "MORNING_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R02-LOCAL_TOWN-1/speech/night_ambient-1",
+          "kind": "NIGHT_AMBIENT",
+          "pages": [
+            "川の上を歩く音がしたら、渡しの係が綱を片づけてるんだ。もう出る船だと思って走ってくるなよ。"
+          ],
+          "when": "NIGHT_OR_LATE_NIGHT_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R02-LOCAL_TOWN-1/speech/after_finale-1",
+          "kind": "AFTER_FINALE",
+          "pages": [
+            "朝の便に合わせて向こう岸の店が戸を開けるようになった。もう半日待たずに買い物して帰れるね。"
+          ],
+          "when": "WORLD_RESTORED"
+        },
+        {
+          "topicId": "PLAN-R02-LOCAL_TOWN-1/speech/main_hint-1",
+          "kind": "MAIN_HINT",
+          "pages": [
+            "渡しと上流の用水路で異変の時刻が同じだった。何が合図を出したかは王都の地下遺構で記録を探すといい。"
+          ],
+          "route": {
+            "targetType": "STORY_TRIAL",
+            "planRef": "PLAN-TRIAL-02",
+            "clueRef": "LAND-2",
+            "encounterRef": "encounter:story:plan-trial-02",
+            "resolvedFlag": "story:v150:resolved:plan-trial-02",
+            "conditions": [
+              "INTRO_COMPLETE",
+              "TARGET_REGION_REACHABLE",
+              "STORY_TRIAL_UNRESOLVED"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R02-LOCAL_TOWN-1/PLAN103-N028"
+        },
+        {
+          "topicId": "PLAN-R02-LOCAL_TOWN-1/speech/quest_rumor-1",
+          "kind": "QUEST_RUMOR",
+          "pages": [
+            "橋の維持担当が人を探してる。橋脚の陸側点検窓のことなら、あの係がよく知っているよ。"
+          ],
+          "route": {
+            "targetType": "OPTIONAL_QUEST",
+            "planRef": "PLAN-SUB-02-09",
+            "questId": "quest:plan-sub-02-09",
+            "conditions": [
+              "QUEST_AVAILABLE",
+              "QUEST_NOT_ACCEPTED",
+              "QUEST_NOT_COMPLETED"
+            ],
+            "inheritsQuestAcceptCondition": [
+              "INTRO_COMPLETE",
+              "REGION_REACHABLE"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R02-LOCAL_TOWN-1/PLAN103-N023"
+        },
+        {
+          "topicId": "PLAN-R02-LOCAL_TOWN-1/speech/daily_life-3",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "舟の向きが変わるたび、鞄の中のお茶もこぼれると思ってた。あんまりしっかり抱えてて、船頭が蓋を確かめてくれたよ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R02-LOCAL_TOWN-1/speech/daily_life-4",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "今朝、向こう岸で呼んでた声が弟そっくりだった。返事したら、自分よりちいさな子が手を振っていたよ。"
+          ]
+        }
+      ]
+    },
+    {
+      "hubRef": "PLAN-R02-LARGE_CITY-1",
+      "displayName": "工房都市ヴァルネ",
+      "regionSlot": 2,
+      "topics": [
+        {
+          "topicId": "PLAN-R02-LARGE_CITY-1/speech/daily_life-1",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "小さな匙を頼まれたのに、昼までかかった。大きな鍋のほうが早くできる日もあるんだ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R02-LARGE_CITY-1/speech/daily_life-2",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "町を出たら、自分の工房の音がしなくて昼まで寝られると思った。隣の宿で大いびきだったけどね。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R02-LARGE_CITY-1/speech/local_rumor-1",
+          "kind": "LOCAL_RUMOR",
+          "pages": [
+            "石工が工事の前に何度も下見をするのは、石が合うかだけじゃなく荷車が戻れるか見るためさ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R02-LARGE_CITY-1/speech/morning_ambient-1",
+          "kind": "MORNING_AMBIENT",
+          "pages": [
+            "火を入れる順番で、昨日までの煤のたまり方がわかる。開く店が増えるまで、台車に道を譲っておくれ。"
+          ],
+          "when": "MORNING_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R02-LARGE_CITY-1/speech/night_ambient-1",
+          "kind": "NIGHT_AMBIENT",
+          "pages": [
+            "灯りが消えても、一軒だけ木を削る音がすることがある。祭りの前は頼まれたおもちゃが多いからね。"
+          ],
+          "when": "NIGHT_OR_LATE_NIGHT_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R02-LARGE_CITY-1/speech/after_finale-1",
+          "kind": "AFTER_FINALE",
+          "pages": [
+            "水を汲みに行かなくても研ぎ桶が満たせる。今日は道具を直す時間を、帰りを待つ人に使えるよ。"
+          ],
+          "when": "WORLD_RESTORED"
+        },
+        {
+          "topicId": "PLAN-R02-LARGE_CITY-1/speech/main_hint-1",
+          "kind": "MAIN_HINT",
+          "pages": [
+            "古い水門の記録が必要なら、王都で点検路を聞いてみな。工房の新しい水栓をいくら直しても、地下の命令までは変わらないよ。"
+          ],
+          "route": {
+            "targetType": "STORY_TRIAL",
+            "planRef": "PLAN-TRIAL-02",
+            "clueRef": "LAND-2",
+            "encounterRef": "encounter:story:plan-trial-02",
+            "resolvedFlag": "story:v150:resolved:plan-trial-02",
+            "conditions": [
+              "INTRO_COMPLETE",
+              "TARGET_REGION_REACHABLE",
+              "STORY_TRIAL_UNRESOLVED"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R02-LARGE_CITY-1/PLAN103-N047"
+        },
+        {
+          "topicId": "PLAN-R02-LARGE_CITY-1/speech/quest_rumor-1",
+          "kind": "QUEST_RUMOR",
+          "pages": [
+            "石工から普通の石材を二つ頼まれてね。引き受けるなら当人にどこへ渡すか聞いてみて。"
+          ],
+          "route": {
+            "targetType": "OPTIONAL_QUEST",
+            "planRef": "PLAN-SUB-02-11",
+            "questId": "quest:plan-sub-02-11",
+            "conditions": [
+              "QUEST_AVAILABLE",
+              "QUEST_NOT_ACCEPTED",
+              "QUEST_NOT_COMPLETED"
+            ],
+            "inheritsQuestAcceptCondition": [
+              "INTRO_COMPLETE",
+              "REGION_REACHABLE"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R02-LARGE_CITY-1/PLAN103-N034"
+        },
+        {
+          "topicId": "PLAN-R02-LARGE_CITY-1/speech/daily_life-3",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "古い工具を片づけるたび、誰がくれたか順に思い出す。新しいのが欲しい日は、それを確かめてから市場へ出るんだ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R02-LARGE_CITY-1/speech/daily_life-4",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "工房から逃げた子が市場で椅子の脚を選んでた。木のことが嫌いなわけじゃなかったんだね。"
+          ]
+        }
+      ]
+    },
+    {
+      "hubRef": "PLAN-R02-CAPITAL-1",
+      "displayName": "王都グランディア",
+      "regionSlot": 2,
+      "topics": [
+        {
+          "topicId": "PLAN-R02-CAPITAL-1/speech/daily_life-1",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "噴水で硬貨を洗った子が、光ったのは硬貨より水のほうだって。大事そうに持って帰ったよ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R02-CAPITAL-1/speech/daily_life-2",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "城の窓から見やすいよう、前の家と屋根の色をそろえたんだって。雨が降ると一軒ずつ違う色だけどね。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R02-CAPITAL-1/speech/local_rumor-1",
+          "kind": "LOCAL_RUMOR",
+          "pages": [
+            "城の給仕が迷った見学客を中庭まで送ってた。広間から入る脇の扉が、遠くからだと柱に隠れるんだな。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R02-CAPITAL-1/speech/morning_ambient-1",
+          "kind": "MORNING_AMBIENT",
+          "pages": [
+            "朝の荷運びは広場から山側へ流れるよ。坂で止まって景色を見るなら、台車が通ってからがいい。"
+          ],
+          "when": "MORNING_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R02-CAPITAL-1/speech/night_ambient-1",
+          "kind": "NIGHT_AMBIENT",
+          "pages": [
+            "夜の窓からこぼれる明かりを見るなら、中庭側まで行くとよく見えるよ。昼に見る色とずいぶん違うんだ。"
+          ],
+          "when": "NIGHT_OR_LATE_NIGHT_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R02-CAPITAL-1/speech/after_finale-1",
+          "kind": "AFTER_FINALE",
+          "pages": [
+            "水門の話はもう浴場でしか出なくなったな。町じゅうで困ってたことが、湯を沸かす順番の話に戻ったよ。"
+          ],
+          "when": "WORLD_RESTORED"
+        },
+        {
+          "topicId": "PLAN-R02-CAPITAL-1/speech/main_hint-1",
+          "kind": "MAIN_HINT",
+          "pages": [
+            "王領地下遺構へ行くなら、城の衛兵に水門の点検口を聞いてみな。広場の噴水から地下へ下りるわけじゃないぞ。"
+          ],
+          "route": {
+            "targetType": "STORY_TRIAL",
+            "planRef": "PLAN-TRIAL-02",
+            "clueRef": "LAND-2",
+            "encounterRef": "encounter:story:plan-trial-02",
+            "resolvedFlag": "story:v150:resolved:plan-trial-02",
+            "conditions": [
+              "INTRO_COMPLETE",
+              "TARGET_REGION_REACHABLE",
+              "STORY_TRIAL_UNRESOLVED"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R02-CAPITAL-1/PLAN103-N079"
+        },
+        {
+          "topicId": "PLAN-R02-CAPITAL-1/speech/quest_rumor-1",
+          "kind": "QUEST_RUMOR",
+          "pages": [
+            "図書館の目録を直しているそうだ。棚と目録の番号を照合する手が欲しいらしいよ。"
+          ],
+          "route": {
+            "targetType": "OPTIONAL_QUEST",
+            "planRef": "PLAN-SUB-02-07",
+            "questId": "quest:plan-sub-02-07",
+            "conditions": [
+              "QUEST_AVAILABLE",
+              "QUEST_NOT_ACCEPTED",
+              "QUEST_NOT_COMPLETED"
+            ],
+            "inheritsQuestAcceptCondition": [
+              "INTRO_COMPLETE",
+              "REGION_REACHABLE"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R02-CAPITAL-1/PLAN103-N045"
+        },
+        {
+          "topicId": "PLAN-R02-CAPITAL-1/speech/daily_life-3",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "仕立て屋が赤い糸を使って、わたしの黒い外套を直したの。灯りのそばで見ないとわからない、ちょうどいい色なんだって。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R02-CAPITAL-1/speech/daily_life-4",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "ここに引っ越したばかりのころ、買った鉢植えを持って通りをぐるぐる回った。今はあの花が咲いてる家を目印に帰れるよ。"
+          ]
+        }
+      ]
+    },
+    {
+      "hubRef": "PLAN-R03-SETTLEMENT-1",
+      "displayName": "岬上の集落カペル",
+      "regionSlot": 3,
+      "topics": [
+        {
+          "topicId": "PLAN-R03-SETTLEMENT-1/speech/daily_life-1",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "弟が岬で舟を数えたら、同じ帆が二度通ったって。風に押し戻された舟を、二隻にしてたんだね。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R03-SETTLEMENT-1/speech/daily_life-2",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "物干し竿を海に向けて掛けたら、片方の袖だけ塩で白くなったよ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R03-SETTLEMENT-1/speech/local_rumor-1",
+          "kind": "LOCAL_RUMOR",
+          "pages": [
+            "崖の道は足跡があっても大丈夫とは限らない。標識の立っている側から、陸のほうに回り道を探す人がいるよ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R03-SETTLEMENT-1/speech/morning_ambient-1",
+          "kind": "MORNING_AMBIENT",
+          "pages": [
+            "日の出前に立てた旗はよく鳴る。ちょっと風が弱まったら、鳥の声と区別できるようになるよ。"
+          ],
+          "when": "MORNING_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R03-SETTLEMENT-1/speech/night_ambient-1",
+          "kind": "NIGHT_AMBIENT",
+          "pages": [
+            "船灯と星の違い？　ゆっくり横へ動くだろ。じっとしてるのは家の灯りか星だよ。"
+          ],
+          "when": "NIGHT_OR_LATE_NIGHT_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R03-SETTLEMENT-1/speech/after_finale-1",
+          "kind": "AFTER_FINALE",
+          "pages": [
+            "岬の端に小さい舟が戻ってきた。潮が読めるなら、夜じゅう岸から合図を送り続けることもなくなるね。"
+          ],
+          "when": "WORLD_RESTORED"
+        },
+        {
+          "topicId": "PLAN-R03-SETTLEMENT-1/speech/main_hint-1",
+          "kind": "MAIN_HINT",
+          "pages": [
+            "海食洞の水面を見るなら、壁の刻みと一緒に読んでくれ。出水口を越えて調べに行く前に、潮見台の話を聞くといい。"
+          ],
+          "route": {
+            "targetType": "STORY_TRIAL",
+            "planRef": "PLAN-TRIAL-03",
+            "clueRef": "LAND-3",
+            "encounterRef": "encounter:story:plan-trial-03",
+            "resolvedFlag": "story:v150:resolved:plan-trial-03",
+            "conditions": [
+              "INTRO_COMPLETE",
+              "TARGET_REGION_REACHABLE",
+              "STORY_TRIAL_UNRESOLVED"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R03-SETTLEMENT-1/PLAN103-N005"
+        },
+        {
+          "topicId": "PLAN-R03-SETTLEMENT-1/speech/quest_rumor-1",
+          "kind": "QUEST_RUMOR",
+          "pages": [
+            "崖道の警告札のところで、巡回が陸の回り道を探しているよ。足元の弱い部分へ進む用事はないそうだ。"
+          ],
+          "route": {
+            "targetType": "OPTIONAL_QUEST",
+            "planRef": "PLAN-SUB-03-06",
+            "questId": "quest:plan-sub-03-06",
+            "conditions": [
+              "QUEST_AVAILABLE",
+              "QUEST_NOT_ACCEPTED",
+              "QUEST_NOT_COMPLETED"
+            ],
+            "inheritsQuestAcceptCondition": [
+              "INTRO_COMPLETE",
+              "REGION_REACHABLE"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R03-SETTLEMENT-1/PLAN103-N003"
+        },
+        {
+          "topicId": "PLAN-R03-SETTLEMENT-1/speech/daily_life-3",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "岬から叫んだ声は海の方ばかりへ飛んでいく。近所の子を呼ぶなら、石垣の内側に回ってからのほうが早いんだ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R03-SETTLEMENT-1/speech/daily_life-4",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "網に引っ掛かった丸い木を椅子にしてる。ここへ渡ってきた舟から落ちた物なら、また海が見えるのも悪くないだろ。"
+          ]
+        }
+      ]
+    },
+    {
+      "hubRef": "PLAN-R03-VILLAGE-1",
+      "displayName": "網干しの村ネイラ",
+      "regionSlot": 3,
+      "topics": [
+        {
+          "topicId": "PLAN-R03-VILLAGE-1/speech/daily_life-1",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "網を繕う糸を子どもに渡したら、貝を三つも通して返してきた。魚より先にあの子が掛かったよ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R03-VILLAGE-1/speech/daily_life-2",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "夕食の魚、網をたたむときに一匹落としてね。拾った犬の方が、漁に出たわたしより先に食べたの。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R03-VILLAGE-1/speech/local_rumor-1",
+          "kind": "LOCAL_RUMOR",
+          "pages": [
+            "昼の浜で何も見えないからって、夜に行って同じとは限らないよ。昼と夜を同じ場所で見るのが大切だね。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R03-VILLAGE-1/speech/morning_ambient-1",
+          "kind": "MORNING_AMBIENT",
+          "pages": [
+            "泥のついた網は海に戻す前に干す。船と一緒に置くと乾くと思ってた頃があったよ。"
+          ],
+          "when": "MORNING_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R03-VILLAGE-1/speech/night_ambient-1",
+          "kind": "NIGHT_AMBIENT",
+          "pages": [
+            "網干し場を走るなよ。昼だって細い縄は見えづらい。暗いと靴の高さまで隠れるんだ。"
+          ],
+          "when": "NIGHT_OR_LATE_NIGHT_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R03-VILLAGE-1/speech/after_finale-1",
+          "kind": "AFTER_FINALE",
+          "pages": [
+            "夜明けに漁から帰るのは眠いけど、時刻がわかるほうがずっといい。パンを焼く人にもそう言っておいた。"
+          ],
+          "when": "WORLD_RESTORED"
+        },
+        {
+          "topicId": "PLAN-R03-VILLAGE-1/speech/main_hint-1",
+          "kind": "MAIN_HINT",
+          "pages": [
+            "おかしな潮を調べるなら海食洞だよ。洞の内側だけでなく外の潮見台でも印を見ておくと比べられる。"
+          ],
+          "route": {
+            "targetType": "STORY_TRIAL",
+            "planRef": "PLAN-TRIAL-03",
+            "clueRef": "LAND-3",
+            "encounterRef": "encounter:story:plan-trial-03",
+            "resolvedFlag": "story:v150:resolved:plan-trial-03",
+            "conditions": [
+              "INTRO_COMPLETE",
+              "TARGET_REGION_REACHABLE",
+              "STORY_TRIAL_UNRESOLVED"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R03-VILLAGE-1/PLAN103-N014"
+        },
+        {
+          "topicId": "PLAN-R03-VILLAGE-1/speech/quest_rumor-1",
+          "kind": "QUEST_RUMOR",
+          "pages": [
+            "浜のことを調べてる係がいるよ。昼と夜、同じ場所で観察に付き合う人がほしいそうだ。"
+          ],
+          "route": {
+            "targetType": "OPTIONAL_QUEST",
+            "planRef": "PLAN-SUB-03-10",
+            "questId": "quest:plan-sub-03-10",
+            "conditions": [
+              "QUEST_AVAILABLE",
+              "QUEST_NOT_ACCEPTED",
+              "QUEST_NOT_COMPLETED"
+            ],
+            "inheritsQuestAcceptCondition": [
+              "INTRO_COMPLETE",
+              "REGION_REACHABLE"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R03-VILLAGE-1/PLAN103-N011"
+        },
+        {
+          "topicId": "PLAN-R03-VILLAGE-1/speech/daily_life-3",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "干した網の下をくぐると髪に貝が引っ掛かることがある。妹はわざとくぐって、今日は小さいのを二つ持って帰ってきた。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R03-VILLAGE-1/speech/daily_life-4",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "朝の包丁の音を聞くと、父さんが魚をさばくまで待てなくて、いつも団子を一つ先に食べたのを思い出す。"
+          ]
+        }
+      ]
+    },
+    {
+      "hubRef": "PLAN-R03-PORT-1",
+      "displayName": "港町ポルト・マーレ",
+      "regionSlot": 3,
+      "topics": [
+        {
+          "topicId": "PLAN-R03-PORT-1/speech/daily_life-1",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "船が着くたび、息子が一番大きな箱を触ってみたいって。荷役の親方に、まず空箱を積むよう言われてた。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R03-PORT-1/speech/daily_life-2",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "魚の名前を知りたい旅人がいたから、一匹ずつ教えたら夕方になった。結局その人、最後にパンを買っていったよ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R03-PORT-1/speech/local_rumor-1",
+          "kind": "LOCAL_RUMOR",
+          "pages": [
+            "灯台の灯りは遠くの舟にも見えるけど、灯番が歩く保守道は内側から見ないと傷みがわからないってさ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R03-PORT-1/speech/morning_ambient-1",
+          "kind": "MORNING_AMBIENT",
+          "pages": [
+            "魚を運ぶ人は岸から、市の準備をする人は町の方から来るよ。迷ったら波の音で向きを確かめてみて。"
+          ],
+          "when": "MORNING_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R03-PORT-1/speech/night_ambient-1",
+          "kind": "NIGHT_AMBIENT",
+          "pages": [
+            "岸壁を歩くなら、綱がないように見える所も灯りの側を通ろう。海側へふらっと寄ると気づく前に縄が足に当たる。"
+          ],
+          "when": "NIGHT_OR_LATE_NIGHT_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R03-PORT-1/speech/after_finale-1",
+          "kind": "AFTER_FINALE",
+          "pages": [
+            "帰港する時刻が読めるからか、前より宿がすぐにいっぱいにならなくなったね。港の夕飯の支度も早く終わるよ。"
+          ],
+          "when": "WORLD_RESTORED"
+        },
+        {
+          "topicId": "PLAN-R03-PORT-1/speech/main_hint-1",
+          "kind": "MAIN_HINT",
+          "pages": [
+            "潮の乱れは船が出せるかと別に調べられる。潮見台で壁の印を聞いてから、海食洞の出水口へ向かおう。"
+          ],
+          "route": {
+            "targetType": "STORY_TRIAL",
+            "planRef": "PLAN-TRIAL-03",
+            "clueRef": "LAND-3",
+            "encounterRef": "encounter:story:plan-trial-03",
+            "resolvedFlag": "story:v150:resolved:plan-trial-03",
+            "conditions": [
+              "INTRO_COMPLETE",
+              "TARGET_REGION_REACHABLE",
+              "STORY_TRIAL_UNRESOLVED"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R03-PORT-1/PLAN103-N035"
+        },
+        {
+          "topicId": "PLAN-R03-PORT-1/speech/quest_rumor-1",
+          "kind": "QUEST_RUMOR",
+          "pages": [
+            "灯台の管理担当が、照明と保守道の両方を見てくれる人を探してるよ。"
+          ],
+          "route": {
+            "targetType": "OPTIONAL_QUEST",
+            "planRef": "PLAN-SUB-03-01",
+            "questId": "quest:plan-sub-03-01",
+            "conditions": [
+              "QUEST_AVAILABLE",
+              "QUEST_NOT_ACCEPTED",
+              "QUEST_NOT_COMPLETED"
+            ],
+            "inheritsQuestAcceptCondition": [
+              "INTRO_COMPLETE",
+              "REGION_REACHABLE"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R03-PORT-1/PLAN103-N023"
+        },
+        {
+          "topicId": "PLAN-R03-PORT-1/speech/daily_life-3",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "船の板に家族の名前を彫った人がいる。いつか舟を譲るなら塗りつぶすのか聞いたら、裏返して使うんだって。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R03-PORT-1/speech/daily_life-4",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "借りた本を船へ持って行く人は少ない。もし濡らしたらって心配するのに、手紙は胸に入れて出るんだから。"
+          ]
+        }
+      ]
+    },
+    {
+      "hubRef": "PLAN-R03-PORT-2",
+      "displayName": "入江の漁港ミレッタ",
+      "regionSlot": 3,
+      "topics": [
+        {
+          "topicId": "PLAN-R03-PORT-2/speech/daily_life-1",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "小舟を一艘増やしたら、かわいがってた猫の昼寝場所を取っちゃった。いまは親方の座る椅子を取ってるよ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R03-PORT-2/speech/daily_life-2",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "浜で靴を片方落とした。探してくれた人は二足見つけてきたんだけど、どれも右足だったの。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R03-PORT-2/speech/local_rumor-1",
+          "kind": "LOCAL_RUMOR",
+          "pages": [
+            "離れた浜は、行きに見える目印と帰りの目印が違うって。浜へ着いたらまず戻る方向を探してごらん。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R03-PORT-2/speech/morning_ambient-1",
+          "kind": "MORNING_AMBIENT",
+          "pages": [
+            "海の音が静かだと、家の板を叩く音まで聞こえる。水の音と見分けられるのは、このあたりに住んでからよ。"
+          ],
+          "when": "MORNING_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R03-PORT-2/speech/night_ambient-1",
+          "kind": "NIGHT_AMBIENT",
+          "pages": [
+            "入り江の旗は日のあるうちに片づける。道の案内板は残るから、暗くなったらそっちを見てね。"
+          ],
+          "when": "NIGHT_OR_LATE_NIGHT_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R03-PORT-2/speech/after_finale-1",
+          "kind": "AFTER_FINALE",
+          "pages": [
+            "舟が帰ってから夕飯を炊く家が増えた。風の音があっても、煙を見ればあの家は無事だってわかるよ。"
+          ],
+          "when": "WORLD_RESTORED"
+        },
+        {
+          "topicId": "PLAN-R03-PORT-2/speech/main_hint-1",
+          "kind": "MAIN_HINT",
+          "pages": [
+            "入江の潮だけじゃ何が変になったか判らない。壁に刻んだものが残る海食洞で、潮を比べる人がいるよ。"
+          ],
+          "route": {
+            "targetType": "STORY_TRIAL",
+            "planRef": "PLAN-TRIAL-03",
+            "clueRef": "LAND-3",
+            "encounterRef": "encounter:story:plan-trial-03",
+            "resolvedFlag": "story:v150:resolved:plan-trial-03",
+            "conditions": [
+              "INTRO_COMPLETE",
+              "TARGET_REGION_REACHABLE",
+              "STORY_TRIAL_UNRESOLVED"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R03-PORT-2/PLAN103-N035"
+        },
+        {
+          "topicId": "PLAN-R03-PORT-2/speech/quest_rumor-1",
+          "kind": "QUEST_RUMOR",
+          "pages": [
+            "入り江の分岐の案内板が曲がったんだ。直せる側を確かめてくれる人を待ってるそうだよ。"
+          ],
+          "route": {
+            "targetType": "OPTIONAL_QUEST",
+            "planRef": "PLAN-SUB-03-12",
+            "questId": "quest:plan-sub-03-12",
+            "conditions": [
+              "QUEST_AVAILABLE",
+              "QUEST_NOT_ACCEPTED",
+              "QUEST_NOT_COMPLETED"
+            ],
+            "inheritsQuestAcceptCondition": [
+              "INTRO_COMPLETE",
+              "REGION_REACHABLE"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R03-PORT-2/PLAN103-N023"
+        },
+        {
+          "topicId": "PLAN-R03-PORT-2/speech/daily_life-3",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "うちの魚は焼く前に頭の向きを替える。祖母が釣り上げた方から風が吹くと、匂いが逃げるって言ってたから。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R03-PORT-2/speech/daily_life-4",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "帆をしまった袋の重さで天気を占う人がいるよ。今朝は袋に猫が入ってたから、三日くらい雨になるね。"
+          ]
+        }
+      ]
+    },
+    {
+      "hubRef": "PLAN-R04-SETTLEMENT-1",
+      "displayName": "湯烟の里ルーシェ",
+      "regionSlot": 4,
+      "topics": [
+        {
+          "topicId": "PLAN-R04-SETTLEMENT-1/speech/daily_life-1",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "湯を持っていく甕が二つある。空なら片手、入ってるなら両手って子に教えたら、空のほうに猫を入れたんだ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R04-SETTLEMENT-1/speech/daily_life-2",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "湯の匂いがすると、遠くの家から夕飯どきがわかるという人がいてね。内緒で我が家の火を少し早く消したことがある。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R04-SETTLEMENT-1/speech/local_rumor-1",
+          "kind": "LOCAL_RUMOR",
+          "pages": [
+            "ある湯口では湯が温いのに量だけ増えた。湧き出る方と戻る方を見てくれる係がいるよ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R04-SETTLEMENT-1/speech/morning_ambient-1",
+          "kind": "MORNING_AMBIENT",
+          "pages": [
+            "朝の敷石は見えるほど白い湯気があっても濡れてるよ。湯屋へ行くなら木のすのこをたどってね。"
+          ],
+          "when": "MORNING_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R04-SETTLEMENT-1/speech/night_ambient-1",
+          "kind": "NIGHT_AMBIENT",
+          "pages": [
+            "湯の匂いと蒸気で入口を間違えやすいんだ。初めてなら、火のある玄関の方から寄っておいで。"
+          ],
+          "when": "NIGHT_OR_LATE_NIGHT_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R04-SETTLEMENT-1/speech/after_finale-1",
+          "kind": "AFTER_FINALE",
+          "pages": [
+            "いつもの湯温が戻ったら、別の湯を気に入ったって人がいる。今では好みを聞いて湯桶を貸してるよ。"
+          ],
+          "when": "WORLD_RESTORED"
+        },
+        {
+          "topicId": "PLAN-R04-SETTLEMENT-1/speech/main_hint-1",
+          "kind": "MAIN_HINT",
+          "pages": [
+            "地熱を調べるなら火山神殿。蒸気がきつい時は、炉床を急いで渡るより先に熱源を隔ててね。"
+          ],
+          "route": {
+            "targetType": "STORY_TRIAL",
+            "planRef": "PLAN-TRIAL-04",
+            "clueRef": "LAND-4",
+            "encounterRef": "encounter:story:plan-trial-04",
+            "resolvedFlag": "story:v150:resolved:plan-trial-04",
+            "conditions": [
+              "INTRO_COMPLETE",
+              "TARGET_REGION_REACHABLE",
+              "STORY_TRIAL_UNRESOLVED"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R04-SETTLEMENT-1/PLAN103-N005"
+        },
+        {
+          "topicId": "PLAN-R04-SETTLEMENT-1/speech/quest_rumor-1",
+          "kind": "QUEST_RUMOR",
+          "pages": [
+            "温泉の管理担当が観察窓の流入と排水の跡を調べたがってた。湯に手を入れなくても見えるそうだよ。"
+          ],
+          "route": {
+            "targetType": "OPTIONAL_QUEST",
+            "planRef": "PLAN-SUB-04-01",
+            "questId": "quest:plan-sub-04-01",
+            "conditions": [
+              "QUEST_AVAILABLE",
+              "QUEST_NOT_ACCEPTED",
+              "QUEST_NOT_COMPLETED"
+            ],
+            "inheritsQuestAcceptCondition": [
+              "INTRO_COMPLETE",
+              "REGION_REACHABLE"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R04-SETTLEMENT-1/PLAN103-N003"
+        },
+        {
+          "topicId": "PLAN-R04-SETTLEMENT-1/speech/daily_life-3",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "湯気の中では自分の息がもう一つあるみたいでね。子どものころ、先にお風呂へ入ってる友だちだと思ってた。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R04-SETTLEMENT-1/speech/daily_life-4",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "洗って干した布の匂いで家の辺りがわかる。ここへ越してきた頃は、迷うたび夕食のおすそ分けをもらってばかりだったよ。"
+          ]
+        }
+      ]
+    },
+    {
+      "hubRef": "PLAN-R04-LOCAL_TOWN-1",
+      "displayName": "鉱都バルゼン",
+      "regionSlot": 4,
+      "topics": [
+        {
+          "topicId": "PLAN-R04-LOCAL_TOWN-1/speech/daily_life-1",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "石を磨くたびに、家で待つ娘の髪飾りをひとつ作った。今日は飾りより鉱石の袋を持って帰れって言われてね。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R04-LOCAL_TOWN-1/speech/daily_life-2",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "岩の取っ手を作るのが得意だから、台所の引出しまで石にしたんだ。家族には重すぎると叱られた。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R04-LOCAL_TOWN-1/speech/local_rumor-1",
+          "kind": "LOCAL_RUMOR",
+          "pages": [
+            "鉱山の安全札が読めない日でも、目印がある範囲までで引き返せば帰れる。奥へ行く口実に札を使う人がいるんだ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R04-LOCAL_TOWN-1/speech/morning_ambient-1",
+          "kind": "MORNING_AMBIENT",
+          "pages": [
+            "今の鐘は出勤だ。見張りが持ち場につく前に鉱山へ入っても、すぐ呼び戻されるぞ。"
+          ],
+          "when": "MORNING_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R04-LOCAL_TOWN-1/speech/night_ambient-1",
+          "kind": "NIGHT_AMBIENT",
+          "pages": [
+            "鉱石の見分けは灯りの下でね。暗がりなら、きれいな石もただの靴止めも同じに見えるよ。"
+          ],
+          "when": "NIGHT_OR_LATE_NIGHT_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R04-LOCAL_TOWN-1/speech/after_finale-1",
+          "kind": "AFTER_FINALE",
+          "pages": [
+            "蒸気のせいで遠回りした班が、いちばん早く帰ってきた。自慢するより前に皆に近道を教えてたよ。"
+          ],
+          "when": "WORLD_RESTORED"
+        },
+        {
+          "topicId": "PLAN-R04-LOCAL_TOWN-1/speech/main_hint-1",
+          "kind": "MAIN_HINT",
+          "pages": [
+            "観測台に蒸気が逆流してるなら、炉床の奥へ行く前に火山神殿で熱源を隔離するんだ。赤い足場は見えても安全じゃないぞ。"
+          ],
+          "route": {
+            "targetType": "STORY_TRIAL",
+            "planRef": "PLAN-TRIAL-04",
+            "clueRef": "LAND-4",
+            "encounterRef": "encounter:story:plan-trial-04",
+            "resolvedFlag": "story:v150:resolved:plan-trial-04",
+            "conditions": [
+              "INTRO_COMPLETE",
+              "TARGET_REGION_REACHABLE",
+              "STORY_TRIAL_UNRESOLVED"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R04-LOCAL_TOWN-1/PLAN103-N028"
+        },
+        {
+          "topicId": "PLAN-R04-LOCAL_TOWN-1/speech/quest_rumor-1",
+          "kind": "QUEST_RUMOR",
+          "pages": [
+            "札の傷みを点検する人を探してる。鉱山の担当に会えば、歩ける点検道がわかるよ。"
+          ],
+          "route": {
+            "targetType": "OPTIONAL_QUEST",
+            "planRef": "PLAN-SUB-04-02",
+            "questId": "quest:plan-sub-04-02",
+            "conditions": [
+              "QUEST_AVAILABLE",
+              "QUEST_NOT_ACCEPTED",
+              "QUEST_NOT_COMPLETED"
+            ],
+            "inheritsQuestAcceptCondition": [
+              "INTRO_COMPLETE",
+              "REGION_REACHABLE"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R04-LOCAL_TOWN-1/PLAN103-N023"
+        },
+        {
+          "topicId": "PLAN-R04-LOCAL_TOWN-1/speech/daily_life-3",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "仕事に行くとき、銅のボタンを裏返すんだ。帰ってから表へ戻すと、作業場のことは明日考えられる気がしてね。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R04-LOCAL_TOWN-1/speech/daily_life-4",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "家から持って来た迎えの印がなくなって娘が拗ねてた。刻むなら鉱夫より石工の方がうまいって教えておいたよ。"
+          ]
+        }
+      ]
+    },
+    {
+      "hubRef": "PLAN-R04-PORT-1",
+      "displayName": "黒岩の港ガルド",
+      "regionSlot": 4,
+      "topics": [
+        {
+          "topicId": "PLAN-R04-PORT-1/speech/daily_life-1",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "ここへ着いた旅人は、港が丸ごと石炭かと思ったって。船を直す側のねじまで真っ黒なのは潮で古くなったからだよ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R04-PORT-1/speech/daily_life-2",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "黒い石をおみやげに持ち帰ろうとする子がいてね。いい石を探すほど、持つ手が重くなっていくんだ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R04-PORT-1/speech/local_rumor-1",
+          "kind": "LOCAL_RUMOR",
+          "pages": [
+            "土台の黒いところは熱そうに見えても、冷えた岩と熱い方は別なんだ。観察点を使う人に聞いたほうがわかるよ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R04-PORT-1/speech/morning_ambient-1",
+          "kind": "MORNING_AMBIENT",
+          "pages": [
+            "火山側から来る荷物も、船側から来る荷物も早い。朝の港では、どっちが動く前に通るか先に考えてね。"
+          ],
+          "when": "MORNING_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R04-PORT-1/speech/night_ambient-1",
+          "kind": "NIGHT_AMBIENT",
+          "pages": [
+            "倉庫の窓に火が映るからって火事とは限らないよ。灯具のそばで紙を広げない決まりはあるけどね。"
+          ],
+          "when": "NIGHT_OR_LATE_NIGHT_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R04-PORT-1/speech/after_finale-1",
+          "kind": "AFTER_FINALE",
+          "pages": [
+            "沖の人にも火山台地の道が戻ったって伝わった。荷を送るのが久しぶりで、荷札を作る方が先に忙しくなったよ。"
+          ],
+          "when": "WORLD_RESTORED"
+        },
+        {
+          "topicId": "PLAN-R04-PORT-1/speech/main_hint-1",
+          "kind": "MAIN_HINT",
+          "pages": [
+            "火山の異変を見に行くなら、遠くの煙で道を選ばず火山神殿の点検入口を探しな。炉床までは蒸気を逃がしてから。"
+          ],
+          "route": {
+            "targetType": "STORY_TRIAL",
+            "planRef": "PLAN-TRIAL-04",
+            "clueRef": "LAND-4",
+            "encounterRef": "encounter:story:plan-trial-04",
+            "resolvedFlag": "story:v150:resolved:plan-trial-04",
+            "conditions": [
+              "INTRO_COMPLETE",
+              "TARGET_REGION_REACHABLE",
+              "STORY_TRIAL_UNRESOLVED"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R04-PORT-1/PLAN103-N035"
+        },
+        {
+          "topicId": "PLAN-R04-PORT-1/speech/quest_rumor-1",
+          "kind": "QUEST_RUMOR",
+          "pages": [
+            "火山港の荷役が、物資札を読んで受け渡しを助ける人を待ってるよ。"
+          ],
+          "route": {
+            "targetType": "OPTIONAL_QUEST",
+            "planRef": "PLAN-SUB-04-04",
+            "questId": "quest:plan-sub-04-04",
+            "conditions": [
+              "QUEST_AVAILABLE",
+              "QUEST_NOT_ACCEPTED",
+              "QUEST_NOT_COMPLETED"
+            ],
+            "inheritsQuestAcceptCondition": [
+              "INTRO_COMPLETE",
+              "REGION_REACHABLE"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R04-PORT-1/PLAN103-N023"
+        },
+        {
+          "topicId": "PLAN-R04-PORT-1/speech/daily_life-3",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "ロープに真っ黒な手を拭くんじゃないよ。荷札まで黒くなって、ちょうど読むはずの数字だけ隠れたことがあるんだ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R04-PORT-1/speech/daily_life-4",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "旅人の持ってきた真っ白な貝を売っている店がある。港じゃ見慣れない色だから、みんなこっそり覗きに行くよ。"
+          ]
+        }
+      ]
+    },
+    {
+      "hubRef": "PLAN-R05-VILLAGE-1",
+      "displayName": "泉の村ナハラ",
+      "regionSlot": 5,
+      "topics": [
+        {
+          "topicId": "PLAN-R05-VILLAGE-1/speech/daily_life-1",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "水を持ったまま挨拶するより、器を一度地面に置く人のほうがたくさん話せる。みんな知ってるけど急ぐ日は忘れちゃう。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R05-VILLAGE-1/speech/daily_life-2",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "泉の水で染めた布を一枚、家の暗いところに掛けてる。外では薄く見えた色がよく見えるんだ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R05-VILLAGE-1/speech/local_rumor-1",
+          "kind": "LOCAL_RUMOR",
+          "pages": [
+            "水のほとりは涼しいけど、どこからでも取れるわけじゃない。退避する場所まで決めてから汲む人が多いね。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R05-VILLAGE-1/speech/morning_ambient-1",
+          "kind": "MORNING_AMBIENT",
+          "pages": [
+            "日が高くなる前に汲んでおくと、午後の暑いときは水場を横切らずに済むよ。"
+          ],
+          "when": "MORNING_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R05-VILLAGE-1/speech/night_ambient-1",
+          "kind": "NIGHT_AMBIENT",
+          "pages": [
+            "水の見える道でも、夜は器を片手に歩かないで。縁が思ったより湿ってるときがあるからね。"
+          ],
+          "when": "NIGHT_OR_LATE_NIGHT_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R05-VILLAGE-1/speech/after_finale-1",
+          "kind": "AFTER_FINALE",
+          "pages": [
+            "また泉のほとりで姑と話せるようになった。水が戻って一番うれしかったのは、もう一杯よそう時間ができたことかな。"
+          ],
+          "when": "WORLD_RESTORED"
+        },
+        {
+          "topicId": "PLAN-R05-VILLAGE-1/speech/main_hint-1",
+          "kind": "MAIN_HINT",
+          "pages": [
+            "砂の地下墓所では先に採光戸を見て。明るい線が伸びていても風が逆なら、奥の見張り台が手掛かりになるよ。"
+          ],
+          "route": {
+            "targetType": "STORY_TRIAL",
+            "planRef": "PLAN-TRIAL-05",
+            "clueRef": "LAND-5",
+            "encounterRef": "encounter:story:plan-trial-05",
+            "resolvedFlag": "story:v150:resolved:plan-trial-05",
+            "conditions": [
+              "INTRO_COMPLETE",
+              "TARGET_REGION_REACHABLE",
+              "STORY_TRIAL_UNRESOLVED"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R05-VILLAGE-1/PLAN103-N014"
+        },
+        {
+          "topicId": "PLAN-R05-VILLAGE-1/speech/quest_rumor-1",
+          "kind": "QUEST_RUMOR",
+          "pages": [
+            "水場の管理担当が、取水口のそばで安心してよけられる場所を確かめたいそうだよ。"
+          ],
+          "route": {
+            "targetType": "OPTIONAL_QUEST",
+            "planRef": "PLAN-SUB-05-01",
+            "questId": "quest:plan-sub-05-01",
+            "conditions": [
+              "QUEST_AVAILABLE",
+              "QUEST_NOT_ACCEPTED",
+              "QUEST_NOT_COMPLETED"
+            ],
+            "inheritsQuestAcceptCondition": [
+              "INTRO_COMPLETE",
+              "REGION_REACHABLE"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R05-VILLAGE-1/PLAN103-N011"
+        },
+        {
+          "topicId": "PLAN-R05-VILLAGE-1/speech/daily_life-3",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "井戸のそばで嘘をつくと底に聞こえるなんて、姉の言うことを昔は信じてた。今では自分が弟に言ってるよ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R05-VILLAGE-1/speech/daily_life-4",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "水の少ない日は花より先に器を洗う。母さんがほめてくれたから、余った水で帰りに水辺をひと回りしてきた。"
+          ]
+        }
+      ]
+    },
+    {
+      "hubRef": "PLAN-R05-LOCAL_TOWN-1",
+      "displayName": "岩陰の町サヴェル",
+      "regionSlot": 5,
+      "topics": [
+        {
+          "topicId": "PLAN-R05-LOCAL_TOWN-1/speech/daily_life-1",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "帽子を貸すときは裏に糸を一本通す。風で飛んで拾ってくれた人が、誰の帽子か伝えられるようにね。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R05-LOCAL_TOWN-1/speech/daily_life-2",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "明るいうちに見えた赤い岩が、夕方には家の壁みたいに見える。真っすぐ帰ったつもりで隣の町へ行きかけたよ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R05-LOCAL_TOWN-1/speech/local_rumor-1",
+          "kind": "LOCAL_RUMOR",
+          "pages": [
+            "風が止まる所には、道から見えない切れ目があることもある。休む場所にするなら、戻れるところを先に見ておくんだ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R05-LOCAL_TOWN-1/speech/morning_ambient-1",
+          "kind": "MORNING_AMBIENT",
+          "pages": [
+            "まだ日陰が長いからって、道を覚えたつもりになるな。帰るころには岩の反対側に影があるかもしれないよ。"
+          ],
+          "when": "MORNING_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R05-LOCAL_TOWN-1/speech/night_ambient-1",
+          "kind": "NIGHT_AMBIENT",
+          "pages": [
+            "風の合間に戸がこつこつ鳴る家がある。家の人はそういう音だと知ってるから、驚いて戸を叩き返さないでね。"
+          ],
+          "when": "NIGHT_OR_LATE_NIGHT_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R05-LOCAL_TOWN-1/speech/after_finale-1",
+          "kind": "AFTER_FINALE",
+          "pages": [
+            "店先で「回り道はこっち」って聞こえなくなって、逆に静かすぎる気がした。道が戻ると、呼ぶ用事も減るんだね。"
+          ],
+          "when": "WORLD_RESTORED"
+        },
+        {
+          "topicId": "PLAN-R05-LOCAL_TOWN-1/speech/main_hint-1",
+          "kind": "MAIN_HINT",
+          "pages": [
+            "古い地下墓所の戸が砂で隠れていてね。中で先を探すなら、光と風が同じ向きに抜けているか確かめるといい。"
+          ],
+          "route": {
+            "targetType": "STORY_TRIAL",
+            "planRef": "PLAN-TRIAL-05",
+            "clueRef": "LAND-5",
+            "encounterRef": "encounter:story:plan-trial-05",
+            "resolvedFlag": "story:v150:resolved:plan-trial-05",
+            "conditions": [
+              "INTRO_COMPLETE",
+              "TARGET_REGION_REACHABLE",
+              "STORY_TRIAL_UNRESOLVED"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R05-LOCAL_TOWN-1/PLAN103-N028"
+        },
+        {
+          "topicId": "PLAN-R05-LOCAL_TOWN-1/speech/quest_rumor-1",
+          "kind": "QUEST_RUMOR",
+          "pages": [
+            "岩陰を通って休める場所を、通路の案内担当が探してる。戻れる分岐も一緒に見てほしいって。"
+          ],
+          "route": {
+            "targetType": "OPTIONAL_QUEST",
+            "planRef": "PLAN-SUB-05-12",
+            "questId": "quest:plan-sub-05-12",
+            "conditions": [
+              "QUEST_AVAILABLE",
+              "QUEST_NOT_ACCEPTED",
+              "QUEST_NOT_COMPLETED"
+            ],
+            "inheritsQuestAcceptCondition": [
+              "INTRO_COMPLETE",
+              "REGION_REACHABLE"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R05-LOCAL_TOWN-1/PLAN103-N023"
+        },
+        {
+          "topicId": "PLAN-R05-LOCAL_TOWN-1/speech/daily_life-3",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "うちは昼に戸を閉める。人を避けてると思われたけど、熱い風を追い返したいだけなんだよ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R05-LOCAL_TOWN-1/speech/daily_life-4",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "石陰を早く見つけるために、いちばん背の低い子を先に走らせた。辿り着いたらもう寝転んでたよ。"
+          ]
+        }
+      ]
+    },
+    {
+      "hubRef": "PLAN-R05-LARGE_CITY-1",
+      "displayName": "交易都サレムナ",
+      "regionSlot": 5,
+      "topics": [
+        {
+          "topicId": "PLAN-R05-LARGE_CITY-1/speech/daily_life-1",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "客が値札の数字より香りを先に覚えるから、うちの棚は香辛料の袋ごと置いてるんだ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R05-LARGE_CITY-1/speech/daily_life-2",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "隊商が帰ってきたら菓子を一つ買うのが決まりだ。弟が「早く帰ってこい」って言うのはそれが食べたいからさ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R05-LARGE_CITY-1/speech/local_rumor-1",
+          "kind": "LOCAL_RUMOR",
+          "pages": [
+            "塔を目指す荷車が砂に入りかけた。塔は行き先にするより、離れたところから方向を見るのに使うといいって話だ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R05-LARGE_CITY-1/speech/morning_ambient-1",
+          "kind": "MORNING_AMBIENT",
+          "pages": [
+            "市の隅は水と袋を運ぶ人が多いよ。最初から店の前に並ぶより、売り場が開いてから見に来たほうが早い。"
+          ],
+          "when": "MORNING_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R05-LARGE_CITY-1/speech/night_ambient-1",
+          "kind": "NIGHT_AMBIENT",
+          "pages": [
+            "露店の布を下ろしたら、昼の見かけで道を思い出さないこと。閉じても残る石柱を目印にね。"
+          ],
+          "when": "NIGHT_OR_LATE_NIGHT_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R05-LARGE_CITY-1/speech/after_finale-1",
+          "kind": "AFTER_FINALE",
+          "pages": [
+            "品切れの札が減ったのに、客が前よりじっくり聞いてくれるよ。買えるものが二つあると、選ぶ時間も戻るんだね。"
+          ],
+          "when": "WORLD_RESTORED"
+        },
+        {
+          "topicId": "PLAN-R05-LARGE_CITY-1/speech/main_hint-1",
+          "kind": "MAIN_HINT",
+          "pages": [
+            "砂の流れと建物の中の風の違いを調べるなら、地下墓所の採光戸が使える。外に出る風の筋を見てみな。"
+          ],
+          "route": {
+            "targetType": "STORY_TRIAL",
+            "planRef": "PLAN-TRIAL-05",
+            "clueRef": "LAND-5",
+            "encounterRef": "encounter:story:plan-trial-05",
+            "resolvedFlag": "story:v150:resolved:plan-trial-05",
+            "conditions": [
+              "INTRO_COMPLETE",
+              "TARGET_REGION_REACHABLE",
+              "STORY_TRIAL_UNRESOLVED"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R05-LARGE_CITY-1/PLAN103-N047"
+        },
+        {
+          "topicId": "PLAN-R05-LARGE_CITY-1/speech/quest_rumor-1",
+          "kind": "QUEST_RUMOR",
+          "pages": [
+            "市場で足りない品を調べている係がいる。通りを変えるだけで買える物もあるから、売場を二つ見たいってさ。"
+          ],
+          "route": {
+            "targetType": "OPTIONAL_QUEST",
+            "planRef": "PLAN-SUB-05-09",
+            "questId": "quest:plan-sub-05-09",
+            "conditions": [
+              "QUEST_AVAILABLE",
+              "QUEST_NOT_ACCEPTED",
+              "QUEST_NOT_COMPLETED"
+            ],
+            "inheritsQuestAcceptCondition": [
+              "INTRO_COMPLETE",
+              "REGION_REACHABLE"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R05-LARGE_CITY-1/PLAN103-N034"
+        },
+        {
+          "topicId": "PLAN-R05-LARGE_CITY-1/speech/daily_life-3",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "小さい器に入れた香辛料を一つずつ嗅いでたら、夕飯の匂いを思い出せなくなった。結局好きなのは母さんのスープだな。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R05-LARGE_CITY-1/speech/daily_life-4",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "取引に来る旅人へ町の話をすると、値札を読むよりじっくり聞いてくれる。町の話をしに来たのかもしれないな。"
+          ]
+        }
+      ]
+    },
+    {
+      "hubRef": "PLAN-R06-SETTLEMENT-1",
+      "displayName": "根守りの里リュネ",
+      "regionSlot": 6,
+      "topics": [
+        {
+          "topicId": "PLAN-R06-SETTLEMENT-1/speech/daily_life-1",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "木の根を枕にしたら、お昼寝から目が覚めても頭に曲がった跡が残った。次からは鞄を持っていくね。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R06-SETTLEMENT-1/speech/daily_life-2",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "根元は通り道として便利だけど、子どものころは落とし物を探す方が長くかかった。今でも小石を見つけると拾っちゃうよ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R06-SETTLEMENT-1/speech/local_rumor-1",
+          "kind": "LOCAL_RUMOR",
+          "pages": [
+            "根元と段丘は川に近くても同じ湿り方をしない。木の中の流れを知る人は、まず葉より地面を見てるそうだ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R06-SETTLEMENT-1/speech/morning_ambient-1",
+          "kind": "MORNING_AMBIENT",
+          "pages": [
+            "苗に水をやる仕事は、朝の光が葉を照らし始める前にしたい。自分の影で土を見ずに済むからね。"
+          ],
+          "when": "MORNING_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R06-SETTLEMENT-1/speech/night_ambient-1",
+          "kind": "NIGHT_AMBIENT",
+          "pages": [
+            "里の明かりが消えたら、根道を近道にしないで。濡れたところに足を出したのが見えなくなるから。"
+          ],
+          "when": "NIGHT_OR_LATE_NIGHT_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R06-SETTLEMENT-1/speech/after_finale-1",
+          "kind": "AFTER_FINALE",
+          "pages": [
+            "根に水が戻った日、細かな葉を見に屋根まで登った子がいた。次の日から地面の小さな芽のほうも見始めたよ。"
+          ],
+          "when": "WORLD_RESTORED"
+        },
+        {
+          "topicId": "PLAN-R06-SETTLEMENT-1/speech/main_hint-1",
+          "kind": "MAIN_HINT",
+          "pages": [
+            "巨木の内側を調べるなら根元の流路が先だよ。外側の流れを落ち着かせてから水を根へ戻すといい。"
+          ],
+          "route": {
+            "targetType": "STORY_TRIAL",
+            "planRef": "PLAN-TRIAL-06",
+            "clueRef": "LAND-6",
+            "encounterRef": "encounter:story:plan-trial-06",
+            "resolvedFlag": "story:v150:resolved:plan-trial-06",
+            "conditions": [
+              "INTRO_COMPLETE",
+              "TARGET_REGION_REACHABLE",
+              "STORY_TRIAL_UNRESOLVED"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R06-SETTLEMENT-1/PLAN103-N005"
+        },
+        {
+          "topicId": "PLAN-R06-SETTLEMENT-1/speech/quest_rumor-1",
+          "kind": "QUEST_RUMOR",
+          "pages": [
+            "根元の植生を記録する担当がいるよ。湿った根元と乾いた段丘の両方を見たいそうだ。"
+          ],
+          "route": {
+            "targetType": "OPTIONAL_QUEST",
+            "planRef": "PLAN-SUB-06-03",
+            "questId": "quest:plan-sub-06-03",
+            "conditions": [
+              "QUEST_AVAILABLE",
+              "QUEST_NOT_ACCEPTED",
+              "QUEST_NOT_COMPLETED"
+            ],
+            "inheritsQuestAcceptCondition": [
+              "INTRO_COMPLETE",
+              "REGION_REACHABLE"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R06-SETTLEMENT-1/PLAN103-N003"
+        },
+        {
+          "topicId": "PLAN-R06-SETTLEMENT-1/speech/daily_life-3",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "春になって最初に根道を歩いた人に、お菓子を一つ渡す約束がある。去年は、見張ってた私が寝てる間に母さんに取られちゃった。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R06-SETTLEMENT-1/speech/daily_life-4",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "木の根に擦れた縄が毛羽立つだろ。子どもだったときは、木の方に毛が生えたと思ってたんだ。"
+          ]
+        }
+      ]
+    },
+    {
+      "hubRef": "PLAN-R06-VILLAGE-1",
+      "displayName": "浮橋の村セルヴィ",
+      "regionSlot": 6,
+      "topics": [
+        {
+          "topicId": "PLAN-R06-VILLAGE-1/speech/daily_life-1",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "浮橋を歩くと贈り物の袋が跳ねる。卵を持って渡るときだけ、うちの兄も随分ゆっくり歩くよ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R06-VILLAGE-1/speech/daily_life-2",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "釣りをしていたら橋の上から味噌を借りに来られた。糸を引くより先にうちへ戻ることになるとはね。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R06-VILLAGE-1/speech/local_rumor-1",
+          "kind": "LOCAL_RUMOR",
+          "pages": [
+            "湿地では片側だけを見て水位を決めないほうがいい。ふたつ印を見れば水を止めている場所がわかるって聞いたよ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R06-VILLAGE-1/speech/morning_ambient-1",
+          "kind": "MORNING_AMBIENT",
+          "pages": [
+            "浮橋に露が降りてる。手すりが乾いた面の方をたどって、行き違うときは端で待ってね。"
+          ],
+          "when": "MORNING_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R06-VILLAGE-1/speech/night_ambient-1",
+          "kind": "NIGHT_AMBIENT",
+          "pages": [
+            "川の音が静かでも橋が止まるわけじゃない。灯りが消えた側なら無理に渡らないでね。"
+          ],
+          "when": "NIGHT_OR_LATE_NIGHT_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R06-VILLAGE-1/speech/after_finale-1",
+          "kind": "AFTER_FINALE",
+          "pages": [
+            "橋の揺れが前よりおとなしいから、桶を渡す仕事を二人で引き受けられた。片足でよけなくていいのは楽だね。"
+          ],
+          "when": "WORLD_RESTORED"
+        },
+        {
+          "topicId": "PLAN-R06-VILLAGE-1/speech/main_hint-1",
+          "kind": "MAIN_HINT",
+          "pages": [
+            "浮橋の水の向きまでおかしいなら、根をたどった先の巨木内部を調べる話を聞いてみて。根守りが流路を知ってるよ。"
+          ],
+          "route": {
+            "targetType": "STORY_TRIAL",
+            "planRef": "PLAN-TRIAL-06",
+            "clueRef": "LAND-6",
+            "encounterRef": "encounter:story:plan-trial-06",
+            "resolvedFlag": "story:v150:resolved:plan-trial-06",
+            "conditions": [
+              "INTRO_COMPLETE",
+              "TARGET_REGION_REACHABLE",
+              "STORY_TRIAL_UNRESOLVED"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R06-VILLAGE-1/PLAN103-N014"
+        },
+        {
+          "topicId": "PLAN-R06-VILLAGE-1/speech/quest_rumor-1",
+          "kind": "QUEST_RUMOR",
+          "pages": [
+            "木橋の板が外れかけてないか、保守担当が両端から見てくれる人を呼んでいるよ。"
+          ],
+          "route": {
+            "targetType": "OPTIONAL_QUEST",
+            "planRef": "PLAN-SUB-06-01",
+            "questId": "quest:plan-sub-06-01",
+            "conditions": [
+              "QUEST_AVAILABLE",
+              "QUEST_NOT_ACCEPTED",
+              "QUEST_NOT_COMPLETED"
+            ],
+            "inheritsQuestAcceptCondition": [
+              "INTRO_COMPLETE",
+              "REGION_REACHABLE"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R06-VILLAGE-1/PLAN103-N011"
+        },
+        {
+          "topicId": "PLAN-R06-VILLAGE-1/speech/daily_life-3",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "板の隙間に落とした札が戻ってくると思って、半日橋の端に座ったことがある。母に叱られたのは札を失くした方じゃなくて待ったほう。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R06-VILLAGE-1/speech/daily_life-4",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "大雨の日は橋を見に行くなと言われるから、家で櫂を磨く。晴れたら、川を見ずに磨いた櫂の方を自慢するんだ。"
+          ]
+        }
+      ]
+    },
+    {
+      "hubRef": "PLAN-R06-LOCAL_TOWN-1",
+      "displayName": "樹上都市エルネア",
+      "regionSlot": 6,
+      "topics": [
+        {
+          "topicId": "PLAN-R06-LOCAL_TOWN-1/speech/daily_life-1",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "朝、鳥に窓をこつこつ叩かれた。戸口より窓のほうが近い客がいるのは、この町ならではね。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R06-LOCAL_TOWN-1/speech/daily_life-2",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "籠を落としたら、下の階から「届いたよ」って返事があった。頼んだわけでもないのに届けてもらったよ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R06-LOCAL_TOWN-1/speech/local_rumor-1",
+          "kind": "LOCAL_RUMOR",
+          "pages": [
+            "木の上は風が強くても、階段の踊り場に入ると急に静かになる。眺めだけにつられて手すりから離れないようにね。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R06-LOCAL_TOWN-1/speech/morning_ambient-1",
+          "kind": "MORNING_AMBIENT",
+          "pages": [
+            "眺めのいい町だけど朝は洗濯物がいっぱいだ。上を見ながら歩くなら、干した布だけ避けてくれよ。"
+          ],
+          "when": "MORNING_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R06-LOCAL_TOWN-1/speech/night_ambient-1",
+          "kind": "NIGHT_AMBIENT",
+          "pages": [
+            "高いところから灯りはたくさん見える。自分の降りる階段の灯りだけは先に覚えておこうね。"
+          ],
+          "when": "NIGHT_OR_LATE_NIGHT_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R06-LOCAL_TOWN-1/speech/after_finale-1",
+          "kind": "AFTER_FINALE",
+          "pages": [
+            "滝の音が戻った日、町中の子が同じ踊り場に集まった。静かなほうがいいって言ってた子までね。"
+          ],
+          "when": "WORLD_RESTORED"
+        },
+        {
+          "topicId": "PLAN-R06-LOCAL_TOWN-1/speech/main_hint-1",
+          "kind": "MAIN_HINT",
+          "pages": [
+            "巨木内部で上の枝を追う前に根元へ。流れを戻せば、どこが詰まっていたか花の動きでわかるって。"
+          ],
+          "route": {
+            "targetType": "STORY_TRIAL",
+            "planRef": "PLAN-TRIAL-06",
+            "clueRef": "LAND-6",
+            "encounterRef": "encounter:story:plan-trial-06",
+            "resolvedFlag": "story:v150:resolved:plan-trial-06",
+            "conditions": [
+              "INTRO_COMPLETE",
+              "TARGET_REGION_REACHABLE",
+              "STORY_TRIAL_UNRESOLVED"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R06-LOCAL_TOWN-1/PLAN103-N028"
+        },
+        {
+          "topicId": "PLAN-R06-LOCAL_TOWN-1/speech/quest_rumor-1",
+          "kind": "QUEST_RUMOR",
+          "pages": [
+            "樹冠の観測係なら、正規の階段から見晴らしを調べてくれる人を探してたよ。"
+          ],
+          "route": {
+            "targetType": "OPTIONAL_QUEST",
+            "planRef": "PLAN-SUB-06-02",
+            "questId": "quest:plan-sub-06-02",
+            "conditions": [
+              "QUEST_AVAILABLE",
+              "QUEST_NOT_ACCEPTED",
+              "QUEST_NOT_COMPLETED"
+            ],
+            "inheritsQuestAcceptCondition": [
+              "INTRO_COMPLETE",
+              "REGION_REACHABLE"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R06-LOCAL_TOWN-1/PLAN103-N023"
+        },
+        {
+          "topicId": "PLAN-R06-LOCAL_TOWN-1/speech/daily_life-3",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "子どもが階段で拾った羽根を鳥に返したいと聞かなくて。風の来る方を一緒に見て、渡せそうなところで手を放してみたよ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R06-LOCAL_TOWN-1/speech/daily_life-4",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "中庭のある家をうらやましがってたら、友達に見晴らし台へ誘われた。あの空だけなら、同じ家に住まなくても使えるね。"
+          ]
+        }
+      ]
+    },
+    {
+      "hubRef": "PLAN-R07-SETTLEMENT-1",
+      "displayName": "峠宿ノルネ",
+      "regionSlot": 7,
+      "topics": [
+        {
+          "topicId": "PLAN-R07-SETTLEMENT-1/speech/daily_life-1",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "峠で手袋を片方なくす人が多いから、宿に一つずつ置いておくんだ。左右が別々でもよければ暖かいよ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R07-SETTLEMENT-1/speech/daily_life-2",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "泊まった人が朝に一番驚くのは、来た方角じゃなく自分の靴が入口に並んでいることだって。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R07-SETTLEMENT-1/speech/local_rumor-1",
+          "kind": "LOCAL_RUMOR",
+          "pages": [
+            "小屋へ入れたから大丈夫と思っても、中から戸が開かなければ戻れない。点検する人は両方見るってさ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R07-SETTLEMENT-1/speech/morning_ambient-1",
+          "kind": "MORNING_AMBIENT",
+          "pages": [
+            "戸口でふるった雪は板のすき間に落ちる。宿の裏戸を先に使う日もあるから、札を見ておいで。"
+          ],
+          "when": "MORNING_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R07-SETTLEMENT-1/speech/night_ambient-1",
+          "kind": "NIGHT_AMBIENT",
+          "pages": [
+            "夜道の案内は、道を教えるより残りの明かりを確かめる方が先だ。峠へ行くなら休める場所も覚えてね。"
+          ],
+          "when": "NIGHT_OR_LATE_NIGHT_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R07-SETTLEMENT-1/speech/after_finale-1",
+          "kind": "AFTER_FINALE",
+          "pages": [
+            "吹雪を避けてきた人が朝まで眠れるようになった。迎えを先に行かせずに済むから、宿もやっと静かだ。"
+          ],
+          "when": "WORLD_RESTORED"
+        },
+        {
+          "topicId": "PLAN-R07-SETTLEMENT-1/speech/main_hint-1",
+          "kind": "MAIN_HINT",
+          "pages": [
+            "氷の洞窟の鏡を調べるなら、岸から橋を使って反射板に近づくんだ。凍った湖を渡って近づかないでね。"
+          ],
+          "route": {
+            "targetType": "STORY_TRIAL",
+            "planRef": "PLAN-TRIAL-07",
+            "clueRef": "LAND-7",
+            "encounterRef": "encounter:story:plan-trial-07",
+            "resolvedFlag": "story:v150:resolved:plan-trial-07",
+            "conditions": [
+              "INTRO_COMPLETE",
+              "TARGET_REGION_REACHABLE",
+              "STORY_TRIAL_UNRESOLVED"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R07-SETTLEMENT-1/PLAN103-N005"
+        },
+        {
+          "topicId": "PLAN-R07-SETTLEMENT-1/speech/quest_rumor-1",
+          "kind": "QUEST_RUMOR",
+          "pages": [
+            "峠の避難小屋を点検する人を探してる。吹雪でなくても、戸と備品は確かめられるよ。"
+          ],
+          "route": {
+            "targetType": "OPTIONAL_QUEST",
+            "planRef": "PLAN-SUB-07-01",
+            "questId": "quest:plan-sub-07-01",
+            "conditions": [
+              "QUEST_AVAILABLE",
+              "QUEST_NOT_ACCEPTED",
+              "QUEST_NOT_COMPLETED"
+            ],
+            "inheritsQuestAcceptCondition": [
+              "INTRO_COMPLETE",
+              "REGION_REACHABLE"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R07-SETTLEMENT-1/PLAN103-N003"
+        },
+        {
+          "topicId": "PLAN-R07-SETTLEMENT-1/speech/daily_life-3",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "峠で会った人が、戻ってきて帽子を置いていった。宿に届けたら別の客の帽子で、朝になるまで二人とも気づかなかったよ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R07-SETTLEMENT-1/speech/daily_life-4",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "煮込みを温める匂いがすると、歩いてきた人の話し声の方が一足遅れて大きくなる。着いたばかりは誰でも無口だからね。"
+          ]
+        }
+      ]
+    },
+    {
+      "hubRef": "PLAN-R07-VILLAGE-1",
+      "displayName": "雪松の村フィエル",
+      "regionSlot": 7,
+      "topics": [
+        {
+          "topicId": "PLAN-R07-VILLAGE-1/speech/daily_life-1",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "家の前の枝から雪が落ちるたび、犬が誰か来たと思って吠える。もう枝も家族みたいなものだよ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R07-VILLAGE-1/speech/daily_life-2",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "雪だるまを昼まで大きくしたら、弟に裏から頭を一口食べられた。泥が付いてなくてよかった。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R07-VILLAGE-1/speech/local_rumor-1",
+          "kind": "LOCAL_RUMOR",
+          "pages": [
+            "足跡が途中で急に消えてたら、追うより道標に戻りな。雪が埋めたのか、引き返したのかは見ただけじゃ分からない。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R07-VILLAGE-1/speech/morning_ambient-1",
+          "kind": "MORNING_AMBIENT",
+          "pages": [
+            "雪松の森は明るくなるのが遅い。枝の先が見えるようになったら戸口を開けて、薪を運ぶんだ。"
+          ],
+          "when": "MORNING_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R07-VILLAGE-1/speech/night_ambient-1",
+          "kind": "NIGHT_AMBIENT",
+          "pages": [
+            "雪の上なら明るいと思ってても、黒い落ち葉の方が滑るんだよ。灯りのある道を通りな。"
+          ],
+          "when": "NIGHT_OR_LATE_NIGHT_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R07-VILLAGE-1/speech/after_finale-1",
+          "kind": "AFTER_FINALE",
+          "pages": [
+            "雪松の真下に小さな芽が出た。山が落ち着いたら景色より先に小さいところが変わったんだね。"
+          ],
+          "when": "WORLD_RESTORED"
+        },
+        {
+          "topicId": "PLAN-R07-VILLAGE-1/speech/main_hint-1",
+          "kind": "MAIN_HINT",
+          "pages": [
+            "凍湖の向こうから来る反射光は、道標より先に見えることがある。氷の洞窟へは橋と正規の道をたどってね。"
+          ],
+          "route": {
+            "targetType": "STORY_TRIAL",
+            "planRef": "PLAN-TRIAL-07",
+            "clueRef": "LAND-7",
+            "encounterRef": "encounter:story:plan-trial-07",
+            "resolvedFlag": "story:v150:resolved:plan-trial-07",
+            "conditions": [
+              "INTRO_COMPLETE",
+              "TARGET_REGION_REACHABLE",
+              "STORY_TRIAL_UNRESOLVED"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R07-VILLAGE-1/PLAN103-N014"
+        },
+        {
+          "topicId": "PLAN-R07-VILLAGE-1/speech/quest_rumor-1",
+          "kind": "QUEST_RUMOR",
+          "pages": [
+            "雪の森の足跡がどちらへ向かうか、村の案内担当が道標と比べたがってたよ。"
+          ],
+          "route": {
+            "targetType": "OPTIONAL_QUEST",
+            "planRef": "PLAN-SUB-07-02",
+            "questId": "quest:plan-sub-07-02",
+            "conditions": [
+              "QUEST_AVAILABLE",
+              "QUEST_NOT_ACCEPTED",
+              "QUEST_NOT_COMPLETED"
+            ],
+            "inheritsQuestAcceptCondition": [
+              "INTRO_COMPLETE",
+              "REGION_REACHABLE"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R07-VILLAGE-1/PLAN103-N011"
+        },
+        {
+          "topicId": "PLAN-R07-VILLAGE-1/speech/daily_life-3",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "手袋を片方なくした子が恥ずかしがっていたから、私の二つも向きが違うって見せてやった。あれは気休めじゃなく本当だよ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R07-VILLAGE-1/speech/daily_life-4",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "村の外の木を覚えるのに絵を描いた。雪が積もったらどれも同じに見えて、帰って父さんと全員に別の名前をつけた。"
+          ]
+        }
+      ]
+    },
+    {
+      "hubRef": "PLAN-R07-LOCAL_TOWN-1",
+      "displayName": "凍湖の町イルン",
+      "regionSlot": 7,
+      "topics": [
+        {
+          "topicId": "PLAN-R07-LOCAL_TOWN-1/speech/daily_life-1",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "昔は子どもが湖のことを大きなお皿って呼んでた。今は遠くの山が一緒に映るから、窓だと思ってるみたい。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R07-LOCAL_TOWN-1/speech/daily_life-2",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "氷を売ってた祖父が、冬も手を拭く布を一枚余分に持てと言う。寒い日だけは素直に聞くんだ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R07-LOCAL_TOWN-1/speech/local_rumor-1",
+          "kind": "LOCAL_RUMOR",
+          "pages": [
+            "湖の鏡と洞窟の氷鏡は同じ色に見えても、探している印が出るのは洞窟の方だよ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R07-LOCAL_TOWN-1/speech/morning_ambient-1",
+          "kind": "MORNING_AMBIENT",
+          "pages": [
+            "氷の縁が白くなる前から水音が変わる日もある。朝が静かな分、岸からよく聞こえるよ。"
+          ],
+          "when": "MORNING_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R07-LOCAL_TOWN-1/speech/night_ambient-1",
+          "kind": "NIGHT_AMBIENT",
+          "pages": [
+            "月が湖に映ると、岸の続きみたいに見えることがある。いつもの道標を見失う前に戻っておいで。"
+          ],
+          "when": "NIGHT_OR_LATE_NIGHT_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R07-LOCAL_TOWN-1/speech/after_finale-1",
+          "kind": "AFTER_FINALE",
+          "pages": [
+            "橋のそばに小さい水鳥が戻ったよ。湖が元通りか聞かれたら、私はその話をするつもり。"
+          ],
+          "when": "WORLD_RESTORED"
+        },
+        {
+          "topicId": "PLAN-R07-LOCAL_TOWN-1/speech/main_hint-1",
+          "kind": "MAIN_HINT",
+          "pages": [
+            "洞窟の反射板で光を氷鏡の中央へ通してみて。縁が白いままなら、板の向きを変える余地があるよ。"
+          ],
+          "route": {
+            "targetType": "STORY_TRIAL",
+            "planRef": "PLAN-TRIAL-07",
+            "clueRef": "LAND-7",
+            "encounterRef": "encounter:story:plan-trial-07",
+            "resolvedFlag": "story:v150:resolved:plan-trial-07",
+            "conditions": [
+              "INTRO_COMPLETE",
+              "TARGET_REGION_REACHABLE",
+              "STORY_TRIAL_UNRESOLVED"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R07-LOCAL_TOWN-1/PLAN103-N028"
+        },
+        {
+          "topicId": "PLAN-R07-LOCAL_TOWN-1/speech/quest_rumor-1",
+          "kind": "QUEST_RUMOR",
+          "pages": [
+            "湖の岸と退避路を記録したい係がいるよ。氷に乗らなくても見られるからね。"
+          ],
+          "route": {
+            "targetType": "OPTIONAL_QUEST",
+            "planRef": "PLAN-SUB-07-04",
+            "questId": "quest:plan-sub-07-04",
+            "conditions": [
+              "QUEST_AVAILABLE",
+              "QUEST_NOT_ACCEPTED",
+              "QUEST_NOT_COMPLETED"
+            ],
+            "inheritsQuestAcceptCondition": [
+              "INTRO_COMPLETE",
+              "REGION_REACHABLE"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R07-LOCAL_TOWN-1/PLAN103-N023"
+        },
+        {
+          "topicId": "PLAN-R07-LOCAL_TOWN-1/speech/daily_life-3",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "岸辺で拾った薄い氷を家へ持ち帰ったら溶けてしまった。母が水を汲んできたお礼を言ってくれたよ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R07-LOCAL_TOWN-1/speech/daily_life-4",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "湖の向こうで声がした気がして返事をしたら、閉めた戸のきしみだった。返事をしてると本当に誰か来たみたいに聞こえるね。"
+          ]
+        }
+      ]
+    },
+    {
+      "hubRef": "PLAN-R07-PORT-1",
+      "displayName": "北風の港ヴァルハ",
+      "regionSlot": 7,
+      "topics": [
+        {
+          "topicId": "PLAN-R07-PORT-1/speech/daily_life-1",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "子どもが帆を見て「雲をつかまえた」と言うんだ。帆を閉じるほうが難しいってところから教えたよ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R07-PORT-1/speech/daily_life-2",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "あったかい汁物を持って港から帰る途中、風で蓋が鳴る。誰が帰ったのか窓から見なくてもばれるんだ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R07-PORT-1/speech/local_rumor-1",
+          "kind": "LOCAL_RUMOR",
+          "pages": [
+            "冬の係留所は同じ場所でも踏める幅が変わる。綱が無事なら大丈夫と思ってたら、板の方が凍ってたよ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R07-PORT-1/speech/morning_ambient-1",
+          "kind": "MORNING_AMBIENT",
+          "pages": [
+            "岸へ積んだ空箱の向きで、今朝の風がわかる。向きを直すなら、荷を入れる前がいい。"
+          ],
+          "when": "MORNING_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R07-PORT-1/speech/night_ambient-1",
+          "kind": "NIGHT_AMBIENT",
+          "pages": [
+            "船を呼ぶ声が風で届かない日がある。そういうとき、明かりを置く人と舟へ近づく人で役を決めるよ。"
+          ],
+          "when": "NIGHT_OR_LATE_NIGHT_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R07-PORT-1/speech/after_finale-1",
+          "kind": "AFTER_FINALE",
+          "pages": [
+            "風がやわらいだ日に古い上着を干したら、知らない人が船の旗と間違えた。いまは桟橋じゃなく家の戸口に干すよ。"
+          ],
+          "when": "WORLD_RESTORED"
+        },
+        {
+          "topicId": "PLAN-R07-PORT-1/speech/main_hint-1",
+          "kind": "MAIN_HINT",
+          "pages": [
+            "氷鏡に届く光を調べるなら、凍湖の岸から氷の洞窟へ向かう人に聞きな。港の方の海氷と取り違えないでね。"
+          ],
+          "route": {
+            "targetType": "STORY_TRIAL",
+            "planRef": "PLAN-TRIAL-07",
+            "clueRef": "LAND-7",
+            "encounterRef": "encounter:story:plan-trial-07",
+            "resolvedFlag": "story:v150:resolved:plan-trial-07",
+            "conditions": [
+              "INTRO_COMPLETE",
+              "TARGET_REGION_REACHABLE",
+              "STORY_TRIAL_UNRESOLVED"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R07-PORT-1/PLAN103-N035"
+        },
+        {
+          "topicId": "PLAN-R07-PORT-1/speech/quest_rumor-1",
+          "kind": "QUEST_RUMOR",
+          "pages": [
+            "冬の係留所で、安全に乗り降りできる面を調べる係がいるそうだよ。"
+          ],
+          "route": {
+            "targetType": "OPTIONAL_QUEST",
+            "planRef": "PLAN-SUB-07-03",
+            "questId": "quest:plan-sub-07-03",
+            "conditions": [
+              "QUEST_AVAILABLE",
+              "QUEST_NOT_ACCEPTED",
+              "QUEST_NOT_COMPLETED"
+            ],
+            "inheritsQuestAcceptCondition": [
+              "INTRO_COMPLETE",
+              "REGION_REACHABLE"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R07-PORT-1/PLAN103-N023"
+        },
+        {
+          "topicId": "PLAN-R07-PORT-1/speech/daily_life-3",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "帆を縫っていたら、見に来た子が指を風に向けて糸が流れる方を教えてくれた。あの子は舟に乗る仕事をしたいそうだ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R07-PORT-1/speech/daily_life-4",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "風の寒い日は市場で背中を向けて話す。正面から話すと口が動かないのに、背ん中で話すと声だけ飛んでいくんだ。"
+          ]
+        }
+      ]
+    },
+    {
+      "hubRef": "PLAN-R08-VILLAGE-1",
+      "displayName": "石継ぎの村レスト",
+      "regionSlot": 8,
+      "topics": [
+        {
+          "topicId": "PLAN-R08-VILLAGE-1/speech/daily_life-1",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "こないだ子どもに字を教えたら、石の古い印を名前だと思ってみんなに呼びかけてた。まず丸い印の家から探そうってね。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R08-VILLAGE-1/speech/daily_life-2",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "家の敷居に使った石は、大きな門の一部だったって。ウチの猫には関係ないけど、毎朝そこで胸を張ってるよ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R08-VILLAGE-1/speech/local_rumor-1",
+          "kind": "LOCAL_RUMOR",
+          "pages": [
+            "古い城壁の塀が残ってるからって、そのまま通っていけるとは限らないよ。新しい道の札も見てね。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R08-VILLAGE-1/speech/morning_ambient-1",
+          "kind": "MORNING_AMBIENT",
+          "pages": [
+            "石を積むときは、切った側をよく見るんだ。日が昇り切る前の方が削った面の色を覚えやすい。"
+          ],
+          "when": "MORNING_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R08-VILLAGE-1/speech/night_ambient-1",
+          "kind": "NIGHT_AMBIENT",
+          "pages": [
+            "石畳は昼に温かくても、夕飯のころには急に冷える。すぐそこだからって裸足で出ない方がいいよ。"
+          ],
+          "when": "NIGHT_OR_LATE_NIGHT_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R08-VILLAGE-1/speech/after_finale-1",
+          "kind": "AFTER_FINALE",
+          "pages": [
+            "割れた石を取っておいたら、子どもが二つの家をつなぐ段に使ってた。何を直すかって、人が決めることなんだね。"
+          ],
+          "when": "WORLD_RESTORED"
+        },
+        {
+          "topicId": "PLAN-R08-VILLAGE-1/speech/main_hint-1",
+          "kind": "MAIN_HINT",
+          "pages": [
+            "旧都中枢の保存書庫へ行くなら、記録の版を棚の札で確かめてみて。日付だけ読んで通り過ぎると比べられないよ。"
+          ],
+          "route": {
+            "targetType": "STORY_TRIAL",
+            "planRef": "PLAN-TRIAL-08",
+            "clueRef": "LAND-8",
+            "encounterRef": "encounter:story:plan-trial-08",
+            "resolvedFlag": "story:v150:resolved:plan-trial-08",
+            "conditions": [
+              "INTRO_COMPLETE",
+              "TARGET_REGION_REACHABLE",
+              "STORY_TRIAL_UNRESOLVED"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R08-VILLAGE-1/PLAN103-N014"
+        },
+        {
+          "topicId": "PLAN-R08-VILLAGE-1/speech/quest_rumor-1",
+          "kind": "QUEST_RUMOR",
+          "pages": [
+            "旧城壁の損傷を記録する担当が、安全な外側から一緒に見てくれる人を探してたよ。"
+          ],
+          "route": {
+            "targetType": "OPTIONAL_QUEST",
+            "planRef": "PLAN-SUB-08-02",
+            "questId": "quest:plan-sub-08-02",
+            "conditions": [
+              "QUEST_AVAILABLE",
+              "QUEST_NOT_ACCEPTED",
+              "QUEST_NOT_COMPLETED"
+            ],
+            "inheritsQuestAcceptCondition": [
+              "INTRO_COMPLETE",
+              "REGION_REACHABLE"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R08-VILLAGE-1/PLAN103-N011"
+        },
+        {
+          "topicId": "PLAN-R08-VILLAGE-1/speech/daily_life-3",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "壁に小さなくぼみがあるのは古い敷石だからだって。誰が立ってそうなったか、夕食になるまで祖母と考えていたよ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R08-VILLAGE-1/speech/daily_life-4",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "雨の跡が消えにくい石を庭に置いてる。羊を連れて帰るとき、その色を見れば家の残る距離がわかる。"
+          ]
+        }
+      ]
+    },
+    {
+      "hubRef": "PLAN-R08-LOCAL_TOWN-1",
+      "displayName": "工匠の町カディル",
+      "regionSlot": 8,
+      "topics": [
+        {
+          "topicId": "PLAN-R08-LOCAL_TOWN-1/speech/daily_life-1",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "古い戸に新しい取っ手を付けたら、おじいさんが前の傷だけは残してほしいって。妻が帰るたび手をかけてた場所だそうだよ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R08-LOCAL_TOWN-1/speech/daily_life-2",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "あの通りの工房に頼んだ椅子を、店の前で座らせてもらった。家に届くまでが前より長く感じたね。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R08-LOCAL_TOWN-1/speech/local_rumor-1",
+          "kind": "LOCAL_RUMOR",
+          "pages": [
+            "新しい段ならどれも正しい道だと思われがちだけど、運び物のためだけの階段もある。札と帰り先は見ておくんだ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R08-LOCAL_TOWN-1/speech/morning_ambient-1",
+          "kind": "MORNING_AMBIENT",
+          "pages": [
+            "工房から飛んでくる木くずは朝が一番多い。窓を開けるといい匂いなんだけど、黒い服だと帰るころ真っ白さ。"
+          ],
+          "when": "MORNING_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R08-LOCAL_TOWN-1/speech/night_ambient-1",
+          "kind": "NIGHT_AMBIENT",
+          "pages": [
+            "鉋の音がやんだあとに、小さな木片を拾う子が来る。何を作ってるかは、日が出たら聞いてみよう。"
+          ],
+          "when": "NIGHT_OR_LATE_NIGHT_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R08-LOCAL_TOWN-1/speech/after_finale-1",
+          "kind": "AFTER_FINALE",
+          "pages": [
+            "戸を直す依頼より、机の頼みが増えたよ。座って何かを始める人が戻ったんだね。"
+          ],
+          "when": "WORLD_RESTORED"
+        },
+        {
+          "topicId": "PLAN-R08-LOCAL_TOWN-1/speech/main_hint-1",
+          "kind": "MAIN_HINT",
+          "pages": [
+            "旧都の街路図が合わないときは、先に保存書庫の記録を見てくるといい。昔の扉が今もあるとは限らないからね。"
+          ],
+          "route": {
+            "targetType": "STORY_TRIAL",
+            "planRef": "PLAN-TRIAL-08",
+            "clueRef": "LAND-8",
+            "encounterRef": "encounter:story:plan-trial-08",
+            "resolvedFlag": "story:v150:resolved:plan-trial-08",
+            "conditions": [
+              "INTRO_COMPLETE",
+              "TARGET_REGION_REACHABLE",
+              "STORY_TRIAL_UNRESOLVED"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R08-LOCAL_TOWN-1/PLAN103-N028"
+        },
+        {
+          "topicId": "PLAN-R08-LOCAL_TOWN-1/speech/quest_rumor-1",
+          "kind": "QUEST_RUMOR",
+          "pages": [
+            "工房の担当に修復材を二つ届ける依頼が回ってきてる。飾り材より普通の材料を使いたいんだとさ。"
+          ],
+          "route": {
+            "targetType": "OPTIONAL_QUEST",
+            "planRef": "PLAN-SUB-08-09",
+            "questId": "quest:plan-sub-08-09",
+            "conditions": [
+              "QUEST_AVAILABLE",
+              "QUEST_NOT_ACCEPTED",
+              "QUEST_NOT_COMPLETED"
+            ],
+            "inheritsQuestAcceptCondition": [
+              "INTRO_COMPLETE",
+              "REGION_REACHABLE"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R08-LOCAL_TOWN-1/PLAN103-N023"
+        },
+        {
+          "topicId": "PLAN-R08-LOCAL_TOWN-1/speech/daily_life-3",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "椅子の足が短いという客に、床のほうが高いと言われた。店に戻って台の上で並べてみたら、両方とも少しずつ悪かったよ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R08-LOCAL_TOWN-1/speech/daily_life-4",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "取り替えたら急に新しくなりすぎてさ。古い留め金をもう一度付けたら、前に住んでた人も戸を見分けてくれたよ。"
+          ]
+        }
+      ]
+    },
+    {
+      "hubRef": "PLAN-R08-LARGE_CITY-1",
+      "displayName": "復興市場オルヴァ",
+      "regionSlot": 8,
+      "topics": [
+        {
+          "topicId": "PLAN-R08-LARGE_CITY-1/speech/daily_life-1",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "店を戻したと思ったら、昔は向かいだった店が隣に来た。お互い客を呼び間違えて、一緒に笑っちゃったよ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R08-LARGE_CITY-1/speech/daily_life-2",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "買い物かごを作るのは父さんが得意。母さんは、それで買ったものをかごより持ち運ぶ方が得意だよ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R08-LARGE_CITY-1/speech/local_rumor-1",
+          "kind": "LOCAL_RUMOR",
+          "pages": [
+            "前に広場があった場所で、人を待ってる旅人がいた。今は入口で案内を読み直す方が、すれ違わずに済むね。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R08-LARGE_CITY-1/speech/morning_ambient-1",
+          "kind": "MORNING_AMBIENT",
+          "pages": [
+            "市場を開ける前は看板を外に寝かせてある。通りから絵が読めなくても、店がなくなったと思わないでね。"
+          ],
+          "when": "MORNING_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R08-LARGE_CITY-1/speech/night_ambient-1",
+          "kind": "NIGHT_AMBIENT",
+          "pages": [
+            "仕舞う前に甘い物を半分にして売る店があるよ。半分だけ買うつもりで、私は二回並んだんだけどね。"
+          ],
+          "when": "NIGHT_OR_LATE_NIGHT_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R08-LARGE_CITY-1/speech/after_finale-1",
+          "kind": "AFTER_FINALE",
+          "pages": [
+            "前は市場の名前を聞くだけだった人が、店の名前を聞くようになった。一人ずつ居場所ができていくんだね。"
+          ],
+          "when": "WORLD_RESTORED"
+        },
+        {
+          "topicId": "PLAN-R08-LARGE_CITY-1/speech/main_hint-1",
+          "kind": "MAIN_HINT",
+          "pages": [
+            "照合する記録なら旧都中枢の保存書庫だよ。この市場で聞いた昔話は、書庫で札を探すきっかけに使いな。"
+          ],
+          "route": {
+            "targetType": "STORY_TRIAL",
+            "planRef": "PLAN-TRIAL-08",
+            "clueRef": "LAND-8",
+            "encounterRef": "encounter:story:plan-trial-08",
+            "resolvedFlag": "story:v150:resolved:plan-trial-08",
+            "conditions": [
+              "INTRO_COMPLETE",
+              "TARGET_REGION_REACHABLE",
+              "STORY_TRIAL_UNRESOLVED"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R08-LARGE_CITY-1/PLAN103-N047"
+        },
+        {
+          "topicId": "PLAN-R08-LARGE_CITY-1/speech/quest_rumor-1",
+          "kind": "QUEST_RUMOR",
+          "pages": [
+            "復興拠点の入口から共同広場まで、新しい案内を確かめてくれる人がいると助かるそうだよ。"
+          ],
+          "route": {
+            "targetType": "OPTIONAL_QUEST",
+            "planRef": "PLAN-SUB-08-01",
+            "questId": "quest:plan-sub-08-01",
+            "conditions": [
+              "QUEST_AVAILABLE",
+              "QUEST_NOT_ACCEPTED",
+              "QUEST_NOT_COMPLETED"
+            ],
+            "inheritsQuestAcceptCondition": [
+              "INTRO_COMPLETE",
+              "REGION_REACHABLE"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R08-LARGE_CITY-1/PLAN103-N034"
+        },
+        {
+          "topicId": "PLAN-R08-LARGE_CITY-1/speech/daily_life-3",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "値札の板に昔の店の名がうっすら残ってる。塗り直そうと思ったけど、先代の客がそれを目印に帰ってきたよ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R08-LARGE_CITY-1/speech/daily_life-4",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "店を開けたとたん叔母さんが来て「買わないけど見せて」と言う。仕方ないから、最初に飾る物だけ選んでもらった。"
+          ]
+        }
+      ]
+    },
+    {
+      "hubRef": "PLAN-R08-CAPITAL-1",
+      "displayName": "復興王都レグナ",
+      "regionSlot": 8,
+      "topics": [
+        {
+          "topicId": "PLAN-R08-CAPITAL-1/speech/daily_life-1",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "窓の灯りが増えてきて、祖母が古い窓の数を思い出そうとしてた。私は新しく点いた窓を覚えておきたいな。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R08-CAPITAL-1/speech/daily_life-2",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "古い道の名前だけで帰れると言う父に付き添ったら、角で二人して地図を開いた。愉快な帰り道だったよ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R08-CAPITAL-1/speech/local_rumor-1",
+          "kind": "LOCAL_RUMOR",
+          "pages": [
+            "崩れた階段を直すまで、町の高い所に行けないと思ったら別の入口が見つかった。無理に踏み込まなくても道はあったんだよ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R08-CAPITAL-1/speech/morning_ambient-1",
+          "kind": "MORNING_AMBIENT",
+          "pages": [
+            "静かなうちに書庫へ入ると、棚がいっぱいでも紙をめくる音だけよく聞こえる。"
+          ],
+          "when": "MORNING_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R08-CAPITAL-1/speech/night_ambient-1",
+          "kind": "NIGHT_AMBIENT",
+          "pages": [
+            "暗くなると壁の古い刻みが見えない。新しい通りを覚えるなら、角の灯りを一つずつ数えて歩くといい。"
+          ],
+          "when": "NIGHT_OR_LATE_NIGHT_PHASE_FROM_GAME_CLOCK"
+        },
+        {
+          "topicId": "PLAN-R08-CAPITAL-1/speech/after_finale-1",
+          "kind": "AFTER_FINALE",
+          "pages": [
+            "昔のこの町を知る人も、知らない人も同じ卓で地図を広げている。静かに直した壁ばかり見ていたころとは違うね。"
+          ],
+          "when": "WORLD_RESTORED"
+        },
+        {
+          "topicId": "PLAN-R08-CAPITAL-1/speech/main_hint-1",
+          "kind": "MAIN_HINT",
+          "pages": [
+            "保存書庫では旧い記録と新しい番号を照合してくれ。番をする魔物を見かけたら、追う前に帰り道を覚えておくんだ。"
+          ],
+          "route": {
+            "targetType": "STORY_TRIAL",
+            "planRef": "PLAN-TRIAL-08",
+            "clueRef": "LAND-8",
+            "encounterRef": "encounter:story:plan-trial-08",
+            "resolvedFlag": "story:v150:resolved:plan-trial-08",
+            "conditions": [
+              "INTRO_COMPLETE",
+              "TARGET_REGION_REACHABLE",
+              "STORY_TRIAL_UNRESOLVED"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R08-CAPITAL-1/PLAN103-N076"
+        },
+        {
+          "topicId": "PLAN-R08-CAPITAL-1/speech/quest_rumor-1",
+          "kind": "QUEST_RUMOR",
+          "pages": [
+            "保存書庫の目録には、昔の番号と新しい番号が混じっている。学芸の係が照らし合わせる手を探してるよ。"
+          ],
+          "route": {
+            "targetType": "OPTIONAL_QUEST",
+            "planRef": "PLAN-SUB-08-03",
+            "questId": "quest:plan-sub-08-03",
+            "conditions": [
+              "QUEST_AVAILABLE",
+              "QUEST_NOT_ACCEPTED",
+              "QUEST_NOT_COMPLETED"
+            ],
+            "inheritsQuestAcceptCondition": [
+              "INTRO_COMPLETE",
+              "REGION_REACHABLE"
+            ]
+          },
+          "speakerNpcPlanRef": "PLAN-R08-CAPITAL-1/PLAN103-N045"
+        },
+        {
+          "topicId": "PLAN-R08-CAPITAL-1/speech/daily_life-3",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "壊れた塀から小さな開口が見つかってね。秘密の部屋だと思ったら猫の通り口だった。ずいぶん大事に作ったみたいだよ。"
+          ]
+        },
+        {
+          "topicId": "PLAN-R08-CAPITAL-1/speech/daily_life-4",
+          "kind": "DAILY_LIFE",
+          "pages": [
+            "新しい通りができた日に昔の友達を探しに行った。相手も同じことを考えてて、いちばん古いベンチで会えたよ。"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "specVersion": "1.61",
+  "sourceDirectory": "DESIGN_V161",
+  "baseCommit": "914a1ae3f389ddc80a25fe2534a21991f94da780",
+  "files": {
+    "existing_and_key_topics.json": {
+      "sha256": "2026cb48403c4ceed94e3af38cbb867e72cc70128410d8ae8f50981b0a06bdbe",
+      "bytes": 12935
+    },
+    "settlement_topics.json": {
+      "sha256": "e877fdb5d667eb5c207d2553ef77d774dc1a59d0b7bc22d16c15d5b3b08c3c63",
+      "bytes": 122534
+    },
+    "resident_conversation.jsonl": {
+      "sha256": "2e81b5911c348794c9dc1d2078ee9f83d61135bbcdf4b2b7a5f831158799ee1c",
+      "bytes": 2332150
+    }
+  }
+}

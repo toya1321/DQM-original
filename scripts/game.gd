@@ -91,6 +91,8 @@ var inventory := ItemCatalog.CAMP_SUPPLIES.duplicate()
 var field_collected: Array[String] = []
 const TalkWindow := preload("res://scripts/trail/talk_window.gd")
 const TownFolk := preload("res://scripts/trail/town_folk.gd")
+const ResidentDialogue := preload("res://scripts/resident_dialogue.gd")
+var resident_dialogue := ResidentDialogue.new()
 var talk_window: TalkWindow
 var battle_bait: Dictionary = {}
 var battle_feed_count: Dictionary = {}
@@ -566,7 +568,7 @@ func _use_site(site: String) -> void:
 		var who: Dictionary = trail.folk.spot(site)
 		if not who.is_empty():
 			trail.folk.face(site, trail.traveler.position)
-			_talk(who["name"], who["pages"])
+			_talk_resident(site, who)
 		return
 	if site.begins_with("search:"):
 		_search(site)
@@ -3194,6 +3196,31 @@ func _migrate_starter() -> void:
 func _talk(speaker: String, pages: Array) -> void:
 	_prepare_talk()
 	talk_window.open(speaker, pages)
+
+
+func _talk_resident(site: String, who: Dictionary) -> void:
+	# New trial/quest flags are not inferred from legacy ridge/shore completion.
+	var context := {"minutes": trail.field_minutes, "facilities": {"inn": Town.BUILDINGS.has("inn")}}
+	var hub := site.get_slice("/", 0)
+	var result := resident_dialogue.conversation(site, hub, who["pages"], context)
+	var pages: Array = result["pages"]
+	var hints: Array = result["hints"]
+	if hints.is_empty():
+		if not pages.is_empty():
+			_talk(who["name"], pages)
+		return
+	_prepare_talk()
+	var labels := PackedStringArray()
+	var actions: Array[Callable] = []
+	if not pages.is_empty():
+		labels.append("世間話をする")
+		actions.append(_talk.bind(who["name"], pages))
+	for hint: Dictionary in hints:
+		labels.append("寄り道の噂" if hint["kind"] == "OPTIONAL_HINT" else "冒険の手掛かり")
+		actions.append(_talk.bind(who["name"], hint["pages"]))
+	labels.append("やめる")
+	actions.append(_end_talk)
+	talk_window.open_choices(who["name"], "何を聞こう？", labels, actions)
 
 
 func _prepare_talk() -> void:
