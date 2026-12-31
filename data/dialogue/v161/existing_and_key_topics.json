@@ -1,0 +1,376 @@
+{
+  "language": "ja",
+  "topics": [
+    {
+      "topicId": "key-npc-speech:01",
+      "kind": "HINT",
+      "pages": [
+        "村の橋を渡ったら西だ。古聖堂の方へ迷ったときは小川を目印にしろ。戻りは川下へ歩けば村の橋が見えてくる。"
+      ],
+      "talkId": "talk:serica/0",
+      "speakerName": "見張りの兵士",
+      "route": {
+        "targetType": "STORY_TRIAL",
+        "planRef": "PLAN-TRIAL-01",
+        "clueRef": "LAND-1",
+        "encounterRef": "encounter:story:selica:sluice-sentinel",
+        "resolvedFlag": "story:v150:resolved:plan-trial-01",
+        "conditions": [
+          "INTRO_COMPLETE",
+          "TARGET_REGION_REACHABLE",
+          "STORY_TRIAL_UNRESOLVED"
+        ]
+      }
+    },
+    {
+      "topicId": "key-npc-speech:02",
+      "kind": "DAILY",
+      "pages": [
+        "ぼくの宝物？　どんぐりが三つ。小さいのが一番重いんだよ。持ってみる？"
+      ],
+      "talkId": "talk:serica/1",
+      "speakerName": "男の子"
+    },
+    {
+      "topicId": "key-npc-speech:03",
+      "kind": "EVENING",
+      "pages": [
+        "あと一回だけ風車の影を踏んだら帰る。もう影が長すぎてどこまで踏んだかよくわかんないけど。"
+      ],
+      "talkId": "talk:serica/1",
+      "speakerName": "男の子",
+      "when": "EVENING_PHASE_FROM_GAME_CLOCK"
+    },
+    {
+      "topicId": "key-npc-speech:04",
+      "kind": "DAILY",
+      "pages": [
+        "椅子を外に出していたら猫が寝ちゃってね。家へ持って帰りたいんだけど、起こさないなら今日は立ったままかね。"
+      ],
+      "talkId": "talk:serica/2",
+      "speakerName": "おばさん"
+    },
+    {
+      "topicId": "key-npc-speech:05",
+      "kind": "FACILITY",
+      "pages": [
+        "泊まりたいなら村の入口に近い宿屋へ。朝まで寝るか、夜まで休むかを受付で選べるよ。"
+      ],
+      "talkId": "talk:serica/2",
+      "speakerName": "おばさん",
+      "areaId": "inn",
+      "condition": "FACILITY_ACCESSIBLE"
+    },
+    {
+      "topicId": "key-npc-speech:06",
+      "kind": "OPTIONAL_HINT",
+      "pages": [
+        "あの石碑、片方だけ写して帰ると並びが分からなくなる。石碑の調査担当ならもう一方の見つけ方を知ってるよ。"
+      ],
+      "talkId": "talk:serica/3",
+      "speakerName": "青年",
+      "route": {
+        "targetType": "OPTIONAL_QUEST",
+        "planRef": "PLAN-SUB-01-10",
+        "questId": "quest:plan-sub-01-10",
+        "conditions": [
+          "QUEST_AVAILABLE",
+          "QUEST_NOT_ACCEPTED",
+          "QUEST_NOT_COMPLETED"
+        ],
+        "inheritsQuestAcceptCondition": [
+          "INTRO_COMPLETE",
+          "REGION_REACHABLE"
+        ]
+      }
+    },
+    {
+      "topicId": "key-npc-speech:07",
+      "kind": "DAILY",
+      "pages": [
+        "噴水の所で待つって言われて、うれしくて早く来ちゃったの。水の色を見るだけで、同じ話を三回考え直したわ。"
+      ],
+      "talkId": "talk:grandia/2",
+      "speakerName": "噴水の婦人"
+    },
+    {
+      "topicId": "key-npc-speech:08",
+      "kind": "DAILY",
+      "pages": [
+        "騎士の歩き方を練習したら、剣より先に歩く音を覚えちゃった。階段でやるとお母さんにばれるんだ。"
+      ],
+      "talkId": "talk:grandia/8",
+      "speakerName": "元気な男の子"
+    },
+    {
+      "topicId": "key-npc-speech:09",
+      "kind": "DAILY",
+      "pages": [
+        "筋肉を見せるために重い壺を持ってきたと思うだろ。植え替えを頼まれて運んでるだけだ。そこ、少しどいてくれ。"
+      ],
+      "talkId": "talk:grandia/9",
+      "speakerName": "覆面の大男"
+    },
+    {
+      "topicId": "key-npc-speech:10",
+      "kind": "OPTIONAL_HINT",
+      "pages": [
+        "闘技場は見学の入口から入れば観客席へ行けるよ。場内を見て案内図を直す人も探してるそうだ。"
+      ],
+      "talkId": "talk:grandia/10",
+      "speakerName": "女戦士",
+      "route": {
+        "targetType": "OPTIONAL_QUEST",
+        "planRef": "PLAN-SUB-02-06",
+        "questId": "quest:plan-sub-02-06",
+        "conditions": [
+          "QUEST_AVAILABLE",
+          "QUEST_NOT_ACCEPTED",
+          "QUEST_NOT_COMPLETED"
+        ],
+        "inheritsQuestAcceptCondition": [
+          "INTRO_COMPLETE",
+          "REGION_REACHABLE"
+        ]
+      }
+    },
+    {
+      "topicId": "key-npc-speech:11",
+      "kind": "CASTLE_ROUTE",
+      "pages": [
+        "謁見の間へは上の回廊を抜け、儀礼階段の先の控えの間へ。大きな扉が見えても、控えの間で一度声をかけておくといい。"
+      ],
+      "talkId": "talk:royal_keep/0",
+      "speakerName": "近衛兵",
+      "venueRoute": {
+        "key": "THRONE_ROUTE",
+        "via": [
+          "玄関広間",
+          "上階回廊",
+          "儀礼階段",
+          "控えの間",
+          "謁見の間"
+        ],
+        "condition": "ALL_PUBLIC_ROUTE_SEGMENTS_WALKABLE",
+        "otherwise": "FALLBACK_TO_AVAILABLE_ROUTE_OR_DAILY_PAGE"
+      }
+    },
+    {
+      "topicId": "key-npc-speech:12",
+      "kind": "CASTLE_ROUTE",
+      "pages": [
+        "食堂へは広間脇の通路から。厨房の近くでは皿を運んでいるから、狭い所で立ち止まらないでくれ。"
+      ],
+      "talkId": "talk:royal_keep/1",
+      "speakerName": "近衛兵",
+      "venueRoute": {
+        "key": "SERVICE_ROUTE",
+        "via": [
+          "玄関広間",
+          "脇の扉",
+          "曲がる通路",
+          "厨房・食堂"
+        ],
+        "condition": "ALL_PUBLIC_ROUTE_SEGMENTS_WALKABLE",
+        "otherwise": "FALLBACK_TO_AVAILABLE_ROUTE_OR_DAILY_PAGE"
+      }
+    },
+    {
+      "topicId": "key-npc-speech:13",
+      "kind": "DAILY",
+      "pages": [
+        "何年も知ってる階段なのに、窓の色が変わる時間には別の場所みたいに見えます。見上げるなら踊り場でどうぞ。"
+      ],
+      "talkId": "talk:royal_keep/2",
+      "speakerName": "侍女"
+    },
+    {
+      "topicId": "key-npc-speech:14",
+      "kind": "DAILY",
+      "pages": [
+        "宴の前に味見はさせないよ。ほんの少しと言って、前に鍋を半分空にしたのがいるからね。"
+      ],
+      "talkId": "talk:royal_keep/3",
+      "speakerName": "料理長"
+    },
+    {
+      "topicId": "key-npc-speech:15",
+      "kind": "DAILY",
+      "pages": [
+        "手を空けたいときほど、お盆を置く場所がありません。ここだけはいつも、柱の脇を空けておくんです。"
+      ],
+      "talkId": "talk:royal_keep/4",
+      "speakerName": "給仕の娘"
+    },
+    {
+      "topicId": "key-npc-speech:16",
+      "kind": "CASTLE_ROUTE",
+      "pages": [
+        "この回廊を中庭側へ回ると書庫があります。絵の前は人が止まりますから、先を急ぐなら窓側へどうぞ。"
+      ],
+      "talkId": "talk:royal_keep/7",
+      "speakerName": "絵師",
+      "venueRoute": {
+        "key": "ARCHIVE_ROUTE",
+        "via": [
+          "玄関広間",
+          "脇の扉",
+          "折り返し階段",
+          "書庫"
+        ],
+        "condition": "ALL_PUBLIC_ROUTE_SEGMENTS_WALKABLE",
+        "otherwise": "FALLBACK_TO_AVAILABLE_ROUTE_OR_DAILY_PAGE"
+      }
+    },
+    {
+      "topicId": "key-npc-speech:17",
+      "kind": "DAILY",
+      "pages": [
+        "偉い人は絵に描かれる前だけ姿勢がいい。出来上がるころには肩の力が抜けて、それでやっと似てくるんです。"
+      ],
+      "talkId": "talk:royal_keep/7",
+      "speakerName": "絵師"
+    },
+    {
+      "topicId": "key-npc-speech:18",
+      "kind": "AFTER_LOCAL",
+      "pages": [
+        "朝、城の外で水汲みの話を聞いた。水が足りるかより、桶をどこに置くかで揉めていた。ようやく皆の日々が戻ってきたのだな。"
+      ],
+      "talkId": "talk:royal_keep/10",
+      "speakerName": "国王",
+      "whenWorldFlag": "story:v150:resolved:plan-trial-02"
+    },
+    {
+      "topicId": "key-npc-speech:19",
+      "kind": "AFTER_FINALE",
+      "pages": [
+        "この国の道が久しくつながっていなかったことを、玉座に座っている間はつい忘れる。そなたが歩いた道の記録を後の者にも残そう。"
+      ],
+      "talkId": "talk:royal_keep/10",
+      "speakerName": "国王",
+      "when": "WORLD_RESTORED"
+    },
+    {
+      "topicId": "key-npc-speech:20",
+      "kind": "CASTLE_ROUTE",
+      "pages": [
+        "王女の居室をお探しなら、謁見の間の脇から王族の区画へ。扉の先は暮らしの場所ですから、立ち入りの札を見てください。"
+      ],
+      "talkId": "talk:royal_keep/11",
+      "speakerName": "女王",
+      "venueRoute": {
+        "key": "ROYAL_QUARTERS",
+        "via": [
+          "謁見の間",
+          "王族の居室"
+        ],
+        "condition": "ALL_PUBLIC_ROUTE_SEGMENTS_WALKABLE",
+        "otherwise": "FALLBACK_TO_AVAILABLE_ROUTE_OR_DAILY_PAGE"
+      }
+    },
+    {
+      "topicId": "key-npc-speech:21",
+      "kind": "CASTLE_ROUTE",
+      "pages": [
+        "城壁の景色をご覧になるなら塔の階段へ。巡回路を回っても、来た階段まで歩いて戻れます。"
+      ],
+      "talkId": "talk:royal_keep/14",
+      "speakerName": "大臣",
+      "venueRoute": {
+        "key": "RAMPART_ROUTE",
+        "via": [
+          "塔の階段",
+          "城壁巡回路"
+        ],
+        "condition": "ALL_PUBLIC_ROUTE_SEGMENTS_WALKABLE",
+        "otherwise": "FALLBACK_TO_AVAILABLE_ROUTE_OR_DAILY_PAGE"
+      }
+    },
+    {
+      "topicId": "key-npc-speech:22",
+      "kind": "DAILY",
+      "pages": [
+        "この窓から町を見ていると、同じ道を何度も通る人がいます。遠くへ行かなくても、一日にずいぶん歩いているんですね。"
+      ],
+      "talkId": "talk:royal_keep/15",
+      "speakerName": "王女"
+    },
+    {
+      "topicId": "key-npc-speech:23",
+      "kind": "DAILY",
+      "pages": [
+        "かけっこのつもりで見張りの人と歩いたんだけど、ひとりで戻ってた。曲がり角で置いていかれたと思われたみたい。"
+      ],
+      "talkId": "talk:royal_keep/16",
+      "speakerName": "見習いの子"
+    },
+    {
+      "topicId": "key-npc-speech:24",
+      "kind": "SERVICE",
+      "pages": [
+        "配合の手がかりを探していますか。手元にいる親から考えるか、子の名前から調べるか、どちらがいいです？"
+      ],
+      "speakerRole": "メルネ",
+      "nearPlaceRef": "royal_archive"
+    },
+    {
+      "topicId": "key-npc-speech:25",
+      "kind": "BREED_FOUR_GUIDE",
+      "pages": [
+        "祖父母四体の組み合わせを見るときは、どの二体で片方の親が生まれたかも確認してください。四体の名前が同じでも組が違うと成立しないことがあります。"
+      ],
+      "speakerRole": "メルネ",
+      "nearPlaceRef": "royal_archive",
+      "when": "MAIN_CLEAR_AND_DOCTOR_FOUR_PARENT_EXPLANATION_AVAILABLE"
+    },
+    {
+      "topicId": "key-npc-speech:26",
+      "kind": "ENDING_HINT",
+      "pages": [
+        "封印回廊に揃える記録は、地上の八つと海底・天空・地下の三つです。まだ見つかっていない記録があれば、冒険の記録から候補地を確かめられます。"
+      ],
+      "speakerRole": "王都図書館の司書",
+      "nearPlaceRef": "royal_archive",
+      "when": "FINALE_LEG_KNOWN_AND_WORLD_NOT_RESTORED",
+      "route": {
+        "planRef": "PLAN-FINALE",
+        "requiredClues": [
+          "LAND-1",
+          "LAND-2",
+          "LAND-3",
+          "LAND-4",
+          "LAND-5",
+          "LAND-6",
+          "LAND-7",
+          "LAND-8",
+          "SEABED",
+          "SKY",
+          "UNDERGROUND"
+        ]
+      }
+    },
+    {
+      "topicId": "key-npc-speech:27",
+      "kind": "TACTIC_HINT",
+      "pages": [
+        "番兵は二度動いたあと、水路から水を集める。その光が見えたら次は水の刃に備えよ。水より、雷で石の継ぎ目を打つほうが効きやすい。"
+      ],
+      "speakerRole": "古聖堂の観察記録",
+      "nearPlaceRef": "PLAN-TRIAL-01/N02",
+      "route": {
+        "targetType": "STORY_TRIAL",
+        "planRef": "PLAN-TRIAL-01",
+        "clueRef": "LAND-1",
+        "encounterRef": "encounter:story:selica:sluice-sentinel",
+        "resolvedFlag": "story:v150:resolved:plan-trial-01",
+        "conditions": [
+          "INTRO_COMPLETE",
+          "TARGET_REGION_REACHABLE",
+          "STORY_TRIAL_UNRESOLVED"
+        ]
+      },
+      "interaction": "OPTIONAL_INSPECTION"
+    }
+  ]
+}
