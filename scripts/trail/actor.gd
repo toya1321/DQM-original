@@ -2,6 +2,7 @@ extends Node3D
 
 const HeroMotion := preload("res://scripts/trail/hero_motion.gd")
 const TRAVELER_HEIGHT := 1.65
+const MARTINA_MODEL := "res://assets/hero_local/martina.glb"
 
 const MODELS := {
 	"slime": preload("res://assets/slime_local/m000_00_animated.glb"),
@@ -68,6 +69,11 @@ func _ready() -> void:
 
 func configure(id: String, size: float) -> void:
 	var reference: PackedScene = MODELS.get(id, MODELS["sprout"])
+	var martina: PackedScene
+	if id == "traveler" and ResourceLoader.exists(MARTINA_MODEL):
+		martina = load(MARTINA_MODEL) as PackedScene
+		if martina:
+			reference = martina
 	model = reference.instantiate()
 	add_child(model)
 	airborne = id in AIRBORNE
@@ -88,7 +94,7 @@ func configure(id: String, size: float) -> void:
 	body_radius = maxf(span.size.x, span.size.z) * scale_ratio * 0.5
 	if id == "traveler":
 		var rig := model.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
-		_hero_motion = HeroMotion.new(rig)
+		_hero_motion = HeroMotion.new(rig, _find_animation_player(model) if martina else null)
 		play("idle")
 		set_process(true)
 		return

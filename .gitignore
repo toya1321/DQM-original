@@ -4,3 +4,7 @@
 *.xcodeproj/
 dist/
 assets/3d/
+assets/hero_local/martina*
+assets/npc/dq11/
+/DQM_Original_Codex_Handoff*/
+/DQM_Original_Codex_Handoff*.zip

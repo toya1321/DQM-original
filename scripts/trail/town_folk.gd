@@ -6,14 +6,41 @@ const RoyalProps := preload("res://scripts/trail/royal_props.gd")
 const Town := preload("res://scripts/trail/town_layout.gd")
 const City := preload("res://scripts/trail/capital_layout.gd")
 const Actor := preload("res://scripts/trail/actor.gd")
+const MODEL_DIRECTORY := "res://assets/npc/dq11/"
 const MODELS := {
-	"029": preload("res://assets/npc/n029.glb"),
-	"002": preload("res://assets/npc/n002.glb"), "003": preload("res://assets/npc/n003.glb"), "011": preload("res://assets/npc/n011.glb"),
-	"012": preload("res://assets/npc/n012.glb"), "013": preload("res://assets/npc/n013.glb"),
-	"015": preload("res://assets/npc/n015.glb"), "016": preload("res://assets/npc/n016.glb"),
-	"017": preload("res://assets/npc/n017.glb"), "018": preload("res://assets/npc/n018.glb"),
-	"019": preload("res://assets/npc/n019.glb"), "020": preload("res://assets/npc/n020.glb"),
-	"025": preload("res://assets/npc/n025.glb"),
+	"029": "cha05502a_h", # Princess
+	"002": "cha14504a_h", # King
+	"003": "cha05509a_h", # Queen
+	"011": "cha14503a_h", # Minister
+	"012": "cha01401a_h", # Village guard
+	"013": "cha05461a_h", # Warrior
+	"015": "cha14101a_h", # Host
+	"016": "cha15101a_h", # Resident
+	"017": "cha01101a_h", # Young man
+	"018": "cha05101a_h", # Young woman
+	"019": "cha18100a_h", # Masked strongman
+	"020": "cha14201a_h", # Merchant
+	"025": "cha08101a_h", # Boy
+}
+const ROLE_MODELS := {
+	"城の衛兵": "cha01403a_h",
+	"門番": "cha01403a_h",
+	"近衛兵": "cha01403a_h",
+	"兵士長": "cha01404a_h",
+	"訓練係": "cha01404a_h",
+	"月桂亭の女将": "cha15103b_h",
+	"料理長": "cha15103b_h",
+	"シスター": "cha13401a_h",
+	"村長": "cha12102c_h",
+	"侍女": "cha07101a_h",
+	"給仕の娘": "cha07101a_h",
+	"農夫": "cha02101a_h",
+	"司書": "cha12101a_h",
+	"学者": "cha12101a_h",
+	"預かり所の人": "cha05102b_h",
+	"織り手": "cha05102b_h",
+	"異国の客人": "cha14202a_h",
+	"祠の番人": "cha01510a_h",
 }
 # Head joint to ankle in each idle pose, relative to the traveler's standing rig.
 # Calibrate the body separately from tall helmets, hats and held weapons.
@@ -278,32 +305,39 @@ func _person(site: String, entry: Array, at: Vector2) -> void:
 	var node := Node3D.new()
 	node.position = _level.field_position(at)
 	add_child(node)
-	var model: Node3D = MODELS[entry[0]].instantiate()
+	var model_id: String = ROLE_MODELS.get(entry[2], MODELS[entry[0]])
+	var model_path := MODEL_DIRECTORY + model_id + ".glb"
+	var appearance: PackedScene
+	if ResourceLoader.exists(model_path):
+		appearance = load(model_path) as PackedScene
+	var uses_dq11_rig := appearance != null
+	if not appearance:
+		appearance = load("res://assets/npc/n%s.glb" % entry[0]) as PackedScene
+	var model := appearance.instantiate() as Node3D
 	node.add_child(model)
-	var players := model.find_children("*", "AnimationPlayer", true, false)
-	var extra := {}
-	if not players.is_empty():
-		var player: AnimationPlayer = players[0]
-		var idle := player.get_animation_list()[0]
-		player.get_animation(idle).loop_mode = Animation.LOOP_LINEAR
-		player.play(idle)
-		player.advance(0.0)
+	var spot := {"site": site, "at": at, "node": node, "name": entry[2], "pages": entry[3]}
+	var player := model.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	if player:
 		var clips := player.get_animation_list()
-		var walk: String = clips[3] if clips.size() > 3 else idle
-		player.get_animation(walk).loop_mode = Animation.LOOP_LINEAR
-		extra = {"player": player, "idle": idle, "walk": walk}
-	_fit_resident(model, BODY_PROPORTIONS[entry[0]])
-	spots.append({"site": site, "at": at, "node": node, "name": entry[2], "pages": entry[3]})
-	spots.back().merge(extra)
+		if not clips.is_empty():
+			var idle := "idle" if player.has_animation("idle") else clips[0]
+			var walk := "walk" if player.has_animation("walk") else (clips[3] if clips.size() > 3 else idle)
+			player.get_animation(idle).loop_mode = Animation.LOOP_LINEAR
+			player.get_animation(walk).loop_mode = Animation.LOOP_LINEAR
+			player.play(idle)
+			player.advance(0.0)
+			spot.merge({"player": player, "idle": idle, "walk": walk})
+	_fit_resident(model, BODY_PROPORTIONS[entry[0]], uses_dq11_rig)
+	spots.append(spot)
 
 
-func _fit_resident(model: Node3D, proportion: float) -> void:
+func _fit_resident(model: Node3D, proportion: float, uses_dq11_rig: bool) -> void:
 	const TRAVELER_HEAD_TO_ANKLE := Actor.TRAVELER_HEIGHT * 0.74
 	var rig := model.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
 	rig.force_update_all_bone_transforms()
 	var head := rig.to_global(rig.get_bone_global_pose(rig.find_bone("Head")).origin)
-	var left := rig.to_global(rig.get_bone_global_pose(rig.find_bone("LFoot")).origin)
-	var right := rig.to_global(rig.get_bone_global_pose(rig.find_bone("RFoot")).origin)
+	var left := rig.to_global(rig.get_bone_global_pose(rig.find_bone("L_Foot" if uses_dq11_rig else "LFoot")).origin)
+	var right := rig.to_global(rig.get_bone_global_pose(rig.find_bone("R_Foot" if uses_dq11_rig else "RFoot")).origin)
 	var span := head.y - (left.y + right.y) * 0.5
 	model.scale *= TRAVELER_HEAD_TO_ANKLE * proportion / span
 

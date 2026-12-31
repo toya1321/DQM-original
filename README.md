@@ -70,6 +70,8 @@ UIの日本語書体は M PLUS 1p の Medium と Bold。革の上では明るい
 
 Godot 4.7.2とPython 3を使用する。ソースZIPを展開して、Godotで `project.godot` を開く。`assets/3d/` にフリーモデルがない場合は `python3 ci/fetch_models.py` で固定バージョンを取得できる。
 
+Codexで制作を続ける場合は、仕様書v1.61を含む引き継ぎZIPの `START_HERE.md` から開始する。ZIP付属の `setup_project.py` でプレイテスト用素材を作業フォルダに準備できる。Godotを開く前に素材を配置すると、主人公はマルティナ、街の住民は更新版モデルで表示される。素材が未配置の環境では従来のモデルで起動する。
+
 `main` にプッシュすると、GitHub ActionsがiOS用の `Kirieda.pck` を書き出し、前回のネイティブビルドで生成した未署名IPAに差し替える。iOS側の設定が変わった場合や土台のIPAが期限切れの場合は、Xcodeで新しい土台を作る。Xcodeで作り直す場合は、Actionsの「Run workflow」で `native` を選べる。
 
 手元に未署名IPAと同じバージョンのGodotがあれば、`python3 ci/repack_ios.py /path/to/base.ipa --godot /path/to/godot` で `dist/DQM_Original.ipa` を作成できる。
@@ -81,7 +83,7 @@ Godot 4.7.2とPython 3を使用する。ソースZIPを展開して、Godotで `
 
 - フィールドの地表と建材はCC0の実写ベース素材を加工。ambientCGの [Grass 001](https://ambientcg.com/view?id=Grass001) と、Poly Havenの [Grass Path 2](https://polyhaven.com/a/grass_path_2)、[Forest Ground 01](https://polyhaven.com/a/forrest_ground_01)、[Rock Ground](https://polyhaven.com/a/rock_ground)、[Rocky Terrain](https://polyhaven.com/a/rocky_terrain)、[Weathered Planks](https://polyhaven.com/a/weathered_planks) を使用。
 
-- 主人公は提供された夏の天使セラフィのモデルを使用する。歩きと走りは Quaternius の [Universal Animation Library](https://quaternius.com/packs/universalanimationlibrary.html) の Walk と Jog_Fwd（CC0）を主人公の骨格に合わせて調整したもの。待機・ジャンプ・着地も同じ骨格で動かす。戦闘では味方の左後ろで敵に向き、指示のときに腕を上げる。
+- 主人公はプレイテスト用素材を配置するとマルティナになり、待機・歩き・走りは付属モーションで動く。従来版のセラフィの歩きと走りは Quaternius の [Universal Animation Library](https://quaternius.com/packs/universalanimationlibrary.html) の Walk と Jog_Fwd（CC0）を主人公の骨格に合わせて調整したもの。待機・ジャンプ・着地も同じ骨格で動かす。戦闘では味方の左後ろで敵に向き、指示のときに腕を上げる。
 - カエルとハチは Quaternius の [Easy Enemy Pack](https://quaternius.com/packs/easyenemy.html)、キツネとオオカミは [Ultimate Animated Animal Pack](https://quaternius.com/packs/ultimateanimatedanimals.html)（どちらもCC0）。配布用GLBは [Quaternius Showcase](https://github.com/trebeljahr/quaternius-showcase/blob/main/LICENSES.md) の変換版を使用。
 - 樹木と岩は [Kenney Nature Kit](https://kenney.nl/assets/nature-kit)（CC0）。[ai-game-assets](https://github.com/syuhei176/ai-game-assets) のGLBを使用。
 - アイコンは上記モデルをレンダリングしたもの。地形と遺跡、UI、効果音はプロジェクト内で生成する。戦闘BGMと効果音は同梱済み。自作効果音の再生成には NumPy を使う `python3 ci/compose_battle_audio.py` を実行する。以前の作曲版を別途出力する場合は FFmpeg も用意し、引数 `--original-score` に書き出す Ogg ファイルのパスを指定する。

@@ -13,6 +13,15 @@ const BONES := [
 	"LBicep", "RBicep", "LForearm", "RForearm", "LHand", "RHand",
 	"LThigh", "RThigh", "LShin", "RShin", "LFootBone1", "RFootBone1",
 ]
+const MARTINA_BONES := {
+	"Waist": "Hips", "Lumbar1": "Spine01", "Lumbar2": "Spine02",
+	"LBicep": "L_Arm", "RBicep": "R_Arm",
+	"LForearm": "L_ForeArm", "RForearm": "R_ForeArm",
+	"LHand": "L_Hand", "RHand": "R_Hand",
+	"LThigh": "L_UpLeg", "RThigh": "R_UpLeg",
+	"LShin": "L_Leg", "RShin": "R_Leg",
+	"LFootBone1": "L_Foot", "RFootBone1": "R_Foot",
+}
 
 var _rig: Skeleton3D
 var _bone_ids: Dictionary[String, int] = {}
@@ -30,24 +39,33 @@ var _finger_curl := 0.0
 var _hips_track: int
 var _time := 0.0
 var _action := "idle"
+var _native_player: AnimationPlayer
+var _native_tracks: Dictionary[String, PackedInt32Array] = {}
+var _native_joints := PackedInt32Array()
+var _native_extra_joints := PackedInt32Array()
 
 
-func _init(rig: Skeleton3D) -> void:
+func _init(rig: Skeleton3D, native_player: AnimationPlayer = null) -> void:
 	_rig = rig
+	_native_player = native_player
 	for name in BONES:
-		var index := rig.find_bone(name)
+		var rig_name: String = MARTINA_BONES.get(name, name) if _native_player else name
+		var index := rig.find_bone(rig_name)
 		_bone_ids[name] = index
 		_local_rest[name] = rig.get_bone_rest(index).basis.get_rotation_quaternion()
 		_global_rest[name] = rig.get_bone_global_rest(index).basis.get_rotation_quaternion()
-	var reference := LOCOMOTION.get_animation(WALK_CLIP)
-	for track in reference.get_track_count():
-		var path := reference.track_get_path(track)
-		if reference.track_get_type(track) == Animation.TYPE_POSITION_3D:
-			_hips_track = track
-		else:
-			var name := String(path.get_subname(0))
-			if name not in ["Head", "LBicep", "RBicep", "LForearm", "RForearm", "LHand", "RHand"]:
-				_gait_tracks[track] = _bone_ids[name]
+	if _native_player:
+		_bind_native_clips()
+	else:
+		var reference := LOCOMOTION.get_animation(WALK_CLIP)
+		for track in reference.get_track_count():
+			var path := reference.track_get_path(track)
+			if reference.track_get_type(track) == Animation.TYPE_POSITION_3D:
+				_hips_track = track
+			else:
+				var name := String(path.get_subname(0))
+				if name not in ["Head", "LBicep", "RBicep", "LForearm", "RForearm", "LHand", "RHand"]:
+					_gait_tracks[track] = _bone_ids[name]
 	_hips = rig.get_bone_rest(_bone_ids["Waist"]).origin
 	_pose_scale = _hips.length() / 6.86
 	_feet.append(_bone_ids["LFootBone1"])
@@ -75,9 +93,20 @@ func advance(action: String, speed: float, delta: float, jump_phase := 0.0, jump
 		_time = 0.0
 	_time += delta
 	var blend := 1.0 if delta <= 0.0 else 1.0 - exp(-delta * 24.0)
+	if _native_tracks.has(action):
+		_apply_native_motion(action, speed, delta, blend)
+		return
 	if action == "walk" or action == "run":
 		_apply_locomotion(action == "run", speed, delta, blend)
 		return
+	if _native_player:
+		for bone in _native_joints:
+			var rest := _rig.get_bone_rest(bone)
+			if bone != _bone_ids["Waist"]:
+				_rig.set_bone_pose_position(bone, _rig.get_bone_pose_position(bone).lerp(rest.origin, blend))
+			_rig.set_bone_pose_scale(bone, _rig.get_bone_pose_scale(bone).lerp(rest.basis.get_scale(), blend))
+		for bone in _native_extra_joints:
+			_blend_rotation(bone, _rig.get_bone_rest(bone).basis.get_rotation_quaternion(), blend)
 	_pose_fingers(0.0, blend)
 	var arm_drop := 1.43
 	var lean := 0.0
@@ -159,6 +188,45 @@ func _lowest_foot() -> float:
 	for joint in _feet:
 		floor = minf(floor, _rig.get_bone_global_pose(joint).origin.y)
 	return floor
+
+
+func _bind_native_clips() -> void:
+	var scripted_joints := _bone_ids.values()
+	for name: String in ["idle", "walk", "run"]:
+		var clip := _native_player.get_animation(name)
+		var joints := PackedInt32Array()
+		for track in clip.get_track_count():
+			var bone_name := String(clip.track_get_path(track).get_subname(0))
+			var joint := _rig.find_bone(bone_name)
+			joints.append(joint)
+			if joint >= 0 and joint not in _native_joints:
+				_native_joints.append(joint)
+				if joint not in scripted_joints:
+					_native_extra_joints.append(joint)
+		_native_tracks[name] = joints
+
+
+func _apply_native_motion(action: String, speed: float, delta: float, blend: float) -> void:
+	var clip := _native_player.get_animation(action)
+	var time := fposmod(_time, clip.length)
+	if action != "idle":
+		var cadence := RUN_CYCLES_PER_SECOND if action == "run" else WALK_CYCLES_PER_SECOND
+		_gait_phase = fposmod(_gait_phase + delta * speed * cadence, 1.0)
+		time = _gait_phase * clip.length
+	var joints: PackedInt32Array = _native_tracks[action]
+	for track in joints.size():
+		var bone := joints[track]
+		if bone < 0:
+			continue
+		match clip.track_get_type(track):
+			Animation.TYPE_ROTATION_3D:
+				_blend_rotation(bone, clip.rotation_track_interpolate(track, time), blend)
+			Animation.TYPE_POSITION_3D:
+				var target := clip.position_track_interpolate(track, time)
+				_rig.set_bone_pose_position(bone, _rig.get_bone_pose_position(bone).lerp(target, blend))
+			Animation.TYPE_SCALE_3D:
+				var target := clip.scale_track_interpolate(track, time)
+				_rig.set_bone_pose_scale(bone, _rig.get_bone_pose_scale(bone).lerp(target, blend))
 
 
 func _apply_locomotion(running: bool, speed: float, delta: float, blend: float) -> void:
