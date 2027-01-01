@@ -1,0 +1,4149 @@
+{
+  "commit": "61d544ef02409c42e60519c05b235784f4b7d0b8",
+  "register_sha256": "b80608237998ca92af98e797183f47c40b59a02c4849c29f5af3bc060ce23c0a",
+  "scope": "159-entry tracking index; 10 static decisions reviewed; 149 individual comparisons pending. Area anchors are NOT implementation evidence.",
+  "rows": [
+    {
+      "id": "C74-01",
+      "title": "通常攻撃",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "d4cd5c780ec10830642e9a6a43693fbff6f754907a6734bf2096e5fbc92ad8a3",
+      "body_file": "ROUND_74_BATTLE_CALCULATION.md",
+      "body_sha256": "f6664c2c4be15b5357acb3ef8bc4782a827a42736e34b4bf55d44c5ca20e6bb3",
+      "dependencies": [
+        "R021",
+        "R042",
+        "R043",
+        "R044",
+        "R045",
+        "R046",
+        "R052"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 1970,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 1903,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C74-02",
+      "title": "呪文曲線",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "2042fee2c9c5cbf720052dd4fcc757966aaab9495f0f46ac0fc232978d8144f7",
+      "body_file": "ROUND_74_BATTLE_CALCULATION.md",
+      "body_sha256": "f6664c2c4be15b5357acb3ef8bc4782a827a42736e34b4bf55d44c5ca20e6bb3",
+      "dependencies": [
+        "R011",
+        "R019",
+        "R020",
+        "R021",
+        "R052"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 1970,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 1903,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C74-03",
+      "title": "回復曲線",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "5c1f2c09555991704e407470e1ebb04e8857f6ed6ea3c4858318cbc350fcb02d",
+      "body_file": "ROUND_74_BATTLE_CALCULATION.md",
+      "body_sha256": "f6664c2c4be15b5357acb3ef8bc4782a827a42736e34b4bf55d44c5ca20e6bb3",
+      "dependencies": [
+        "R021",
+        "R049",
+        "R052",
+        "R056",
+        "R060",
+        "R062",
+        "R063"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 1970,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 1903,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C74-04",
+      "title": "物理会心",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "7d35534075bb0881250de6a4c3c8121fb6c6c6129ee70ab2b700db87c46cc06f",
+      "body_file": "ROUND_74_BATTLE_CALCULATION.md",
+      "body_sha256": "f6664c2c4be15b5357acb3ef8bc4782a827a42736e34b4bf55d44c5ca20e6bb3",
+      "dependencies": [
+        "R046",
+        "R052",
+        "R057",
+        "R059"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 1970,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 1903,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C74-05",
+      "title": "呪文会心",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "97d22b83fc26125c81f8dfb0f78e5162bef580529dfec96b6c75b6d6c7f80547",
+      "body_file": "ROUND_74_BATTLE_CALCULATION.md",
+      "body_sha256": "f6664c2c4be15b5357acb3ef8bc4782a827a42736e34b4bf55d44c5ca20e6bb3",
+      "dependencies": [
+        "R011",
+        "R012",
+        "R019",
+        "R052",
+        "R056"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 1970,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 1903,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C74-06",
+      "title": "命中",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "b71a272114917c4c08c8e17cec58a49b5dec57717f3ee0a566f5a796665c15be",
+      "body_file": "ROUND_74_BATTLE_CALCULATION.md",
+      "body_sha256": "f6664c2c4be15b5357acb3ef8bc4782a827a42736e34b4bf55d44c5ca20e6bb3",
+      "dependencies": [
+        "R012",
+        "R021",
+        "R042",
+        "R052"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 1970,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 1903,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C74-07",
+      "title": "回避",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "0c95ee5a5bdedc0950b6c59890592584de9164750a0318081ad23262be07dfff",
+      "body_file": "ROUND_74_BATTLE_CALCULATION.md",
+      "body_sha256": "f6664c2c4be15b5357acb3ef8bc4782a827a42736e34b4bf55d44c5ca20e6bb3",
+      "dependencies": [
+        "R021",
+        "R042",
+        "R046",
+        "R052"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 1970,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 1903,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C74-08",
+      "title": "行動順序",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "1c01388118dc718ffe5d172dfb79c6626c85294ae77eef4922848451f121af4d",
+      "body_file": "ROUND_74_BATTLE_CALCULATION.md",
+      "body_sha256": "f6664c2c4be15b5357acb3ef8bc4782a827a42736e34b4bf55d44c5ca20e6bb3",
+      "dependencies": [
+        "R013",
+        "R014",
+        "R015",
+        "R021",
+        "R042",
+        "R048",
+        "R066",
+        "R068",
+        "R070"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 1970,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 1903,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C74-09",
+      "title": "丸め",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "fd1a94fc468a7557091cd89d729b4807bf5c4df4e6705cdb447d7f42c0b911da",
+      "body_file": "ROUND_74_BATTLE_CALCULATION.md",
+      "body_sha256": "f6664c2c4be15b5357acb3ef8bc4782a827a42736e34b4bf55d44c5ca20e6bb3",
+      "dependencies": [
+        "R021",
+        "R046",
+        "R052",
+        "R056"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 1970,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 1903,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C74-10",
+      "title": "威力上限",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "4712b77c60e369e874aa82141c31d9509941a1bf53138f253f7718e674542c24",
+      "body_file": "ROUND_74_BATTLE_CALCULATION.md",
+      "body_sha256": "f6664c2c4be15b5357acb3ef8bc4782a827a42736e34b4bf55d44c5ca20e6bb3",
+      "dependencies": [
+        "R011",
+        "R043",
+        "R044",
+        "R045",
+        "R046",
+        "R052",
+        "R056",
+        "R061"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 1970,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 1903,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C74-53",
+      "title": "テンション",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "0c59e89ffff5dba0525ee5aaca5335253e9abcb3211557fd9220f66f7fb8bf59",
+      "body_file": "ROUND_74_BATTLE_CALCULATION.md",
+      "body_sha256": "f6664c2c4be15b5357acb3ef8bc4782a827a42736e34b4bf55d44c5ca20e6bb3",
+      "dependencies": [
+        "R012",
+        "R021",
+        "R026",
+        "R052",
+        "R056",
+        "R070"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 1970,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 1903,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C74-54",
+      "title": "連携",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "5c885934fcf54cf06a28a57ad2be21abb8cc3b4aa69f96173f91ecd74c0d86d0",
+      "body_file": "ROUND_74_BATTLE_CALCULATION.md",
+      "body_sha256": "f6664c2c4be15b5357acb3ef8bc4782a827a42736e34b4bf55d44c5ca20e6bb3",
+      "dependencies": [
+        "R041",
+        "R048",
+        "R055",
+        "R057",
+        "R059",
+        "R061"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 1970,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 1903,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C74-55",
+      "title": "相殺",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "fda9855863fadef7ceb9b33084f05443b570803a9024237cbb9843b3845fc6db",
+      "body_file": "ROUND_74_BATTLE_CALCULATION.md",
+      "body_sha256": "f6664c2c4be15b5357acb3ef8bc4782a827a42736e34b4bf55d44c5ca20e6bb3",
+      "dependencies": [
+        "R045",
+        "R048",
+        "R056",
+        "R065"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 1970,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 1903,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C74-65",
+      "title": "逃走",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "061d52619c0ee91a4a4a1170a152f9dd850194deaeba68222c82feb035944b4f",
+      "body_file": "ROUND_74_BATTLE_CALCULATION.md",
+      "body_sha256": "f6664c2c4be15b5357acb3ef8bc4782a827a42736e34b4bf55d44c5ca20e6bb3",
+      "dependencies": [
+        "R021",
+        "R048",
+        "R056",
+        "R059",
+        "R068"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 1970,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 1903,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C75-01",
+      "title": "属性耐性倍率",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "d7b5de15c35fd8f7e03a8fe4effa69837b2d292419e6028210b37c44af9a114c",
+      "body_file": "ROUND_75_STATUS_TRAITS.md",
+      "body_sha256": "2dcb350aafc32687a072358be038e04d0856a4773e7c68186567d04734cfc00c",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/battle_effects.gd",
+          "line": 77,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 1953,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C75-02",
+      "title": "異常耐性成功率",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "ee910e370acfa5beb3d14b9349ce7e919548cae8f800d5e9f990e1cc27d3185f",
+      "body_file": "ROUND_75_STATUS_TRAITS.md",
+      "body_sha256": "2dcb350aafc32687a072358be038e04d0856a4773e7c68186567d04734cfc00c",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/battle_effects.gd",
+          "line": 77,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 1953,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C75-03",
+      "title": "眠り自然回復",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "ff6922d320e0f3499d20e2b4df17ecb14c4ba145d67a04ecf96291dd25dc06f2",
+      "body_file": "ROUND_75_STATUS_TRAITS.md",
+      "body_sha256": "2dcb350aafc32687a072358be038e04d0856a4773e7c68186567d04734cfc00c",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/battle_effects.gd",
+          "line": 77,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 1953,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C75-04",
+      "title": "マヒ自然回復",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "4175219fc1d554b34bf46595658048f109e3fb44ddad510a906bb01262e9fe8e",
+      "body_file": "ROUND_75_STATUS_TRAITS.md",
+      "body_sha256": "2dcb350aafc32687a072358be038e04d0856a4773e7c68186567d04734cfc00c",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/battle_effects.gd",
+          "line": 77,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 1953,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C75-05",
+      "title": "混乱行動抽選",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "d77f63ecefa7bba57997046d76001cacd1b87127b8c38e615593daacb992a9be",
+      "body_file": "ROUND_75_STATUS_TRAITS.md",
+      "body_sha256": "2dcb350aafc32687a072358be038e04d0856a4773e7c68186567d04734cfc00c",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/battle_effects.gd",
+          "line": 77,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 1953,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C75-06",
+      "title": "毒4段階減少率",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "94db2468c6bedba03b9908c82b8efa3db94463556daf4fb66ce3f80cbb8b98a0",
+      "body_file": "ROUND_75_STATUS_TRAITS.md",
+      "body_sha256": "2dcb350aafc32687a072358be038e04d0856a4773e7c68186567d04734cfc00c",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/battle_effects.gd",
+          "line": 77,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 1953,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C75-07",
+      "title": "呪いMP減少量",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "bcd2eeb58ba745f54babb9cd2f6a89703f9888ea91bbfdfa2666a2ff2b859f4a",
+      "body_file": "ROUND_75_STATUS_TRAITS.md",
+      "body_sha256": "2dcb350aafc32687a072358be038e04d0856a4773e7c68186567d04734cfc00c",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/battle_effects.gd",
+          "line": 77,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 1953,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C75-08",
+      "title": "即死率",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "78dffdf891ed4f7f2b3e4cd81bf6128662ac4071bbafe14b0cbc112b783d9e7d",
+      "body_file": "ROUND_75_STATUS_TRAITS.md",
+      "body_sha256": "2dcb350aafc32687a072358be038e04d0856a4773e7c68186567d04734cfc00c",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/battle_effects.gd",
+          "line": 77,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 1953,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C75-09",
+      "title": "ブレイク重複",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "1572a216f9ba4281dad92870023c3b984ac1457b4efaf1878ccb8234cc09d55e",
+      "body_file": "ROUND_75_STATUS_TRAITS.md",
+      "body_sha256": "2dcb350aafc32687a072358be038e04d0856a4773e7c68186567d04734cfc00c",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/battle_effects.gd",
+          "line": 77,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 1953,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C75-10",
+      "title": "ハック成功率・順序",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "57456e10c3cb9987e83a7016625d8565283ac01fa1a7d9ec1adc0fdd60ce45be",
+      "body_file": "ROUND_75_STATUS_TRAITS.md",
+      "body_sha256": "2dcb350aafc32687a072358be038e04d0856a4773e7c68186567d04734cfc00c",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/battle_effects.gd",
+          "line": 77,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 1953,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C75-11",
+      "title": "能力変化全段階倍率",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "56da2359a7b28370bd7a8a9682573b660151a9bd1d00ad1d8f6f401d34aa640c",
+      "body_file": "ROUND_75_STATUS_TRAITS.md",
+      "body_sha256": "2dcb350aafc32687a072358be038e04d0856a4773e7c68186567d04734cfc00c",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/battle_effects.gd",
+          "line": 77,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 1953,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C75-12",
+      "title": "小型回避",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "087e0eeb8e16f3793dfa37b9e6a7dd4659ba3de3d02d713780a42673e346b194",
+      "body_file": "ROUND_75_STATUS_TRAITS.md",
+      "body_sha256": "2dcb350aafc32687a072358be038e04d0856a4773e7c68186567d04734cfc00c",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/battle_effects.gd",
+          "line": 77,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 1953,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C75-13",
+      "title": "メガHP依存威力",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "6bfdb029d8c64af4f5bb9396da180edadbaff2510a919ee9dd069a25522c88b9",
+      "body_file": "ROUND_75_STATUS_TRAITS.md",
+      "body_sha256": "2dcb350aafc32687a072358be038e04d0856a4773e7c68186567d04734cfc00c",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/battle_effects.gd",
+          "line": 77,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 1953,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C75-14",
+      "title": "ギガ能力・威力",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "b2664b23c05bdfa48f8c6062d51e580dadc6b28dcb324a8fb4ae38100c8073f9",
+      "body_file": "ROUND_75_STATUS_TRAITS.md",
+      "body_sha256": "2dcb350aafc32687a072358be038e04d0856a4773e7c68186567d04734cfc00c",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/battle_effects.gd",
+          "line": 77,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 1953,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C75-15",
+      "title": "超ギガ能力・威力",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "cb57e1582d33642b99ee09e25b4b330073d880187478187a2522979d58e037a0",
+      "body_file": "ROUND_75_STATUS_TRAITS.md",
+      "body_sha256": "2dcb350aafc32687a072358be038e04d0856a4773e7c68186567d04734cfc00c",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/battle_effects.gd",
+          "line": 77,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 1953,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C75-16",
+      "title": "メタル複合",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "b584d696a8795171c498cb9f6a670e030a2842808ff79d0568caf8658292f45f",
+      "body_file": "ROUND_75_STATUS_TRAITS.md",
+      "body_sha256": "2dcb350aafc32687a072358be038e04d0856a4773e7c68186567d04734cfc00c",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/battle_effects.gd",
+          "line": 77,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 1953,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C75-17",
+      "title": "AI能力上限表",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "a6fadde03b700901d051685e266c20e63e4b5fd51c2e6a91c109cf02ee0d284a",
+      "body_file": "ROUND_75_STATUS_TRAITS.md",
+      "body_sha256": "2dcb350aafc32687a072358be038e04d0856a4773e7c68186567d04734cfc00c",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md",
+        "R037",
+        "R066-R071"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/battle_effects.gd",
+          "line": 77,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 1953,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C75-18",
+      "title": "AI回数抽選",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "6264233e3bd1fb00c328d103bea0315180e4f7e3134913ed1eab2432faa79737",
+      "body_file": "ROUND_75_STATUS_TRAITS.md",
+      "body_sha256": "2dcb350aafc32687a072358be038e04d0856a4773e7c68186567d04734cfc00c",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md",
+        "R037",
+        "R066-R071"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/battle_effects.gd",
+          "line": 77,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 1953,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C75-19",
+      "title": "自動HP回復",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "e9debff07f2152ba32c3be517fc0ec921ba3334257387d5a2686cf30c7113a7c",
+      "body_file": "ROUND_75_STATUS_TRAITS.md",
+      "body_sha256": "2dcb350aafc32687a072358be038e04d0856a4773e7c68186567d04734cfc00c",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/battle_effects.gd",
+          "line": 77,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 1953,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C75-20",
+      "title": "自動MP回復",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "902e3c7111bda9eb5bdd04b0c8301448fe800c5c64cd2476116af4290444155a",
+      "body_file": "ROUND_75_STATUS_TRAITS.md",
+      "body_sha256": "2dcb350aafc32687a072358be038e04d0856a4773e7c68186567d04734cfc00c",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/battle_effects.gd",
+          "line": 77,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 1953,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C75-21",
+      "title": "ギャンブル確率倍率",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "2447c99108d602a5f6fd000fdc1296257fbdfe38db008931804fa5385853c418",
+      "body_file": "ROUND_75_STATUS_TRAITS.md",
+      "body_sha256": "2dcb350aafc32687a072358be038e04d0856a4773e7c68186567d04734cfc00c",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/battle_effects.gd",
+          "line": 77,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 1953,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C75-22",
+      "title": "軽減重複順",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "b703d5519252494b73166c66e7ff2881859a50b1044f36aa5cae2ac77730799e",
+      "body_file": "ROUND_75_STATUS_TRAITS.md",
+      "body_sha256": "2dcb350aafc32687a072358be038e04d0856a4773e7c68186567d04734cfc00c",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/battle_effects.gd",
+          "line": 77,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 1953,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C75-23",
+      "title": "反射例外持続",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "04ea9e0aa2a838efa3dead7b0de3682487eecd26103dd9fe06df0d2544e98c69",
+      "body_file": "ROUND_75_STATUS_TRAITS.md",
+      "body_sha256": "2dcb350aafc32687a072358be038e04d0856a4773e7c68186567d04734cfc00c",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/battle_effects.gd",
+          "line": 77,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 1953,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C75-24",
+      "title": "カウンター率",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "a7b1b8ee298ce65434962e18a4824670fbacb647a9e140fc04d740e9f0bf811b",
+      "body_file": "ROUND_75_STATUS_TRAITS.md",
+      "body_sha256": "2dcb350aafc32687a072358be038e04d0856a4773e7c68186567d04734cfc00c",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/battle_effects.gd",
+          "line": 77,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 1953,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C75-25",
+      "title": "ボディ異常率",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "f5480891260c5d7d01e459acab8e3d0101fc324c6458c97453faf27db3e18e2c",
+      "body_file": "ROUND_75_STATUS_TRAITS.md",
+      "body_sha256": "2dcb350aafc32687a072358be038e04d0856a4773e7c68186567d04734cfc00c",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/battle_effects.gd",
+          "line": 77,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 1953,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C75-26",
+      "title": "くじけぬ心率",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "44486af2c805ea0171b725ffaefe88c75e7d871d61bd607d8d9bda2eeb731018",
+      "body_file": "ROUND_75_STATUS_TRAITS.md",
+      "body_sha256": "2dcb350aafc32687a072358be038e04d0856a4773e7c68186567d04734cfc00c",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/battle_effects.gd",
+          "line": 77,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 1953,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C75-27",
+      "title": "てんし率",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "aba33c0b21b51c08ff5d8e5e172a95854d885a004a3825bf608d40c234d8520f",
+      "body_file": "ROUND_75_STATUS_TRAITS.md",
+      "body_sha256": "2dcb350aafc32687a072358be038e04d0856a4773e7c68186567d04734cfc00c",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/battle_effects.gd",
+          "line": 77,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 1953,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C75-28",
+      "title": "最後のあがき乱数上限",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "f6759ab8062fc57189c02525fa2b90cf094d2dcbf0daaccbb71e333674ad6923",
+      "body_file": "ROUND_75_STATUS_TRAITS.md",
+      "body_sha256": "2dcb350aafc32687a072358be038e04d0856a4773e7c68186567d04734cfc00c",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/battle_effects.gd",
+          "line": 77,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 1953,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C75-29",
+      "title": "ザオラル率",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "bb882a2d04eaf1ea00d29b1844076ebc866cca7a1338b64a2b68e067aed760af",
+      "body_file": "ROUND_75_STATUS_TRAITS.md",
+      "body_sha256": "2dcb350aafc32687a072358be038e04d0856a4773e7c68186567d04734cfc00c",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/battle_effects.gd",
+          "line": 77,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 1953,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C75-30",
+      "title": "ザオリクHP",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "9db66fe0bf70c5738481415c7cec30ed1be59efb596c20dc2204f25596d0e33b",
+      "body_file": "ROUND_75_STATUS_TRAITS.md",
+      "body_sha256": "2dcb350aafc32687a072358be038e04d0856a4773e7c68186567d04734cfc00c",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/battle_effects.gd",
+          "line": 77,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 1953,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C75-31",
+      "title": "特攻率",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "f5548536efe9499839958004c2e2d3356bd6b0b8100ee5abc031e440c940b678",
+      "body_file": "ROUND_75_STATUS_TRAITS.md",
+      "body_sha256": "2dcb350aafc32687a072358be038e04d0856a4773e7c68186567d04734cfc00c",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/battle_effects.gd",
+          "line": 77,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 1953,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C76-01",
+      "title": "基本式",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "016f2c189f6a6989e491093d79ff61b5e622e172e988a7ac9808522c78757018",
+      "body_file": "ROUND_76_SCOUT_GROWTH_FUSION.md",
+      "body_sha256": "ae39ee66816ce38f9f3fff8aba5d32a8f20a8bdc60c7a0d869378427d4de4334",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md",
+        "ROUND_75_STATUS_TRAITS.md",
+        "ROUND_61_SAVE.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 1996,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2769,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/monster_training.gd",
+          "line": 92,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C76-02",
+      "title": "種族係数",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "fe47c1300d3badbb92ba320fc8b3645d806ee2970ff74e90e38060c2605a95b8",
+      "body_file": "ROUND_76_SCOUT_GROWTH_FUSION.md",
+      "body_sha256": "ae39ee66816ce38f9f3fff8aba5d32a8f20a8bdc60c7a0d869378427d4de4334",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md",
+        "ROUND_75_STATUS_TRAITS.md",
+        "ROUND_61_SAVE.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 1996,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2769,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/monster_training.gd",
+          "line": 92,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C76-03",
+      "title": "残HP補正",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "08c08d5da17859e11a68b6a727325d876c7d47c4d18be9efe10824cb47d44d59",
+      "body_file": "ROUND_76_SCOUT_GROWTH_FUSION.md",
+      "body_sha256": "ae39ee66816ce38f9f3fff8aba5d32a8f20a8bdc60c7a0d869378427d4de4334",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md",
+        "ROUND_75_STATUS_TRAITS.md",
+        "ROUND_61_SAVE.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 1996,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2769,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/monster_training.gd",
+          "line": 92,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C76-04",
+      "title": "肉別補正",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "53b597852d24ab9166b490373439f0e8c087e68a654cf1c7ed7e820d4f0db90e",
+      "body_file": "ROUND_76_SCOUT_GROWTH_FUSION.md",
+      "body_sha256": "ae39ee66816ce38f9f3fff8aba5d32a8f20a8bdc60c7a0d869378427d4de4334",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md",
+        "ROUND_75_STATUS_TRAITS.md",
+        "ROUND_61_SAVE.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 1996,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2769,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/monster_training.gd",
+          "line": 92,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C76-05",
+      "title": "テンション補正",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "854c77039296cce681782eb3a195206ade73096fa2abf4b267b69d0d522c803d",
+      "body_file": "ROUND_76_SCOUT_GROWTH_FUSION.md",
+      "body_sha256": "ae39ee66816ce38f9f3fff8aba5d32a8f20a8bdc60c7a0d869378427d4de4334",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md",
+        "ROUND_75_STATUS_TRAITS.md",
+        "ROUND_61_SAVE.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 1996,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2769,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/monster_training.gd",
+          "line": 92,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C76-06",
+      "title": "同種所持補正",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "08f4cf5ede5de91b3486438ba61a23857da7a0c997acce00c702029888441721",
+      "body_file": "ROUND_76_SCOUT_GROWTH_FUSION.md",
+      "body_sha256": "ae39ee66816ce38f9f3fff8aba5d32a8f20a8bdc60c7a0d869378427d4de4334",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md",
+        "ROUND_75_STATUS_TRAITS.md",
+        "ROUND_61_SAVE.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 1996,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2769,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/monster_training.gd",
+          "line": 92,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C76-07",
+      "title": "AI回数補正",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "e25c0b9e7fba6be5005f899a07a409a25d0a0ce32e16fa8764c6bb8e71b54f4f",
+      "body_file": "ROUND_76_SCOUT_GROWTH_FUSION.md",
+      "body_sha256": "ae39ee66816ce38f9f3fff8aba5d32a8f20a8bdc60c7a0d869378427d4de4334",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md",
+        "ROUND_75_STATUS_TRAITS.md",
+        "ROUND_61_SAVE.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 1996,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2769,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/monster_training.gd",
+          "line": 92,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C76-08",
+      "title": "特性各段階・極大",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "a4a011bac3d8eee2fc204468cdffa92cae6d38d3bfd4f8a1e6b6ce8852af11eb",
+      "body_file": "ROUND_76_SCOUT_GROWTH_FUSION.md",
+      "body_sha256": "ae39ee66816ce38f9f3fff8aba5d32a8f20a8bdc60c7a0d869378427d4de4334",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md",
+        "ROUND_75_STATUS_TRAITS.md",
+        "ROUND_61_SAVE.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 1996,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2769,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/monster_training.gd",
+          "line": 92,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C76-09",
+      "title": "失敗怒り率",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "eba23acada926d5880b4d9bd5de8f1182b862e06e731e7517e1ad56f8d51437d",
+      "body_file": "ROUND_76_SCOUT_GROWTH_FUSION.md",
+      "body_sha256": "ae39ee66816ce38f9f3fff8aba5d32a8f20a8bdc60c7a0d869378427d4de4334",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md",
+        "ROUND_75_STATUS_TRAITS.md",
+        "ROUND_61_SAVE.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 1996,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2769,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/monster_training.gd",
+          "line": 92,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C76-10",
+      "title": "親能力継承",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "91982760cc2233ed2f20d97eeb9fa0105704f3a5084a73bc9eb805ae0c38cde9",
+      "body_file": "ROUND_76_SCOUT_GROWTH_FUSION.md",
+      "body_sha256": "ae39ee66816ce38f9f3fff8aba5d32a8f20a8bdc60c7a0d869378427d4de4334",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md",
+        "ROUND_75_STATUS_TRAITS.md",
+        "ROUND_61_SAVE.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 1996,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2769,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/monster_training.gd",
+          "line": 92,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C76-11",
+      "title": "成長率継承",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "a7d8d312a49f9bf1269ebc481a930cd7e663ff4f71d65b23414cfd064bfa65f9",
+      "body_file": "ROUND_76_SCOUT_GROWTH_FUSION.md",
+      "body_sha256": "ae39ee66816ce38f9f3fff8aba5d32a8f20a8bdc60c7a0d869378427d4de4334",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md",
+        "ROUND_75_STATUS_TRAITS.md",
+        "ROUND_61_SAVE.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 1996,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2769,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/monster_training.gd",
+          "line": 92,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C76-12",
+      "title": "位階候補式",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "8d00a14b2b7a1bc564243287bbb226c959ba3e6661c6ec2be6269c29815096d2",
+      "body_file": "ROUND_76_SCOUT_GROWTH_FUSION.md",
+      "body_sha256": "ae39ee66816ce38f9f3fff8aba5d32a8f20a8bdc60c7a0d869378427d4de4334",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md",
+        "ROUND_75_STATUS_TRAITS.md",
+        "ROUND_61_SAVE.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 1996,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2769,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/monster_training.gd",
+          "line": 92,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C76-13",
+      "title": "SP継承・丸め",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "51aa61a3990385f02ddc0682d68b0ad8f20ad357ce74a1345e8566e300acb4d5",
+      "body_file": "ROUND_76_SCOUT_GROWTH_FUSION.md",
+      "body_sha256": "ae39ee66816ce38f9f3fff8aba5d32a8f20a8bdc60c7a0d869378427d4de4334",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md",
+        "ROUND_75_STATUS_TRAITS.md",
+        "ROUND_61_SAVE.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 1996,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2769,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/monster_training.gd",
+          "line": 92,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C76-14",
+      "title": "証生成条件",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "839907f93864f6dec6a9f8bb7a3672142a772436412eefff124a4be04b6e20e3",
+      "body_file": "ROUND_76_SCOUT_GROWTH_FUSION.md",
+      "body_sha256": "ae39ee66816ce38f9f3fff8aba5d32a8f20a8bdc60c7a0d869378427d4de4334",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md",
+        "ROUND_75_STATUS_TRAITS.md",
+        "ROUND_61_SAVE.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 1996,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2769,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/monster_training.gd",
+          "line": 92,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C76-15",
+      "title": "種継承・超過処理",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "367970ffe671ff07fed97ae7f2a1f3acc7a81a5ecd679ab967bca60146b2ad4d",
+      "body_file": "ROUND_76_SCOUT_GROWTH_FUSION.md",
+      "body_sha256": "ae39ee66816ce38f9f3fff8aba5d32a8f20a8bdc60c7a0d869378427d4de4334",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md",
+        "ROUND_75_STATUS_TRAITS.md",
+        "ROUND_61_SAVE.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 1996,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2769,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/monster_training.gd",
+          "line": 92,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C76-16",
+      "title": "改上限倍率",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "992d4e628a07880258e3e3dfbb4cea6adb356f2f1e54d054b3d4f09eafe22615",
+      "body_file": "ROUND_76_SCOUT_GROWTH_FUSION.md",
+      "body_sha256": "ae39ee66816ce38f9f3fff8aba5d32a8f20a8bdc60c7a0d869378427d4de4334",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md",
+        "ROUND_75_STATUS_TRAITS.md",
+        "ROUND_61_SAVE.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 1996,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2769,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/monster_training.gd",
+          "line": 92,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C76-17",
+      "title": "Lv101–120経験値",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "96ce6332bc18b79ba6074a2641a6b70769ba6bdf2ca5d0421e74f2933e9e79e6",
+      "body_file": "ROUND_76_SCOUT_GROWTH_FUSION.md",
+      "body_sha256": "ae39ee66816ce38f9f3fff8aba5d32a8f20a8bdc60c7a0d869378427d4de4334",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md",
+        "ROUND_75_STATUS_TRAITS.md",
+        "ROUND_61_SAVE.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 1996,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2769,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/monster_training.gd",
+          "line": 92,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C76-18",
+      "title": "Lv101–120SP",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "cfed0407613118e2987a03284306ee5a7c03b44bc889cf9da245624fef97ef96",
+      "body_file": "ROUND_76_SCOUT_GROWTH_FUSION.md",
+      "body_sha256": "ae39ee66816ce38f9f3fff8aba5d32a8f20a8bdc60c7a0d869378427d4de4334",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md",
+        "ROUND_75_STATUS_TRAITS.md",
+        "ROUND_61_SAVE.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 1996,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2769,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/monster_training.gd",
+          "line": 92,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C76-19",
+      "title": "経験値枠数対匹数",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "32fc2bd639a9104be1b6f0cefaaa4a8b323c4d40b48dfa1fefb67c94bcc47379",
+      "body_file": "ROUND_76_SCOUT_GROWTH_FUSION.md",
+      "body_sha256": "ae39ee66816ce38f9f3fff8aba5d32a8f20a8bdc60c7a0d869378427d4de4334",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md",
+        "ROUND_75_STATUS_TRAITS.md",
+        "ROUND_61_SAVE.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 1996,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2769,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/monster_training.gd",
+          "line": 92,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C76-20",
+      "title": "経験値倍率重複",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "c44200b6b9da022ee20c0b4deb498ff490b5c74589b5c82d270782a541ea1457",
+      "body_file": "ROUND_76_SCOUT_GROWTH_FUSION.md",
+      "body_sha256": "ae39ee66816ce38f9f3fff8aba5d32a8f20a8bdc60c7a0d869378427d4de4334",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md",
+        "ROUND_75_STATUS_TRAITS.md",
+        "ROUND_61_SAVE.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 1996,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2769,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/monster_training.gd",
+          "line": 92,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C76-21",
+      "title": "合体HPMP",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "f2a4ac9c4c5a68e0209c86419dfc35b68472509baaabf52eb9d9b4b7c4e72b06",
+      "body_file": "ROUND_76_SCOUT_GROWTH_FUSION.md",
+      "body_sha256": "ae39ee66816ce38f9f3fff8aba5d32a8f20a8bdc60c7a0d869378427d4de4334",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md",
+        "ROUND_75_STATUS_TRAITS.md",
+        "ROUND_61_SAVE.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 1996,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2769,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/monster_training.gd",
+          "line": 92,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C76-22",
+      "title": "合体4能力",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "675e20cede4acbbd97b89b7f518ba735900eaddf650adf64adfaa54b05530421",
+      "body_file": "ROUND_76_SCOUT_GROWTH_FUSION.md",
+      "body_sha256": "ae39ee66816ce38f9f3fff8aba5d32a8f20a8bdc60c7a0d869378427d4de4334",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md",
+        "ROUND_75_STATUS_TRAITS.md",
+        "ROUND_61_SAVE.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 1996,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2769,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/monster_training.gd",
+          "line": 92,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C76-23",
+      "title": "解除HPMP分配",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "f60987374273532a9f19be73a767c2aaa4e63b05a1d90d7e6247eb6287330346",
+      "body_file": "ROUND_76_SCOUT_GROWTH_FUSION.md",
+      "body_sha256": "ae39ee66816ce38f9f3fff8aba5d32a8f20a8bdc60c7a0d869378427d4de4334",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md",
+        "ROUND_75_STATUS_TRAITS.md",
+        "ROUND_61_SAVE.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 1996,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2769,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/monster_training.gd",
+          "line": 92,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C76-24",
+      "title": "合体耐性",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "fd7a0a435af4740b8389285a72a3359f185b54b81beb6b095ed9cfdced0b6cb0",
+      "body_file": "ROUND_76_SCOUT_GROWTH_FUSION.md",
+      "body_sha256": "ae39ee66816ce38f9f3fff8aba5d32a8f20a8bdc60c7a0d869378427d4de4334",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md",
+        "ROUND_75_STATUS_TRAITS.md",
+        "ROUND_61_SAVE.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 1996,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2769,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/monster_training.gd",
+          "line": 92,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C76-25",
+      "title": "ライドインパクト",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "28a77efc279cab58d4e95f1182d05f9befa244df80cc0deeb8b18ea1ae767770",
+      "body_file": "ROUND_76_SCOUT_GROWTH_FUSION.md",
+      "body_sha256": "ae39ee66816ce38f9f3fff8aba5d32a8f20a8bdc60c7a0d869378427d4de4334",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md",
+        "ROUND_75_STATUS_TRAITS.md",
+        "ROUND_61_SAVE.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 1996,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2769,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/monster_training.gd",
+          "line": 92,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C76-26",
+      "title": "合体特性倍率",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "aef0d9274e59c8763e0cf3d728c35296e9392639ed450c2c7e0e302e1bc91f88",
+      "body_file": "ROUND_76_SCOUT_GROWTH_FUSION.md",
+      "body_sha256": "ae39ee66816ce38f9f3fff8aba5d32a8f20a8bdc60c7a0d869378427d4de4334",
+      "dependencies": [
+        "ROUND_74_BATTLE_CALCULATION.md",
+        "ROUND_75_STATUS_TRAITS.md",
+        "ROUND_61_SAVE.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 1996,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2769,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/monster_training.gd",
+          "line": 92,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C77-01",
+      "title": "取得・ID・適格性",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "c831120c036a03b6b29f383d1384f1f5566c28937fee6bc543e8727f771ac907",
+      "body_file": "ROUND_77_TREASURE_MAP_SYSTEM.md",
+      "body_sha256": "e077e8dda8186ccc12d63e187d0ad417ae0977ff37c1afd57714b564523f7b68",
+      "dependencies": [],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": []
+    },
+    {
+      "id": "C77-02",
+      "title": "品質Q・履歴snapshot",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "38cb6db822a1104f364c8bc535777ed6b1365a26824196acc5fb76358fb9e099",
+      "body_file": "ROUND_77_TREASURE_MAP_SYSTEM.md",
+      "body_sha256": "e077e8dda8186ccc12d63e187d0ad417ae0977ff37c1afd57714b564523f7b68",
+      "dependencies": [],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": []
+    },
+    {
+      "id": "C77-03",
+      "title": "地図Lv・内部rank・階数",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "050768d40bf9ee763963758d605e961e7f4ffe709b19482bc58d0a71866c33b8",
+      "body_file": "ROUND_77_TREASURE_MAP_SYSTEM.md",
+      "body_sha256": "e077e8dda8186ccc12d63e187d0ad417ae0977ff37c1afd57714b564523f7b68",
+      "dependencies": [],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": []
+    },
+    {
+      "id": "C77-04",
+      "title": "独立乱数・生成版",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "757037cf641fb0a7bbc9de8df38799e50b38a53988cee7c76e367c3d0a164415",
+      "body_file": "ROUND_77_TREASURE_MAP_SYSTEM.md",
+      "body_sha256": "e077e8dda8186ccc12d63e187d0ad417ae0977ff37c1afd57714b564523f7b68",
+      "dependencies": [],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": []
+    },
+    {
+      "id": "C77-05",
+      "title": "室・通路・安全・配置",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "2763bff621357b40a1152192882d3cdbe838e94d9aab05d38610ccb48c8226e7",
+      "body_file": "ROUND_77_TREASURE_MAP_SYSTEM.md",
+      "body_sha256": "e077e8dda8186ccc12d63e187d0ad417ae0977ff37c1afd57714b564523f7b68",
+      "dependencies": [],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": []
+    },
+    {
+      "id": "C77-06",
+      "title": "出現・スカウト条件",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "4b758d09a58a8e5b66cb6af291065f7b8cfce3ed1545d7457afab628628737e0",
+      "body_file": "ROUND_77_TREASURE_MAP_SYSTEM.md",
+      "body_sha256": "e077e8dda8186ccc12d63e187d0ad417ae0977ff37c1afd57714b564523f7b68",
+      "dependencies": [],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": []
+    },
+    {
+      "id": "C77-07",
+      "title": "神地図・特殊階",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "a6ed9e75a9bd4986d5d5feefbfc8df537b303b49e5ae5638567a394e11461a33",
+      "body_file": "ROUND_77_TREASURE_MAP_SYSTEM.md",
+      "body_sha256": "e077e8dda8186ccc12d63e187d0ad417ae0977ff37c1afd57714b564523f7b68",
+      "dependencies": [],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": []
+    },
+    {
+      "id": "C77-08",
+      "title": "青箱rank・内容",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "14613ee0c397b16c65525c7aea96bbfe04496fb9481b42a15e408684d0d87d9e",
+      "body_file": "ROUND_77_TREASURE_MAP_SYSTEM.md",
+      "body_sha256": "e077e8dda8186ccc12d63e187d0ad417ae0977ff37c1afd57714b564523f7b68",
+      "dependencies": [],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": []
+    },
+    {
+      "id": "C77-09",
+      "title": "run状態・探索",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "26d7f39e79ba87c07f80bd7dca18864fdb7c63116ac34aadfadd5d0ce5aa6ab0",
+      "body_file": "ROUND_77_TREASURE_MAP_SYSTEM.md",
+      "body_sha256": "e077e8dda8186ccc12d63e187d0ad417ae0977ff37c1afd57714b564523f7b68",
+      "dependencies": [],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": []
+    },
+    {
+      "id": "C77-10",
+      "title": "ボス固有加入",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "03ad9c6244d0d194646220c1f16ad0388896998e5fe2fcb9b9164f3b96601706",
+      "body_file": "ROUND_77_TREASURE_MAP_SYSTEM.md",
+      "body_sha256": "e077e8dda8186ccc12d63e187d0ad417ae0977ff37c1afd57714b564523f7b68",
+      "dependencies": [],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": []
+    },
+    {
+      "id": "C77-11",
+      "title": "戦闘・クリア・次地図",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "1c56825979546808fb533360dd5dd2148efa504155cedc3a7586ecdfbb6a8c1f",
+      "body_file": "ROUND_77_TREASURE_MAP_SYSTEM.md",
+      "body_sha256": "e077e8dda8186ccc12d63e187d0ad417ae0977ff37c1afd57714b564523f7b68",
+      "dependencies": [],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": []
+    },
+    {
+      "id": "C77-12",
+      "title": "所持・保留・削除",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "ecad9d3dc3c10364a340d1675d758f940b5d7840535598252923f12b4c5d203f",
+      "body_file": "ROUND_77_TREASURE_MAP_SYSTEM.md",
+      "body_sha256": "e077e8dda8186ccc12d63e187d0ad417ae0977ff37c1afd57714b564523f7b68",
+      "dependencies": [],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": []
+    },
+    {
+      "id": "C77-13",
+      "title": "保存・版・検証",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "1daf6fad0ca6aee52938e936db14bfe767e2ffec1886d751470a509801f2a355",
+      "body_file": "ROUND_77_TREASURE_MAP_SYSTEM.md",
+      "body_sha256": "e077e8dda8186ccc12d63e187d0ad417ae0977ff37c1afd57714b564523f7b68",
+      "dependencies": [],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": []
+    },
+    {
+      "id": "C78-01",
+      "title": "道具効果・価格・利用",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "197e9d07b75dc8308a90204bd20684695bf7be1430cce2ed6e58d3bf2ad8dccb",
+      "body_file": "ROUND_78_ECONOMY_MASTER_UI_SAVE.md",
+      "body_sha256": "1c65587ab25f813f46bfe0562766cd34ad88ade281f5a8959f25a37db79abc14",
+      "dependencies": [],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 3018,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/item_catalog.gd",
+          "line": 10,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C78-02",
+      "title": "G/EXP/drop・地図・大会経済",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "71c1ee3558122f2feb501611b03b38d497afa88f70dd34abf39699b5b7b8a91c",
+      "body_file": "ROUND_78_ECONOMY_MASTER_UI_SAVE.md",
+      "body_sha256": "1c65587ab25f813f46bfe0562766cd34ad88ade281f5a8959f25a37db79abc14",
+      "dependencies": [],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 3018,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/item_catalog.gd",
+          "line": 10,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C78-03",
+      "title": "通貨・所持・メダル",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "c427c1374b2b9db8a8cb03b9bcc4bf8f397b3bc7cc2b2dd916b04804b6ea7c14",
+      "body_file": "ROUND_78_ECONOMY_MASTER_UI_SAVE.md",
+      "body_sha256": "1c65587ab25f813f46bfe0562766cd34ad88ade281f5a8959f25a37db79abc14",
+      "dependencies": [],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 3018,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/item_catalog.gd",
+          "line": 10,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C78-04",
+      "title": "店舗/サービス/街仕様",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "2b8215bdc1a93413142083d75d557d86ab4dd49216039785a458c39ec68ce0f0",
+      "body_file": "ROUND_78_ECONOMY_MASTER_UI_SAVE.md",
+      "body_sha256": "1c65587ab25f813f46bfe0562766cd34ad88ade281f5a8959f25a37db79abc14",
+      "dependencies": [],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 3018,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/item_catalog.gd",
+          "line": 10,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C78-05",
+      "title": "装備・刻印",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "faf47b3bc70983d9da387d1aed364fbdf229ab7b2369254517107deac661fc66",
+      "body_file": "ROUND_78_ECONOMY_MASTER_UI_SAVE.md",
+      "body_sha256": "1c65587ab25f813f46bfe0562766cd34ad88ade281f5a8959f25a37db79abc14",
+      "dependencies": [],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 3018,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/item_catalog.gd",
+          "line": 10,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C78-06",
+      "title": "錬金・価格不増証明",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "636c066ec3f0c8255e26638775f91829931c2ecfe44a713114e4bbd96a87ce5f",
+      "body_file": "ROUND_78_ECONOMY_MASTER_UI_SAVE.md",
+      "body_sha256": "1c65587ab25f813f46bfe0562766cd34ad88ade281f5a8959f25a37db79abc14",
+      "dependencies": [],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 3018,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/item_catalog.gd",
+          "line": 10,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C78-07",
+      "title": "保留報酬",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "18b82d9e643f13ed17b20bf533e0477f6488b0f6f1aaeca9b4b21e9e6f3f89ed",
+      "body_file": "ROUND_78_ECONOMY_MASTER_UI_SAVE.md",
+      "body_sha256": "1c65587ab25f813f46bfe0562766cd34ad88ade281f5a8959f25a37db79abc14",
+      "dependencies": [],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 3018,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/item_catalog.gd",
+          "line": 10,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C78-08",
+      "title": "共通マスター型・承認gate",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "a29c588c71e1fe83deb814c56ab33acbaa318f4e1b6cf27b627825c7345f87b8",
+      "body_file": "ROUND_78_ECONOMY_MASTER_UI_SAVE.md",
+      "body_sha256": "1c65587ab25f813f46bfe0562766cd34ad88ade281f5a8959f25a37db79abc14",
+      "dependencies": [],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 3018,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/item_catalog.gd",
+          "line": 10,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C78-09",
+      "title": "技/スキル/特性/効果型",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "49acdf2805e8d8e70927f8036e60ca62260186b8590e14fa7b5ac9dd84fb7902",
+      "body_file": "ROUND_78_ECONOMY_MASTER_UI_SAVE.md",
+      "body_sha256": "1c65587ab25f813f46bfe0562766cd34ad88ade281f5a8959f25a37db79abc14",
+      "dependencies": [],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 3018,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/item_catalog.gd",
+          "line": 10,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C78-10",
+      "title": "画面遷移と公開条件",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "a6cd41f23bf64a20151df478bf94afef7eb24fceddb3571d477796b9c184121d",
+      "body_file": "ROUND_78_ECONOMY_MASTER_UI_SAVE.md",
+      "body_sha256": "1c65587ab25f813f46bfe0562766cd34ad88ade281f5a8959f25a37db79abc14",
+      "dependencies": [],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 3018,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/item_catalog.gd",
+          "line": 10,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C78-11",
+      "title": "入力・設定",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "988aaaa9226c0210dfa2c6c80a8cc479e574795493a5f6873ba1c66790d9e8cd",
+      "body_file": "ROUND_78_ECONOMY_MASTER_UI_SAVE.md",
+      "body_sha256": "1c65587ab25f813f46bfe0562766cd34ad88ade281f5a8959f25a37db79abc14",
+      "dependencies": [],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 3018,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/item_catalog.gd",
+          "line": 10,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C78-12",
+      "title": "G/E時計・乱数",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "83aa02d4a86d8e5f71b351eff886cadb2bcc7e1daeee30effa4e1f130d985758",
+      "body_file": "ROUND_78_ECONOMY_MASTER_UI_SAVE.md",
+      "body_sha256": "1c65587ab25f813f46bfe0562766cd34ad88ade281f5a8959f25a37db79abc14",
+      "dependencies": [],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 3018,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/item_catalog.gd",
+          "line": 10,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C78-13",
+      "title": "共通取引",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "436e17a2e7ef9ece53498a0aa1b86adda40f7c6f2137d34166f68a56d00387a9",
+      "body_file": "ROUND_78_ECONOMY_MASTER_UI_SAVE.md",
+      "body_sha256": "1c65587ab25f813f46bfe0562766cd34ad88ade281f5a8959f25a37db79abc14",
+      "dependencies": [],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 3018,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/item_catalog.gd",
+          "line": 10,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C78-14",
+      "title": "セーブ設計・容量",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "cc82488c193f48ecdeb374a1a16c6e2a2af590d220ce3c38f0d16e6958eedaa6",
+      "body_file": "ROUND_78_ECONOMY_MASTER_UI_SAVE.md",
+      "body_sha256": "1c65587ab25f813f46bfe0562766cd34ad88ade281f5a8959f25a37db79abc14",
+      "dependencies": [],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 3018,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/item_catalog.gd",
+          "line": 10,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C78-15",
+      "title": "移行/復元",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "402fc90cfcd59c733c79d215e993aebb0b2e45a1ca6f22da25e858c235c6552d",
+      "body_file": "ROUND_78_ECONOMY_MASTER_UI_SAVE.md",
+      "body_sha256": "1c65587ab25f813f46bfe0562766cd34ad88ade281f5a8959f25a37db79abc14",
+      "dependencies": [],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 3018,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/item_catalog.gd",
+          "line": 10,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C78-16",
+      "title": "受入ゲート",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "e3cc07b107b12dd61575aa431c56a4efeaf72aabb77bd1a7feda5e24db6c36a5",
+      "body_file": "ROUND_78_ECONOMY_MASTER_UI_SAVE.md",
+      "body_sha256": "1c65587ab25f813f46bfe0562766cd34ad88ade281f5a8959f25a37db79abc14",
+      "dependencies": [],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 3018,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/item_catalog.gd",
+          "line": 10,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C80-01",
+      "title": "作戦と使用特技設定",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "c94c6f884aa75b4e7a8b2313dd67a7adbbb1f4e3e93a89a2f54fe6a31912026b",
+      "body_file": "ROUND_80_BATTLE_AI_PARTY_RECRUIT.md",
+      "body_sha256": "1e17b11af1dc2511c75588fa33dc9ee4be51da18b4995d0c5439298fdabf4166",
+      "dependencies": [
+        "BATTLE_AI_REFERENCE.md",
+        "C78-10",
+        "C78-11"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 48,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2117,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2301,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C80-02",
+      "title": "命令・追加token・再評価",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "5f00827b2267a97c232e8ef14a0a4c76026ca8ff6bce397b51804babeea7b783",
+      "body_file": "ROUND_80_BATTLE_AI_PARTY_RECRUIT.md",
+      "body_sha256": "1e17b11af1dc2511c75588fa33dc9ee4be51da18b4995d0c5439298fdabf4166",
+      "dependencies": [
+        "C74-08",
+        "C74-55",
+        "C75-18",
+        "C76-09"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 48,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2117,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2301,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C80-03",
+      "title": "評価用可視情報・予測",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "29749741072d5ea18916f63591298ebfaf0cd60a4fb6f446b9e0c976e0def822",
+      "body_file": "ROUND_80_BATTLE_AI_PARTY_RECRUIT.md",
+      "body_sha256": "1e17b11af1dc2511c75588fa33dc9ee4be51da18b4995d0c5439298fdabf4166",
+      "dependencies": [
+        "C74-01",
+        "C74-10",
+        "C75-01",
+        "C76-21"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 48,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2117,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2301,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C80-04",
+      "title": "作戦ごとの重み・特徴量",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "b1cb8d696c08e6276e5e87f3a1416e89890286f3f5a943a6a966ec938a4b3036",
+      "body_file": "ROUND_80_BATTLE_AI_PARTY_RECRUIT.md",
+      "body_sha256": "1e17b11af1dc2511c75588fa33dc9ee4be51da18b4995d0c5439298fdabf4166",
+      "dependencies": [
+        "C80-01",
+        "C80-02",
+        "C80-03"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 48,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2117,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2301,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C80-05",
+      "title": "作戦filter・同点・fallback",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "bf374bfa74e9ed0d68a044a4f164661c65c939460ee65dc88d4e5395d8bf0461",
+      "body_file": "ROUND_80_BATTLE_AI_PARTY_RECRUIT.md",
+      "body_sha256": "1e17b11af1dc2511c75588fa33dc9ee4be51da18b4995d0c5439298fdabf4166",
+      "dependencies": [
+        "C80-02",
+        "C80-04"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 48,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2117,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2301,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C80-06",
+      "title": "敵汎用AI・phase table",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "c5dc64afc2acd426a8f632a10e6e7a60320f8891ec203ab6490871296bdd5276",
+      "body_file": "ROUND_80_BATTLE_AI_PARTY_RECRUIT.md",
+      "body_sha256": "1e17b11af1dc2511c75588fa33dc9ee4be51da18b4995d0c5439298fdabf4166",
+      "dependencies": [
+        "C80-03",
+        "C80-05"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 48,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2117,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2301,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C80-07",
+      "title": "編成・手動交代",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "cc38b76c119b22350a34e2af63c5561381a8dba5524485951670f84298df5090",
+      "body_file": "ROUND_80_BATTLE_AI_PARTY_RECRUIT.md",
+      "body_sha256": "1e17b11af1dc2511c75588fa33dc9ee4be51da18b4995d0c5439298fdabf4166",
+      "dependencies": [
+        "C74-08",
+        "C75-31",
+        "C76-21",
+        "ROUND_66_ARENA_ENDGAME.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 48,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2117,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2301,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C80-08",
+      "title": "交換token守恒",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "ae83fbe260733e7d01d2da3ee0388b0dba20da17bf97722d01520cbfeb0ace09",
+      "body_file": "ROUND_80_BATTLE_AI_PARTY_RECRUIT.md",
+      "body_sha256": "1e17b11af1dc2511c75588fa33dc9ee4be51da18b4995d0c5439298fdabf4166",
+      "dependencies": [
+        "C74-08",
+        "C75-18",
+        "C80-07"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 48,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2117,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2301,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C80-09",
+      "title": "全滅時自動交替",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "079cb7f0fa2f9bf3140064586110eb30f016a2c8ddac55711252b7b022849bda",
+      "body_file": "ROUND_80_BATTLE_AI_PARTY_RECRUIT.md",
+      "body_sha256": "1e17b11af1dc2511c75588fa33dc9ee4be51da18b4995d0c5439298fdabf4166",
+      "dependencies": [
+        "C75-31",
+        "C76-25",
+        "C80-07",
+        "C80-08"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 48,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2117,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2301,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C80-10",
+      "title": "強制編成交換とロック",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "f18e2dc583ae3761404c09ef3d02fe4837ab17f47adf8a0daba7d2e35ab51af2",
+      "body_file": "ROUND_80_BATTLE_AI_PARTY_RECRUIT.md",
+      "body_sha256": "1e17b11af1dc2511c75588fa33dc9ee4be51da18b4995d0c5439298fdabf4166",
+      "dependencies": [
+        "C80-07",
+        "C80-09",
+        "C74-08"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 48,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2117,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2301,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C80-11",
+      "title": "自然加入率",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "78519b54eb8d4096b884465a7a55b9b943ec7ef3092bdb8ac130555c9ed4a374",
+      "body_file": "ROUND_80_BATTLE_AI_PARTY_RECRUIT.md",
+      "body_sha256": "1e17b11af1dc2511c75588fa33dc9ee4be51da18b4995d0c5439298fdabf4166",
+      "dependencies": [
+        "C76-09",
+        "C76-26",
+        "C78-07",
+        "ROUND_49_60_ADDENDUM.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 48,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2117,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2301,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C80-12",
+      "title": "自然加入の対象・報酬・保留",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "15dfb8d22e5291a0f95b332cdf5d24f56715b4f8a4db485ad38ee7cddeb9b34e",
+      "body_file": "ROUND_80_BATTLE_AI_PARTY_RECRUIT.md",
+      "body_sha256": "1e17b11af1dc2511c75588fa33dc9ee4be51da18b4995d0c5439298fdabf4166",
+      "dependencies": [
+        "C80-11",
+        "C76-09",
+        "C77-06",
+        "C77-10",
+        "C78-07",
+        "C78-13",
+        "ROUND_71_WILD_ECOLOGY.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 48,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2117,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2301,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C80-13",
+      "title": "終戦状態と治療scope",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "eafa0652414b0ef3a57040baaf8f87d12663465413e893eb1cc64f042a2a63de",
+      "body_file": "ROUND_80_BATTLE_AI_PARTY_RECRUIT.md",
+      "body_sha256": "1e17b11af1dc2511c75588fa33dc9ee4be51da18b4995d0c5439298fdabf4166",
+      "dependencies": [
+        "C75-03",
+        "C75-04",
+        "C76-25",
+        "C78-04",
+        "ROUND_66_ARENA_ENDGAME.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 48,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2117,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2301,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C80-14",
+      "title": "終戦順・取引・安全復帰",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "c09271834d0a18c1c7d4b4907429ba15720e868d7960fcc1f7c28a8171c0839c",
+      "body_file": "ROUND_80_BATTLE_AI_PARTY_RECRUIT.md",
+      "body_sha256": "1e17b11af1dc2511c75588fa33dc9ee4be51da18b4995d0c5439298fdabf4166",
+      "dependencies": [
+        "C75-31",
+        "C76-19",
+        "C76-20",
+        "C76-25",
+        "C78-03",
+        "C78-07",
+        "C78-13",
+        "C80-09",
+        "C80-12",
+        "C80-13"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 48,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2117,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2301,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C81-01",
+      "title": "身体・占有幅",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "e235a0ab03f753c3959d7213c6481d613212b353b5e0ab96a7c51e5050cf2669",
+      "body_file": "ROUND_81_SYNTHESIS_SIZE_PERSONALITY.md",
+      "body_sha256": "88187774e892fb3d9f81c76f3eaf84f71e00c3a5d3f018e56ee9f4e9626adeee",
+      "dependencies": [
+        "C75-12",
+        "C76-16",
+        "C80-07"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/monster_training.gd",
+          "line": 105,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2813,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C81-02",
+      "title": "恒久サイズの変更経路",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "e079940b1b1afdfa86f988d3cf7cf6fa63760f3b34ab54c411da124239c34304",
+      "body_file": "ROUND_81_SYNTHESIS_SIZE_PERSONALITY.md",
+      "body_sha256": "88187774e892fb3d9f81c76f3eaf84f71e00c3a5d3f018e56ee9f4e9626adeee",
+      "dependencies": [
+        "C76-12",
+        "C76-18"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/monster_training.gd",
+          "line": 105,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2813,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C81-03",
+      "title": "配置と上限",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "d3d44d5aa2c81089b7a29adfb43b19410d798083fef5737680436aeab6f2d039",
+      "body_file": "ROUND_81_SYNTHESIS_SIZE_PERSONALITY.md",
+      "body_sha256": "88187774e892fb3d9f81c76f3eaf84f71e00c3a5d3f018e56ee9f4e9626adeee",
+      "dependencies": [
+        "C75-12",
+        "C76-16",
+        "C80-07"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/monster_training.gd",
+          "line": 105,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2813,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C81-04",
+      "title": "配合stageと解放",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "199032a5a8caf96482c8052bdcef633184b926275207b6cbba0b9309d0cf73e7",
+      "body_file": "ROUND_81_SYNTHESIS_SIZE_PERSONALITY.md",
+      "body_sha256": "88187774e892fb3d9f81c76f3eaf84f71e00c3a5d3f018e56ee9f4e9626adeee",
+      "dependencies": [
+        "C76-10",
+        "C76-12",
+        "C76-16"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/monster_training.gd",
+          "line": 105,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2813,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C81-05",
+      "title": "特性の由来と固定",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "96846a9f4d5cb62fc7e7ebac5889c364c0a38c597087ada596d068540fa9ebdf",
+      "body_file": "ROUND_81_SYNTHESIS_SIZE_PERSONALITY.md",
+      "body_sha256": "88187774e892fb3d9f81c76f3eaf84f71e00c3a5d3f018e56ee9f4e9626adeee",
+      "dependencies": [
+        "C75-16",
+        "C76-16",
+        "BREEDING_IMPLEMENTATION.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/monster_training.gd",
+          "line": 105,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2813,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C81-06",
+      "title": "特性cost・排他",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "86091693ca4ccfb2c588813317af8a99b0645b70159394a5601cc9e9cbd7e3de",
+      "body_file": "ROUND_81_SYNTHESIS_SIZE_PERSONALITY.md",
+      "body_sha256": "88187774e892fb3d9f81c76f3eaf84f71e00c3a5d3f018e56ee9f4e9626adeee",
+      "dependencies": [
+        "C75-17",
+        "C76-16"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/monster_training.gd",
+          "line": 105,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2813,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C81-07",
+      "title": "技能・種・証プレビュー",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "0277b276184f0c0b74f98a662fe36e093997465056b2e91041af1d4866d6d7d2",
+      "body_file": "ROUND_81_SYNTHESIS_SIZE_PERSONALITY.md",
+      "body_sha256": "88187774e892fb3d9f81c76f3eaf84f71e00c3a5d3f018e56ee9f4e9626adeee",
+      "dependencies": [
+        "C76-10",
+        "C76-12",
+        "C76-13",
+        "C76-14",
+        "C76-15",
+        "C76-18",
+        "C78-11"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/monster_training.gd",
+          "line": 105,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2813,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C81-08",
+      "title": "性格取得と変更",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "ccbd721b929b2d73c69b4571863d5cb95cc8c399a0d555afd509bb0cfc154330",
+      "body_file": "ROUND_81_SYNTHESIS_SIZE_PERSONALITY.md",
+      "body_sha256": "88187774e892fb3d9f81c76f3eaf84f71e00c3a5d3f018e56ee9f4e9626adeee",
+      "dependencies": [
+        "C76-11",
+        "C80-01",
+        "ROUND_61_SAVE.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/monster_training.gd",
+          "line": 105,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2813,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C81-09",
+      "title": "性格の基礎cap配分",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "35fd5f628eb8466cf7c1c778b147c77ce12e18cfa10ea9b688954a4b48c2cd2e",
+      "body_file": "ROUND_81_SYNTHESIS_SIZE_PERSONALITY.md",
+      "body_sha256": "88187774e892fb3d9f81c76f3eaf84f71e00c3a5d3f018e56ee9f4e9626adeee",
+      "dependencies": [
+        "C76-11",
+        "C76-16"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/monster_training.gd",
+          "line": 105,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2813,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C81-10",
+      "title": "性格成長・作戦",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "849e01645a6734265ad40c9b93fed0a3f135b3c39222684749c189d114a92684",
+      "body_file": "ROUND_81_SYNTHESIS_SIZE_PERSONALITY.md",
+      "body_sha256": "88187774e892fb3d9f81c76f3eaf84f71e00c3a5d3f018e56ee9f4e9626adeee",
+      "dependencies": [
+        "C76-10",
+        "C76-11",
+        "C76-16",
+        "C76-18",
+        "C80-01"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/monster_training.gd",
+          "line": 105,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2813,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C81-11",
+      "title": "ペイント独立取引",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "5db60c64f475106361bbc2a649721ff4b3358dff2d7a3da63fc3d54253e95378",
+      "body_file": "ROUND_81_SYNTHESIS_SIZE_PERSONALITY.md",
+      "body_sha256": "88187774e892fb3d9f81c76f3eaf84f71e00c3a5d3f018e56ee9f4e9626adeee",
+      "dependencies": [
+        "C76-12",
+        "PEDIGREE_REFERENCE.md",
+        "C78-11"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/monster_training.gd",
+          "line": 105,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2813,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C81-12",
+      "title": "共通プレビュー・原子的保存",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "5e8c7f27c700333e0e5bcf2dba3d8d4d3c939e39bcd5cce8d0399fcbc6f035c6",
+      "body_file": "ROUND_81_SYNTHESIS_SIZE_PERSONALITY.md",
+      "body_sha256": "88187774e892fb3d9f81c76f3eaf84f71e00c3a5d3f018e56ee9f4e9626adeee",
+      "dependencies": [
+        "C76-16",
+        "C78-11",
+        "C80-14",
+        "ROUND_61_SAVE.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/monster_training.gd",
+          "line": 105,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 2813,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C82-01",
+      "title": "接触tickと優先順位",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "22c9fd4741be098a1d76f894f8fc4a9f2b973c69434eb9a901513e4f596dbdd3",
+      "body_file": "ROUND_82_WORLD_CONTACT_CLOCK.md",
+      "body_sha256": "5c535e5a01f6306f69d90a5492ee48e55874e8d7bcdce77ebcb1bef3f9ff35b1",
+      "dependencies": [
+        "ROUND_70_RIDE_TRAVEL.md",
+        "ROUND_71_WILD_ECOLOGY.md",
+        "C74-08",
+        "C78-11"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/trail/overworld.gd",
+          "line": 18,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 913,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C82-02",
+      "title": "先制分類と抽選",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "f46d15ad70167bd278de4af6134be8a1f851b4be5b2be4188f176b1c6507a55b",
+      "body_file": "ROUND_82_WORLD_CONTACT_CLOCK.md",
+      "body_sha256": "5c535e5a01f6306f69d90a5492ee48e55874e8d7bcdce77ebcb1bef3f9ff35b1",
+      "dependencies": [
+        "ROUND_70_RIDE_TRAVEL.md",
+        "C74-08"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/trail/overworld.gd",
+          "line": 18,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 913,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C82-03",
+      "title": "エンカウント予約・結果",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "9e4057b912f2281d33c40d5c4395403952f6b44c6aea6333b032874539f6c8cd",
+      "body_file": "ROUND_82_WORLD_CONTACT_CLOCK.md",
+      "body_sha256": "5c535e5a01f6306f69d90a5492ee48e55874e8d7bcdce77ebcb1bef3f9ff35b1",
+      "dependencies": [
+        "ROUND_71_WILD_ECOLOGY.md",
+        "C74-08",
+        "C80-14",
+        "C78-13"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/trail/overworld.gd",
+          "line": 18,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 913,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C82-04",
+      "title": "格下とアイテム競合",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "85d575bcb1b71aa080da584528d70b1d225aa877d3bb9993a997a47f794ce179",
+      "body_file": "ROUND_82_WORLD_CONTACT_CLOCK.md",
+      "body_sha256": "5c535e5a01f6306f69d90a5492ee48e55874e8d7bcdce77ebcb1bef3f9ff35b1",
+      "dependencies": [
+        "ROUND_70_RIDE_TRAVEL.md",
+        "ROUND_69_EXPLORATION_DUNGEONS.md",
+        "C78-13"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/trail/overworld.gd",
+          "line": 18,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 913,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C82-05",
+      "title": "能力解放確定経路",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "16ee36132c9d899006f127d5eaaa735c48613d91bbcd397ca7de3b39f367d88f",
+      "body_file": "ROUND_82_WORLD_CONTACT_CLOCK.md",
+      "body_sha256": "5c535e5a01f6306f69d90a5492ee48e55874e8d7bcdce77ebcb1bef3f9ff35b1",
+      "dependencies": [
+        "ROUND_65_STORY_QUESTS.md",
+        "ROUND_70_RIDE_TRAVEL.md",
+        "C81-01"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/trail/overworld.gd",
+          "line": 18,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 913,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C82-06",
+      "title": "通行述語と入口",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "60244d9b1de899a2cba8e4b85ae2ef021876fa3a38eb59fddaae46e0868bf549",
+      "body_file": "ROUND_82_WORLD_CONTACT_CLOCK.md",
+      "body_sha256": "5c535e5a01f6306f69d90a5492ee48e55874e8d7bcdce77ebcb1bef3f9ff35b1",
+      "dependencies": [
+        "ROUND_62_WORLD.md",
+        "ROUND_69_EXPLORATION_DUNGEONS.md",
+        "ROUND_70_RIDE_TRAVEL.md",
+        "C81-01"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/trail/overworld.gd",
+          "line": 18,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 913,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C82-07",
+      "title": "モード・船・転送",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "0e093995ae2beabf8054f9284318689c7ee855028d0e23b60ae10d23e0b4d53d",
+      "body_file": "ROUND_82_WORLD_CONTACT_CLOCK.md",
+      "body_sha256": "5c535e5a01f6306f69d90a5492ee48e55874e8d7bcdce77ebcb1bef3f9ff35b1",
+      "dependencies": [
+        "ROUND_70_RIDE_TRAVEL.md",
+        "C78-13",
+        "C81-02"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/trail/overworld.gd",
+          "line": 18,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 913,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C82-08",
+      "title": "能力喪失復帰・安全点",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "0fd24f763924681afaa05bab2c91f6bbf2efbdc04e87cea89c8bdc1ec90b4e94",
+      "body_file": "ROUND_82_WORLD_CONTACT_CLOCK.md",
+      "body_sha256": "5c535e5a01f6306f69d90a5492ee48e55874e8d7bcdce77ebcb1bef3f9ff35b1",
+      "dependencies": [
+        "ROUND_70_RIDE_TRAVEL.md",
+        "ROUND_61_SAVE.md",
+        "C80-14"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/trail/overworld.gd",
+          "line": 18,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 913,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C82-09",
+      "title": "ファストトラベル・到達性",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "5a3cde8fb417c26ccf7d4c8c08ef71645f320a87938ce1c038e791459ca0f36b",
+      "body_file": "ROUND_82_WORLD_CONTACT_CLOCK.md",
+      "body_sha256": "5c535e5a01f6306f69d90a5492ee48e55874e8d7bcdce77ebcb1bef3f9ff35b1",
+      "dependencies": [
+        "ROUND_62_WORLD.md",
+        "ROUND_65_STORY_QUESTS.md",
+        "ROUND_69_EXPLORATION_DUNGEONS.md",
+        "C77-08",
+        "C77-09"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/trail/overworld.gd",
+          "line": 18,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 913,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C82-10",
+      "title": "G/E時刻とscope",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "982e4f0d3c418354cf15e259b606b6d211cf0a9d639a921d61f8b3261f21a2ab",
+      "body_file": "ROUND_82_WORLD_CONTACT_CLOCK.md",
+      "body_sha256": "5c535e5a01f6306f69d90a5492ee48e55874e8d7bcdce77ebcb1bef3f9ff35b1",
+      "dependencies": [
+        "ROUND_71_WILD_ECOLOGY.md",
+        "C78-12",
+        "ROUND_69_EXPLORATION_DUNGEONS.md",
+        "ROUND_77_TREASURE_MAP_SYSTEM.md"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/trail/overworld.gd",
+          "line": 18,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 913,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C82-11",
+      "title": "再生・宿・世代",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "71f1fd2e692727d9e261a90556a052ea1091ff50a419e7ad358e208b22700342",
+      "body_file": "ROUND_82_WORLD_CONTACT_CLOCK.md",
+      "body_sha256": "5c535e5a01f6306f69d90a5492ee48e55874e8d7bcdce77ebcb1bef3f9ff35b1",
+      "dependencies": [
+        "ROUND_69_EXPLORATION_DUNGEONS.md",
+        "ROUND_71_WILD_ECOLOGY.md",
+        "C77-08",
+        "C78-04",
+        "C78-12",
+        "C77-09"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/trail/overworld.gd",
+          "line": 18,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 913,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C82-12",
+      "title": "営業時間とNPC予約",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "b00e1e4e18a8a438e8e03b3fdf2202ebd1b7e7414e14f5372956eb76d0b45a6b",
+      "body_file": "ROUND_82_WORLD_CONTACT_CLOCK.md",
+      "body_sha256": "5c535e5a01f6306f69d90a5492ee48e55874e8d7bcdce77ebcb1bef3f9ff35b1",
+      "dependencies": [
+        "ROUND_64_TOWNS.md",
+        "ROUND_65_STORY_QUESTS.md",
+        "C78-04",
+        "C78-13"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/trail/overworld.gd",
+          "line": 18,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 913,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C82-13",
+      "title": "世界差分",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "fc204ee774cdcb1b8e176e25931a21209dcf7dd4c8dedc2b61d8d09c9e9bd761",
+      "body_file": "ROUND_82_WORLD_CONTACT_CLOCK.md",
+      "body_sha256": "5c535e5a01f6306f69d90a5492ee48e55874e8d7bcdce77ebcb1bef3f9ff35b1",
+      "dependencies": [
+        "ROUND_65_STORY_QUESTS.md",
+        "ROUND_71_WILD_ECOLOGY.md",
+        "ROUND_69_EXPLORATION_DUNGEONS.md",
+        "C78-13"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/trail/overworld.gd",
+          "line": 18,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 913,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C82-14",
+      "title": "探索率・公開",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "8a71afd9d6d22a31faa0a9a6a12f92f428338660ceaf8525f5da2ec943098011",
+      "body_file": "ROUND_82_WORLD_CONTACT_CLOCK.md",
+      "body_sha256": "5c535e5a01f6306f69d90a5492ee48e55874e8d7bcdce77ebcb1bef3f9ff35b1",
+      "dependencies": [
+        "ROUND_62_WORLD.md",
+        "ROUND_69_EXPLORATION_DUNGEONS.md",
+        "ROUND_71_WILD_ECOLOGY.md",
+        "C78-10"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/trail/overworld.gd",
+          "line": 18,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 913,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C82-15",
+      "title": "保存・復元・検収",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "989420dcec2f4e81832368470984ad033ab7a63542c664cd8d0acca4d29226e3",
+      "body_file": "ROUND_82_WORLD_CONTACT_CLOCK.md",
+      "body_sha256": "5c535e5a01f6306f69d90a5492ee48e55874e8d7bcdce77ebcb1bef3f9ff35b1",
+      "dependencies": [
+        "ROUND_61_SAVE.md",
+        "C78-12",
+        "C78-13",
+        "C78-14",
+        "C78-15",
+        "C82-03"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/trail/overworld.gd",
+          "line": 18,
+          "relation": "AREA_SEARCH_START_ONLY"
+        },
+        {
+          "path": "scripts/game.gd",
+          "line": 913,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C83-01",
+      "title": "版・型・必須値・出典",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "53588b1dedff432a6f2b2dc701c4fa5225c1527adf4e16d3459ceceaec29f5e4",
+      "body_file": "ROUND_83_SYSTEM_FINAL_AUDIT.md",
+      "body_sha256": "9a80b909455796c7e2b7599d1173ce0f06df45c027120cbd1794ed1a19d19783",
+      "dependencies": [
+        "C78-08",
+        "C78-09"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 3051,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C83-02",
+      "title": "所属・個体・出生履歴",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "128a593093abf43d0bda933ce478cc2ea00a4100b8c440d53d004009895aeb75",
+      "body_file": "ROUND_83_SYSTEM_FINAL_AUDIT.md",
+      "body_sha256": "9a80b909455796c7e2b7599d1173ce0f06df45c027120cbd1794ed1a19d19783",
+      "dependencies": [
+        "C81-01",
+        "C81-03",
+        "C81-12",
+        "C80-07"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 3051,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C83-03",
+      "title": "戦闘権威・イベント",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "f2ece620f6e774857b36605eb374117691d30f1f8e53fe45277171718b4bc6ac",
+      "body_file": "ROUND_83_SYSTEM_FINAL_AUDIT.md",
+      "body_sha256": "9a80b909455796c7e2b7599d1173ce0f06df45c027120cbd1794ed1a19d19783",
+      "dependencies": [
+        "C75-24",
+        "C75-25",
+        "C80-08",
+        "C80-14",
+        "C82-03"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 3051,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C83-04",
+      "title": "報酬・世界・地図・原子保存",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "a19c7a18eab33701c0b9c38e4e3628752be1902a1fe002816b96820812b09022",
+      "body_file": "ROUND_83_SYSTEM_FINAL_AUDIT.md",
+      "body_sha256": "9a80b909455796c7e2b7599d1173ce0f06df45c027120cbd1794ed1a19d19783",
+      "dependencies": [
+        "C77-09",
+        "C78-13",
+        "C82-10",
+        "C82-13",
+        "C82-15"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 3051,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C83-05",
+      "title": "静的参照と実行順",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "d7f882da695e0a1ef1271427324ec01b4e18745b0453cf7ab6d5d41d1efdcf52",
+      "body_file": "ROUND_83_SYSTEM_FINAL_AUDIT.md",
+      "body_sha256": "9a80b909455796c7e2b7599d1173ce0f06df45c027120cbd1794ed1a19d19783",
+      "dependencies": [
+        "C83-01",
+        "C83-03",
+        "C83-04"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 3051,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C83-06",
+      "title": "既存コード・保存移行",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "b2f57af0e431a7a092ab3c9b83a292b23d4410a04a126a01f2bedfc3456c87b9",
+      "body_file": "ROUND_83_SYSTEM_FINAL_AUDIT.md",
+      "body_sha256": "9a80b909455796c7e2b7599d1173ce0f06df45c027120cbd1794ed1a19d19783",
+      "dependencies": [
+        "C83-01",
+        "C83-02",
+        "C83-04",
+        "C82-15"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 3051,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C83-07",
+      "title": "後工程入力規格・検収",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "2ab9b061f236bace8a08cd7ab20d234f94ad0e61c3624941dde988b9a8b3d351",
+      "body_file": "ROUND_83_SYSTEM_FINAL_AUDIT.md",
+      "body_sha256": "9a80b909455796c7e2b7599d1173ce0f06df45c027120cbd1794ed1a19d19783",
+      "dependencies": [
+        "C83-01",
+        "C83-05",
+        "C83-06"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 3051,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "C83-08",
+      "title": "承認台帳・未解決管理",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "07de9ce2493fa7b3f0d03f570c12b064f86d9772ac209b6aee3b5de41842af40",
+      "body_file": "ROUND_83_SYSTEM_FINAL_AUDIT.md",
+      "body_sha256": "9a80b909455796c7e2b7599d1173ce0f06df45c027120cbd1794ed1a19d19783",
+      "dependencies": [
+        "C83-07"
+      ],
+      "classification": null,
+      "review": "PENDING_INDIVIDUAL_COMPARISON",
+      "area_search_starts": [
+        {
+          "path": "scripts/game.gd",
+          "line": 3051,
+          "relation": "AREA_SEARCH_START_ONLY"
+        }
+      ]
+    },
+    {
+      "id": "D84-01",
+      "title": "日長",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "01d4b24f3091e0d8a4c4d3745ffdf9c9be087607b8429b1c937bc830e5d75ebe",
+      "dependencies": [
+        "C78-12",
+        "C82-10"
+      ],
+      "classification": "仕様不一致",
+      "review": "STATIC_REVIEW_ONLY",
+      "evidence": [
+        {
+          "path": "scripts/trail/overworld.gd",
+          "line": 18
+        }
+      ],
+      "finding": "18分/日。48分へ変更するにはG/E時計とepoch移行の検証が必要"
+    },
+    {
+      "id": "D84-02",
+      "title": "地図時計",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "7f02ae55d05c799bfa5016c9d63157623cd8bcc10354349e1ae8faf6b536a919",
+      "dependencies": [
+        "C82-10",
+        "C82-11"
+      ],
+      "classification": "部分実装",
+      "review": "STATIC_REVIEW_ONLY",
+      "evidence": [
+        {
+          "path": "scripts/trail/overworld.gd",
+          "line": 551
+        }
+      ],
+      "finding": "field_minutesのみ。G/E・runEの独立時計とscope未実装"
+    },
+    {
+      "id": "D84-03",
+      "title": "個体差・性格",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "3d2972023ab33745d3c8671ac5e46b95c03789ec48ae9b9401f325ee7ce5935a",
+      "dependencies": [
+        "C76-11",
+        "C81-08",
+        "C81-09",
+        "C81-10"
+      ],
+      "classification": "仕様不一致",
+      "review": "STATIC_REVIEW_ONLY",
+      "evidence": [
+        {
+          "path": "scripts/monster_training.gd",
+          "line": 105
+        }
+      ],
+      "finding": "新規個体にランダムIV。旧個体保持が必要"
+    },
+    {
+      "id": "D84-04",
+      "title": "作戦・倍速",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "4df6de2d52fd27568ae4335e3bac3ff2e47caa71e424c7c0c3b7e74543e9f0fa",
+      "dependencies": [
+        "C80-01",
+        "C78-11"
+      ],
+      "classification": "部分実装",
+      "review": "SPEED_IMPLEMENTED_SYNTHETIC_TESTED_TACTICS_PENDING",
+      "evidence": [
+        {
+          "path": "scripts/game.gd",
+          "line": 1340
+        }
+      ],
+      "finding": "1/2/3倍速の切替・保存復元を実装し人工統合試験済み。作戦は旧5種を維持、旧作戦対応は未決。実機未確認。"
+    },
+    {
+      "id": "D84-05",
+      "title": "肉・加入",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "2223ddfc450a06a656549094d33559383335fc7d17224cece5619a591df47412",
+      "dependencies": [
+        "C76-04",
+        "C76-08",
+        "C76-09",
+        "C80-11",
+        "C80-12"
+      ],
+      "classification": "仕様不一致",
+      "review": "STATIC_REVIEW_ONLY",
+      "evidence": [
+        {
+          "path": "scripts/game.gd",
+          "line": 28
+        }
+      ],
+      "finding": "3食・rank別倍率。承認設計の肉補正と異なる"
+    },
+    {
+      "id": "D84-06",
+      "title": "編成・所持上限",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "12ef7aa5d8dc2ff28983011abd0de18afb33ff6140bc8327f62afbccfd4262a9",
+      "dependencies": [
+        "C80-07",
+        "C81-03",
+        "C78-03"
+      ],
+      "classification": "仕様不一致",
+      "review": "STATIC_REVIEW_ONLY",
+      "evidence": [
+        {
+          "path": "scripts/game.gd",
+          "line": 27
+        }
+      ],
+      "finding": "一律99。身体幅と前衛/控え/預かりの権威モデルなし"
+    },
+    {
+      "id": "D84-07",
+      "title": "落下品取得",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "d3ff80eae828af6b8901a4325f3731d2c743fe40d331c8ce53a0cbe5fdd4f782",
+      "dependencies": [
+        "C82-04"
+      ],
+      "classification": "仕様不一致",
+      "review": "STATIC_REVIEW_ONLY",
+      "evidence": [
+        {
+          "path": "scripts/game.gd",
+          "line": 689
+        }
+      ],
+      "finding": "手動回収。自動取得と源ID一回の統合検査が必要"
+    },
+    {
+      "id": "D84-08",
+      "title": "セーブ・予約",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "f28e24750049a13b7ff92264dc3db4bbccdb66ff3d2a93e200840ec8f32b84a3",
+      "dependencies": [
+        "C78-13",
+        "C78-14",
+        "C78-15",
+        "C82-03",
+        "C82-15",
+        "C83-06"
+      ],
+      "classification": "仕様不一致",
+      "review": "STATIC_REVIEW_ONLY",
+      "evidence": [
+        {
+          "path": "scripts/game.gd",
+          "line": 3018
+        }
+      ],
+      "finding": "単一v6ファイル。3手動/各自動/バックアップ方式と異なる"
+    },
+    {
+      "id": "D84-09",
+      "title": "残存敵再戦",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "36ef3e4f8dc5f8233ae32c07b28c54dc16b31834ad091f1534b474900b641cb0",
+      "dependencies": [
+        "C82-03",
+        "C80-14"
+      ],
+      "classification": "部分実装",
+      "review": "STATIC_REVIEW_ONLY",
+      "evidence": [
+        {
+          "path": "scripts/game.gd",
+          "line": 943
+        }
+      ],
+      "finding": "敵生成処理あり。同世代予約/初期snapshot永続化の完全照合は未完"
+    },
+    {
+      "id": "D84-10",
+      "title": "任意機能・未登録",
+      "approval_reference": "APP-20261228-R84-ALL",
+      "design_hash": "a6bb99b53deb4e341547fa412c5385086a66a0b52a60331b3047e8cbccac6656",
+      "dependencies": [
+        "C77-08",
+        "C81-08",
+        "C81-11",
+        "C78-11",
+        "C83-07",
+        "C83-08"
+      ],
+      "classification": "未実装",
+      "review": "STATIC_REVIEW_ONLY",
+      "evidence": [
+        {
+          "path": "scripts/game.gd",
+          "line": 159
+        }
+      ],
+      "finding": "承認/必須入力による新機能ゲートは現行経路に未導入。既存機能を維持"
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "status": "LOCAL_PROGRESS_NOT_DEVICE_ACCEPTANCE",
+  "rows": [
+    {
+      "id": "V01",
+      "scope": "版・基準回帰",
+      "tasks": "A00,A01",
+      "authority": "A00/R97/C83-06/C83-07",
+      "required_engine_or_data_evidence": "固定commit、Godot実版、旧セーブfixture、既存動作一覧と差分、原本hash",
+      "required_device_or_end_to_end_evidence": "同一署名/起動、既存操作の基準記録",
+      "block_condition": "最新ソース/IPA対応不明、既存回帰",
+      "evidenceRefs": [
+        "FOUNDATION_STAGE_02.md",
+        "GAMEPLAY_STAGE_03.md",
+        "v146-spec-baseline.json"
+      ],
+      "state": "PARTIAL_ENGINE_SYNTHETIC",
+      "remaining": "移動/街/階段/カメラの操作回帰、実保存コピー、同署名実機は未完"
+    },
+    {
+      "id": "V02",
+      "scope": "型・出典・承認",
+      "tasks": "A02,B00,B01",
+      "authority": "R85/R96/R86-94/R83",
+      "required_engine_or_data_evidence": "明示型・単位/丸め・全参照、承認receipt、未承認/synthetic混入の負例、manifest",
+      "required_device_or_end_to_end_evidence": "デバッグ/実データ分離、未登録の安全停止",
+      "block_condition": "実型/根拠/承認欠落",
+      "evidenceRefs": [
+        "scripts/validation/master_envelope_validator.gd",
+        "tests/synthetic/test_master_envelope.gd"
+      ],
+      "state": "PARTIAL_METADATA_VALIDATION",
+      "remaining": "全96型・全参照発見・実承認scope/出典/権利・domain検証・本番loaderは未完"
+    },
+    {
+      "id": "V03",
+      "scope": "セーブ・個体所有",
+      "tasks": "A03,A05",
+      "authority": "C78/C83/R84移行",
+      "required_engine_or_data_evidence": "旧版の影移行、各恒久IDの一意性、欠損/未知版/中断/容量を失敗注入",
+      "required_device_or_end_to_end_evidence": "実機バックグラウンド/再起動/保存/ロード、旧データ復帰",
+      "block_condition": "原本破壊、取引二重、未知値補完",
+      "evidenceRefs": [],
+      "state": "NOT_ACCEPTED"
+    },
+    {
+      "id": "V04",
+      "scope": "成長・配合・身体・技能",
+      "tasks": "A06,A09,B01,B02,B03",
+      "authority": "C76/C81/P95-01/02",
+      "required_engine_or_data_evidence": "枠/上限/成長/性格/継承/SP/解放、正式個別値、上下端/配合再現",
+      "required_device_or_end_to_end_evidence": "育成・表示値・配合後保存と戦闘、旧個体保持",
+      "block_condition": "正式参照欠落、個体上書",
+      "evidenceRefs": [],
+      "state": "NOT_ACCEPTED"
+    },
+    {
+      "id": "V05",
+      "scope": "戦闘・状態・AI・操作速度",
+      "tasks": "A07,A08",
+      "authority": "C74/C75/C80/C83",
+      "required_engine_or_data_evidence": "正規行動/波/乱数/状態/会心/命中/MP/加入/合体を承認規則でゴールデンテスト",
+      "required_device_or_end_to_end_evidence": "1/2/3倍、手動/オート、カメラ、味方/敵・状態の表示",
+      "block_condition": "速度で結果変化、未承認式、演出同期",
+      "evidenceRefs": [],
+      "state": "NOT_ACCEPTED"
+    },
+    {
+      "id": "V06",
+      "scope": "取得・生態・配合証明",
+      "tasks": "B03,B04,A08,A09,A11",
+      "authority": "R86/R90/R92/C76/C82/P95-01",
+      "required_engine_or_data_evidence": "正式対象集合、保証入手・親反復・世界前提・生態/召喚・取得容量失敗",
+      "required_device_or_end_to_end_evidence": "異なる地域・時間・初回/再訪・スカウト/加入/配合、取り逃しなし",
+      "block_condition": "空の対象、必須希少待ち、到達不能",
+      "evidenceRefs": [],
+      "state": "NOT_ACCEPTED"
+    },
+    {
+      "id": "V07",
+      "scope": "世界時計・移動・ライド",
+      "tasks": "A04,A10,B05,B06",
+      "authority": "C82/D84-01/02/P95-03",
+      "required_engine_or_data_evidence": "時計scope、合法移動、8+3進行と船の接続、物理/落下/ライド解除/帰還",
+      "required_device_or_end_to_end_evidence": "陸海空地下を実走、往復、全ての能力条件、両横画面",
+      "block_condition": "帰路なし、飛行が地上必須、旧時計喪失",
+      "evidenceRefs": [],
+      "state": "NOT_ACCEPTED"
+    },
+    {
+      "id": "V08",
+      "scope": "街・施設・城・住民",
+      "tasks": "B07,A11,A12",
+      "authority": "P95-04/C78/C82",
+      "required_engine_or_data_evidence": "全建物入口内装退出、施設時間と交替、住民NAV/会話の実データ、価格/権限",
+      "required_device_or_end_to_end_evidence": "全拠点の実往復、昼夜・城階段/室内・閉店前後・NPC会話",
+      "block_condition": "入れない棟、閉込、未承認料金、旧建物破壊",
+      "evidenceRefs": [],
+      "state": "NOT_ACCEPTED"
+    },
+    {
+      "id": "V09",
+      "scope": "本編・ダンジョン・任意依頼",
+      "tasks": "B08,A15",
+      "authority": "P95-05/R65/R69",
+      "required_engine_or_data_evidence": "42固定・120任意、11一意手掛かり、局所装置・再訪と報酬・代替NPC",
+      "required_device_or_end_to_end_evidence": "実路線・全必須手掛かり、任意未達で終章、再訪/退出",
+      "block_condition": "必須ランダム、戻れない、依頼必須化",
+      "evidenceRefs": [],
+      "state": "NOT_ACCEPTED"
+    },
+    {
+      "id": "V10",
+      "scope": "宝の地図・収集・実績",
+      "tasks": "A15,B09,B11",
+      "authority": "C77/C78/C82/R67",
+      "required_engine_or_data_evidence": "地図生成seed、接続/階数、未登録pool・レア抽選分離、固定と反復、図鑑分母",
+      "required_device_or_end_to_end_evidence": "取得/潜入/退出・途中保存/再戦、履歴/称号・探索率",
+      "block_condition": "再抽選重複、神地図必須、図鑑母数捏造",
+      "evidenceRefs": [],
+      "state": "NOT_ACCEPTED"
+    },
+    {
+      "id": "V11",
+      "scope": "クリア後・大会・強豪・連戦",
+      "tasks": "B09,A07,A12",
+      "authority": "R66/C78-02/P105候補承認後",
+      "required_engine_or_data_evidence": "出場枠/編成/難度選択、連戦状態、到達と連勝、初回節目ID、実戦複数構築",
+      "required_device_or_end_to_end_evidence": "実戦HPMP持越/退出復元、100戦・中断・再挑戦、裏試練への標準勝利経路",
+      "block_condition": "自動スケール、報酬二重、フィールド無料回復",
+      "evidenceRefs": [],
+      "state": "NOT_ACCEPTED"
+    },
+    {
+      "id": "V12",
+      "scope": "経済・固定源・報酬",
+      "tasks": "B11,A05,A12",
+      "authority": "C78/R69/R103-105候補承認後",
+      "required_engine_or_data_evidence": "正式源/品目/固定/反復と内数、価値非増、銀行/交換/容量/保留の原子性",
+      "required_device_or_end_to_end_evidence": "現地箱/採取/交換/報酬保留/再起動、金策効率比較",
+      "block_condition": "固定源二重、容量消失、価値循環",
+      "evidenceRefs": [],
+      "state": "NOT_ACCEPTED"
+    },
+    {
+      "id": "V13",
+      "scope": "素材・音・表示・モーション",
+      "tasks": "B10,B02",
+      "authority": "R94/C78/C83",
+      "required_engine_or_data_evidence": "権利・原本hash・LOD/rig/材質/当たり判定・音源使用範囲/依存、未提供の扱い",
+      "required_device_or_end_to_end_evidence": "実見た目/足接地/透明化/サイズ/音量/同期・横画面文字、オリジナルUI",
+      "block_condition": "権利不明、未確認素材、仮資産を完成表示",
+      "evidenceRefs": [],
+      "state": "NOT_ACCEPTED"
+    },
+    {
+      "id": "V14",
+      "scope": "統合・回帰・全データ凍結",
+      "tasks": "A16,B12",
+      "authority": "R85/R96/R83/R97",
+      "required_engine_or_data_evidence": "単体/エンジン/統合/移行、実マスター照合、一意版manifest、変更差分・ロールバック",
+      "required_device_or_end_to_end_evidence": "同一版の本編/任意/育成/戦闘/街・全データ検収",
+      "block_condition": "部分実装を完成と表示、本番許可なし",
+      "evidenceRefs": [],
+      "state": "NOT_ACCEPTED"
+    },
+    {
+      "id": "V15",
+      "scope": "iOSビルドと性能",
+      "tasks": "A17,B13",
+      "authority": "R72/R78/R94/R97",
+      "required_engine_or_data_evidence": "同一commit・依存/manifest/IPAビルド記録、署名と配布手順の確認",
+      "required_device_or_end_to_end_evidence": "iPhone17 Pro実機、60fps目標・温度/メモリ/ロードのp50/p95/p99・60分/往復・保存回帰（旧条件を照合）",
+      "block_condition": "ビルド失敗、端末未検収、G6/G7非開放",
+      "evidenceRefs": [],
+      "state": "NOT_ACCEPTED"
+    }
+  ]
+}
